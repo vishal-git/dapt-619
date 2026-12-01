@@ -236,7 +236,7 @@
     <a class="timer-btn" href="#" data-minutes="30" id="quiz-start">Start</a>
     <a class="timer-btn ghost" href="#" id="quiz-reset">Reset</a>
   </div>
-  <div class="row" style="gap:28px;margin-top:10px">
+  <div class="row" style="gap:28px;margin-top:10px;align-items:stretch">
     <div class="card col qrule"><b>Closed book</b><span>Notes, laptops and phones away</span></div>
     <div class="card col qrule"><b>Pen and paper</b><span>Multiple choice and fill in the blank</span></div>
     <div class="card col qrule"><b>Questions?</b><span>Raise your hand; I’ll come to you</span></div>
@@ -259,7 +259,7 @@
       <div class="chip red" style="align-self:flex-start">Session 2 · 1h 45m</div>
       <ol class="list" style="font-size:24px;line-height:1.35;margin:0;counter-reset:n 3">
         <li><b>FastAPI</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: serve that model</span></li>
-        <li><b>LLM API</b><br><span class="muted" style="font-size:19px">two things that surprise people</span></li>
+        <li><b>LLM API</b><br><span class="muted" style="font-size:19px">no memory; an LLM as a function</span></li>
         <li><b>Coding with AI agents</b><br><span class="muted" style="font-size:19px"><span class="amber">Demos</span>: Copilot agent mode, a skill</span></li>
         <li><b>Wrap-up</b> and your questions</li>
       </ol>
@@ -806,7 +806,8 @@ app = FastAPI()
     <div class="col" style="gap:14px;width:380px;font-size:19px;line-height:1.45">
       <div data-f="1"><b class="amber">@app.get("/")</b>: when someone sends a GET to <code>/</code>, run the function below.</div>
       <div data-f="2"><b class="amber">return a dict</b>: FastAPI turns it into JSON.</div>
-      <div data-f="3"><b class="amber">uvicorn</b>: the web server that listens on port 8000.</div>
+      <div data-f="3"><b class="amber">uvicorn</b>: the web server. It listens on port 8000 and hands each request to your app.</div>
+      <div data-f="3" class="muted" style="font-size:17px">Uvicorn is the usual choice; other servers (Hypercorn, Granian) work too.</div>
       <div data-f="4" class="muted" style="font-size:17px">FastAPI: Sebastián Ramírez, 2018. Today one of the most-used Python web frameworks.</div>
     </div>
   </div>
@@ -843,10 +844,11 @@ app = FastAPI()
 
 <section class="slide" data-section="FastAPI" data-title="A bad order never reaches the kitchen">
   <h1 class="title">A Bad Order Never Reaches the Kitchen</h1>
-  <div class="row fill" style="gap:30px;justify-content:center;align-items:center">
-    <div class="col" style="gap:8px;width:520px">
+  <div class="row fill" style="justify-content:center;align-items:center">
+  <div style="display:grid;grid-template-columns:520px 600px;column-gap:30px;row-gap:8px">
       <div class="fname">request</div>
-<pre class="src" style="font-size:17px;line-height:1.55">{
+      <div class="fname" data-f="1">response · <span class="red">422 Unprocessable Content</span></div>
+<pre class="src" style="font-size:17px;line-height:1.55;margin:0">{
   <span class="s">"credit_limit"</span>: <span class="n">50000</span>,
   <span class="s">"age"</span>: <span class="hlx now"><span class="s">"thirty-five"</span></span>,
   <span class="s">"avg_utilization"</span>: <span class="n">0.4</span>,
@@ -854,18 +856,16 @@ app = FastAPI()
   <span class="s">"total_paid_6m"</span>: <span class="n">12000</span>,
   <span class="s">"months_2_late"</span>: <span class="n">0</span>
 }</pre>
-    </div>
-    <div class="col" data-f="1" style="gap:8px;width:600px">
-      <div class="fname">response · <span class="red">422 Unprocessable Content</span></div>
-<pre class="src" style="font-size:16px;line-height:1.55">{<span class="s">"detail"</span>: [{
+<pre class="src" data-f="1" style="font-size:16px;line-height:1.55;margin:0">{<span class="s">"detail"</span>: [{
   <span class="s">"type"</span>: <span class="s">"int_parsing"</span>,
   <span class="s">"loc"</span>: [<span class="s">"body"</span>, <span class="s">"age"</span>],
   <span class="s">"msg"</span>: <span class="s">"Input should be a valid integer,
           unable to parse string as an integer"</span>,
   <span class="s">"input"</span>: <span class="s">"thirty-five"</span>
 }]}</pre>
+      <div></div>
       <p data-f="2" class="muted" style="font-size:18px;margin:8px 0 0;line-height:1.5">We did not write a single <code>if</code> statement. The message says <b>which field</b> and <b>why</b>. (The Mars Climate Orbiter software never raised an error.)</p>
-    </div>
+  </div>
   </div>
 </section>
 
@@ -877,15 +877,13 @@ app = FastAPI()
 
 <section class="slide" data-section="FastAPI" data-title="Calling the API">
   <h1 class="title">Calling the API</h1>
-  <div class="row fill" style="gap:30px;justify-content:center;align-items:center">
-    <div class="col" style="gap:8px">
+  <div class="row fill" style="justify-content:center;align-items:center">
+  <div style="display:grid;grid-template-columns:520px 620px;column-gap:30px;row-gap:8px">
       <div class="fname">from a terminal</div>
-      <div class="term" style="width:520px"><div class="bar"><i></i><i></i><i></i><span>Git Bash</span></div>
-        <div class="body" style="font-size:14px;line-height:1.6"><span class="dim">$</span> curl -X POST http://localhost:8000/predict \<br>&nbsp;&nbsp;-H "Content-Type: application/json" \<br>&nbsp;&nbsp;-d '{"credit_limit": 50000, "age": 35,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"avg_utilization": 0.4, "pay_to_bill_ratio": 0.1,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"total_paid_6m": 12000, "months_2_late": 0}'<br><span class="green">{"default_probability":0.114,"risk":"low"}</span></div></div>
-    </div>
-    <div class="col" data-f="1" style="gap:8px">
-      <div class="fname">from Python</div>
-<pre class="src" style="font-size:14px;line-height:1.55;width:620px"><span class="kw">import</span> requests
+      <div class="fname" data-f="1">from Python</div>
+      <div class="term"><div class="bar"><i></i><i></i><i></i><span>Git Bash</span></div>
+        <div class="body" style="font-size:14px;line-height:1.6"><span class="dim">$</span> curl -X POST http://localhost:8000/predict \<br>&nbsp;&nbsp;-H "Content-Type: application/json" \<br>&nbsp;&nbsp;-d '{"credit_limit": 50000, "age": 35,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"avg_utilization": 0.4, "pay_to_bill_ratio": 0.1,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"total_paid_6m": 12000, "months_2_late": 0}'<br><br><span class="green">{"default_probability":0.114,"risk":"low"}</span></div></div>
+<pre class="src" data-f="1" style="font-size:14px;line-height:1.55;margin:0"><span class="kw">import</span> requests
 
 applicant = {<span class="s">"credit_limit"</span>: <span class="n">20000</span>, <span class="s">"age"</span>: <span class="n">35</span>,
              <span class="s">"avg_utilization"</span>: <span class="n">0.9</span>, <span class="s">"pay_to_bill_ratio"</span>: <span class="n">0.02</span>,
@@ -893,8 +891,9 @@ applicant = {<span class="s">"credit_limit"</span>: <span class="n">20000</span>
 r = requests.post(<span class="s">"http://localhost:8000/predict"</span>,
                   json=applicant)
 print(r.json())
+
 <span class="c"># {'default_probability': 0.7698, 'risk': 'high'}</span></pre>
-    </div>
+  </div>
   </div>
   <p class="center muted" data-f="2" style="font-size:18px;margin:0 0 16px">Any language that can send HTTP can use your model: Excel, R, JavaScript, a phone app.</p>
 </section>
@@ -926,9 +925,15 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
     </div>
     <div class="col" style="gap:16px;width:340px">
       <p data-f="1" style="font-size:18px;margin:0;line-height:1.5">Everything from lecture 2 still applies: <code>parametrize</code>, one behavior per test, test the <b>intent</b> (late payments should raise the risk).</p>
-      <div class="term" data-f="2"><div class="bar"><i></i><i></i><i></i><span>bash</span></div>
+      <div data-f="2" style="font-size:17px;line-height:1.5">Every response carries a <b>status code</b>:
+        <div style="display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:start;justify-items:start;margin-top:6px;font-size:16px">
+          <code class="green">200</code><span>it worked</span>
+          <code class="amber">422</code><span>bad input: it didn’t match the order form. <b>The caller’s mistake.</b></span>
+          <code class="red">500</code><span>the server’s code broke</span>
+        </div></div>
+      <div class="term" data-f="3"><div class="bar"><i></i><i></i><i></i><span>bash</span></div>
         <div class="body" style="font-size:14px;line-height:1.6;white-space:nowrap"><span class="dim">$</span> pytest -q src/test_credit_api.py<br><span class="green">.......</span>  <span class="dim">[100%]</span><br><span class="green">7 passed</span> in 1.1s</div></div>
-      <p data-f="3" class="muted" style="font-size:17px;margin:0;line-height:1.5">Put this in a CI workflow and every push checks the API.</p>
+      <p data-f="4" class="muted" style="font-size:17px;margin:0;line-height:1.5">Put this in a CI workflow and every push checks the API.</p>
     </div>
   </div>
 </section>
@@ -966,7 +971,7 @@ pytest -v src/test_credit_api.py</pre>
 <section class="slide section" id="llm" data-section="LLMs" data-title="LLM API">
   <div class="kicker">Section 05</div>
   <h1>Calling an <span>LLM</span> from Python</h1>
-  <p class="teaser">You already know tokens and chat windows; here are two ideas that surprise people.</p>
+  <p class="teaser">You already know tokens and chat windows. Two ideas for using one from code: the model has no memory, and an LLM can be called like a function.</p>
   <svg class="big-ico ico"><use href="#i-chat"/></svg>
   <div class="secnum">05</div>
 </section>
@@ -1022,6 +1027,52 @@ ask(history)</span></pre>
         <span>The model doesn’t learn from your chat. Next week, it’s Leonard again.</span>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="slide" data-section="LLMs" data-title="A chat app keeps one growing list">
+  <h1 class="title">A Chat App Keeps One Growing List</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">a chat loop, using <code>ask()</code> from the previous slide</div>
+<pre class="src" style="font-size:16px;line-height:1.7;width:680px"><span class="hlx" data-fh="1">messages = [{<span class="s">"role"</span>: <span class="s">"system"</span>,
+             <span class="s">"content"</span>: <span class="s">"You are a helpful analyst."</span>}]</span>
+
+<span class="kw">while</span> <span class="kw">True</span>:
+<span class="hlx" data-fh="2">    messages.append({<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: input(<span class="s">"&gt; "</span>)})
+    reply = ask(messages)
+    messages.append({<span class="s">"role"</span>: <span class="s">"assistant"</span>, <span class="s">"content"</span>: reply})</span>
+    print(reply)</pre>
+    </div>
+    <div class="col" style="gap:16px;width:420px">
+      <p data-f="1" style="font-size:19px;margin:0;line-height:1.5">The list starts with a <b>system</b> message: standing instructions the model sees on every call.</p>
+      <p data-f="2" style="font-size:19px;margin:0;line-height:1.5">Each turn adds two messages: what the user typed and what the model replied. The <b>whole list</b> goes out every time.</p>
+      <p data-f="3" class="muted" style="font-size:17px;margin:0;line-height:1.5">A coding agent runs the same loop. Its list also holds the tool calls and their results (Section 06).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="LLMs" data-title="Chat history at scale">
+  <h1 class="title">Chat History at Scale</h1>
+  <div class="fill" style="gap:28px">
+    <div style="display:grid;grid-template-columns:repeat(3,340px);gap:28px;justify-content:center">
+      <div class="card col" data-f="1" style="gap:10px;font-size:17px;line-height:1.5">
+        <span class="chip amber" style="align-self:flex-start">Store it</span>
+        <span>A Python list disappears when the program stops. A real app saves each message to a <b>database</b>: conversation id, role, text, time.</span>
+        <span class="muted">Each request loads that conversation, calls the model, then saves the reply.</span>
+      </div>
+      <div class="card col" data-f="2" style="gap:10px;font-size:17px;line-height:1.5">
+        <span class="chip amber" style="align-self:flex-start">Trim it</span>
+        <span>The list grows until it hits the model’s <b>context window</b>, and every call pays for all of it.</span>
+        <span class="muted">Keep the system message and the last few turns, or replace old turns with a short summary. Coding agents summarize on their own when a session gets long.</span>
+      </div>
+      <div class="card col" data-f="3" style="gap:10px;font-size:17px;line-height:1.5">
+        <span class="chip amber" style="align-self:flex-start">Remember across chats</span>
+        <span>Pull out facts worth keeping (“Ana works on churn at a telecom”) and save them.</span>
+        <span class="muted">When a new chat starts, add the relevant facts to its system message. ChatGPT’s memory feature is built on this idea.</span>
+      </div>
+    </div>
+    <p data-f="3" class="center" style="font-size:20px;margin:0">In all three, your code decides what goes into the list. The model still sees only what you send.</p>
   </div>
 </section>
 
