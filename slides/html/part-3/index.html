@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAPT 619 · Analytics Computing · Part 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+  body.blackout #stage { visibility: hidden; }
+  /* ── Part 2 additions ── */
+  pre.src { color: var(--text); }
+  pre.src .kw { color: var(--violet); }
+  pre.src .f { color: var(--blue); }
+  pre.src .s, pre .s { color: var(--amber); }
+  pre.src .n { color: #ff8a5b; }
+  pre.src .c { color: var(--dim); font-style: italic; }
+  pre.src .dec { color: var(--cyan); }
+  pre .kw { color: var(--violet); }
+  .fname { font: 500 14px var(--font-mono); color: var(--muted); letter-spacing: .04em; }
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--amber); color: #111; font: 700 14px var(--font-head); vertical-align: middle; }
+  table.spec { border-collapse: collapse; font: 500 20px var(--font-mono); align-self: flex-start; }
+  table.spec th { font: 600 13px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 6px 22px; border-bottom: 1px solid var(--line); }
+  table.spec td { text-align: right; padding: 7px 22px; border-bottom: 1px solid rgba(255,255,255,.05); }
+  table.spec.wide { font: 400 17px var(--font-body); width: 100%; }
+  table.spec.wide th:first-child, table.spec.wide td:first-child { text-align: left; }
+  table.spec tr.hl td { color: var(--amber); font-weight: 600; background: rgba(255,182,72,.07); }
+  .mockui { background: #fff; color: #1f2937; border-radius: 14px; padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,.5); font-family: var(--font-body); }
+  .mockui .mlabel { font-size: 13px; color: #6b7280; margin: 4px 0 6px; }
+  .mockui .mfield { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; font-size: 17px; min-height: 22px; }
+  .mockui .mbtn { flex: 1; text-align: center; background: #f3f4f6; border-radius: 8px; padding: 9px; font-size: 15px; font-weight: 600; }
+  .mockui .mbtn.primary { background: #f97316; color: #fff; }
+  .ibox { border: 1.5px solid rgba(230,237,246,.38); background: #232c3d; box-shadow: 0 4px 14px rgba(0,0,0,.35); border-radius: 12px; padding: 16px 20px; font: 600 17px var(--font-head); text-align: center; color: var(--text); }
+  .ibox.sm { padding: 10px 12px; font-size: 15px; line-height: 1.3; }
+  .tl { display: flex; gap: 14px; align-items: center; font-size: 18px; line-height: 1.4; }
+  .tl .chip { flex: none; width: 108px; justify-content: center; }
+  .comic-panel { width: 300px; height: 300px; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+  .comic-panel svg text { font-family: "Comic Neue", "Comic Sans MS", "Segoe Print", system-ui, sans-serif; }
+  .jump { position: absolute; right: 64px; bottom: 34px; z-index: 5; font: 600 13px var(--font-mono); letter-spacing: .06em; color: var(--amber); border: 1px solid rgba(255,182,72,.45); background: rgba(255,182,72,.08); padding: 7px 14px; border-radius: 999px; text-decoration: none; }
+  .jump:hover { background: rgba(255,182,72,.2); }
+  .jump.back { color: var(--cyan); border-color: rgba(46,230,214,.45); background: rgba(46,230,214,.08); }
+  .teaser { font: 400 26px var(--font-body); color: var(--muted); margin: 18px 0 0; max-width: 820px; }
+  .teaser code.plain { color: var(--amber); }
+  table.names { border-collapse: separate; border-spacing: 0 10px; font-size: 24px; }
+  table.names td { padding: 10px 22px; background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  table.names td:first-child { border-left: 1px solid var(--line); border-radius: 10px 0 0 10px; color: var(--text); }
+  table.names td:last-child { border-right: 1px solid var(--line); border-radius: 0 10px 10px 0; font-size: 18px; min-width: 360px; }
+  table.names .v.bad { color: var(--red); } table.names .v.good { color: var(--green); } table.names .v.ok { color: var(--amber); }
+  .icard { width: 300px; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; }
+  .icard svg { width: 40px; height: 40px; color: var(--blue); }
+  .icard b { font: 600 21px var(--font-head); }
+  .icard span { color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .vcol { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 12px; border: 1px dashed var(--line); }
+  .vcol .vcell { width: 150px; padding: 8px 0; text-align: center; font: 500 18px var(--font-mono); background: var(--panel-2); border-radius: 6px; color: var(--muted); }
+  .vcol { position: relative; width: fit-content; align-self: center; }
+  .vscan { position: absolute; left: 8px; right: 8px; top: 8px; height: 40px; border-radius: 8px; border: 2px solid var(--red); background: rgba(255,59,92,.15); animation: vloop 3s steps(1) infinite; pointer-events: none; }
+  @keyframes vloop { 0%,100% { transform: translateY(0); } 20% { transform: translateY(46px); } 40% { transform: translateY(92px); } 60% { transform: translateY(138px); } 80% { transform: translateY(184px); } }
+  .vcol.all { border-color: var(--green); box-shadow: 0 0 30px rgba(74,222,128,.18); }
+  .vcol.all .vcell { background: rgba(74,222,128,.14); color: var(--text); }
+  /* roadmap breadcrumb + quiz progress (built by deck.js) */
+  #roadmap { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 20; display: none; gap: 6px; align-items: center; font: 500 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+  #roadmap.show { display: flex; }
+  #roadmap .stop { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 7px; border-radius: 999px; color: var(--dim); border: 1px solid transparent; }
+  #roadmap .stop svg { width: 15px; height: 15px; }
+  #roadmap .stop.done { color: var(--muted); }
+  #roadmap .stop.done::after { content: "✓"; color: var(--green); margin-left: 2px; }
+  #roadmap .stop.now { color: var(--text); border-color: rgba(255,182,72,.5); background: rgba(255,182,72,.1); }
+  #roadmap .stop.now svg { color: var(--amber); }
+  #roadmap .sep { color: var(--line); }
+  #roadmap .sess { color: var(--dim); margin-right: 6px; }
+  .slide.q::after { content: "?"; position: absolute; right: 70px; bottom: -40px; font: 700 380px var(--font-head); color: rgba(255,182,72,.05); pointer-events: none; }
+  .qprog { position: absolute; left: 110px; top: 70px; display: flex; gap: 8px; align-items: center; font: 600 12px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  .qprog i { width: 22px; height: 6px; border-radius: 3px; background: var(--line); display: inline-block; }
+  .qprog i.on { background: var(--amber); }
+  .rung { display: flex; gap: 16px; align-items: center; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 17px; line-height: 1.4; }
+  .rung .chip { flex: none; width: 172px; justify-content: center; white-space: nowrap; letter-spacing: .08em; }
+  .hwrow { display: grid; grid-template-columns: 62px 200px 1fr auto; gap: 14px; align-items: center; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 16px; }
+  .hwrow .pts { font: 700 20px var(--font-head); color: var(--amber); text-align: center; }
+  .hwrow b { font: 600 17px var(--font-head); }
+  .hwrow > span:nth-child(3) { color: var(--muted); white-space: nowrap; }
+  .hwrow .tag { font: 600 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); }
+  pre .callout { color: #111; background: var(--amber); border-radius: 5px; padding: 1px 8px; font: 600 12.5px var(--font-body); }
+  .think { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,182,72,.12); border: 1px solid rgba(255,182,72,.5); color: var(--amber); vertical-align: -7px; margin-right: 8px; }
+  .think svg { width: 19px; height: 19px; }
+  .diagram .avatar { position: absolute; width: 62px; height: 62px; }
+  .yt-link { display: inline-block; vertical-align: -6px; margin-left: 8px; }
+  .yt-link:hover svg rect { fill: #cc0000; }
+  .kin { color: var(--cyan); } .kout { color: var(--green); } .none { color: var(--dim); font-style: italic; }
+  .ibox.kin { border-color: rgba(46,230,214,.5); } .ibox.kout { border-color: rgba(74,222,128,.5); color: var(--text); }
+  table.envtbl { border-collapse: collapse; font-size: 15px; }
+  table.envtbl th { font: 600 17px var(--font-head); color: var(--cyan); text-align: left; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  table.envtbl td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; line-height: 1.5; }
+  table.envtbl td.k { font: 600 13px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); white-space: nowrap; }
+  table.envtbl code { font-size: 13.5px; }
+  table.envtbl tr.when td { color: var(--muted); font: 600 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; border: 0; }
+  .envcard { width: 360px; gap: 10px; font-size: 16px; line-height: 1.45; }
+  .envcard b { font: 600 22px var(--font-head); color: var(--text); }
+  .envcard .lab { display: block; font: 600 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+  pre .hl-block { background: rgba(255,182,72,.14); box-shadow: 0 0 0 3px rgba(255,182,72,.14); border-radius: 3px; }
+
+  /* ── Part 3 additions ── */
+  pre .hlx { border-radius: 3px; transition: background .3s, box-shadow .3s; }
+  pre .hlx.now { background: rgba(255,182,72,.16); box-shadow: 0 0 0 3px rgba(255,182,72,.16); }
+  .bignum { font: 700 64px var(--font-head); line-height: 1; letter-spacing: -.01em; }
+  .timer { font: 700 150px var(--font-mono); letter-spacing: .02em; line-height: 1; color: var(--text); }
+  .timer.low { color: var(--amber); } .timer.done { color: var(--red); }
+  .timer-btn { font: 600 16px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #111; background: var(--amber); border-radius: 999px; padding: 10px 26px; text-decoration: none; }
+  .timer-btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .qrule { width: 300px; gap: 6px; text-align: center; align-items: center; }
+  .qrule b { font: 600 21px var(--font-head); } .qrule span { color: var(--muted); font-size: 16px; }
+  svg.gvr .plotbox { fill: rgba(255,255,255,.02); stroke: var(--line); }
+  svg.gvr .curve { fill: none; stroke: var(--cyan); stroke-width: 2.5; }
+  svg.gvr .pts circle { fill: var(--amber); }
+  svg.gvr .ticks line { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 3 3; }
+  svg.gvr .ax { fill: var(--muted); font: 500 12px var(--font-mono); text-anchor: middle; }
+  .foldbox { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font: 500 13px var(--font-mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .foldbox b { font: 700 28px var(--font-head); color: var(--text); letter-spacing: 0; }
+  .polaroid { background: #f4f1ea; color: #1f2430; border-radius: 6px; padding: 14px 18px; box-shadow: 0 12px 30px rgba(0,0,0,.45); font-size: 18px; line-height: 1.45; border: 3px solid transparent; display: flex; flex-direction: column; gap: 4px; }
+  .polaroid b { font: 600 12px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: #6b7280; }
+  .polaroid .red { color: #c81e3a; } .polaroid .green { color: #15803d; }
+  .tbar { display: flex; height: 54px; border-radius: 10px; overflow: hidden; font: 600 15px var(--font-body); }
+  .tbar > div { display: flex; align-items: center; padding: 0 12px; white-space: nowrap; overflow: hidden; color: #0b0e14; }
+  .ev { display: flex; gap: 12px; align-items: center; font-size: 17px; line-height: 1.4; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  /* side-by-side boxes are always the same height */
+  .row.fill.eq { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; align-items: stretch; align-content: center; justify-content: center; }
+  .wstep { width: 178px; display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+  .wstep.wide { width: 260px; }
+  .wstep b { font: 600 21px var(--font-head); } .wstep span:not(.num) { font-size: 16px; line-height: 1.45; color: var(--muted); }
+  .wstep i { font: 600 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); font-style: normal; margin-top: auto; }
+  .wstep .num { width: 34px; height: 34px; font-size: 17px; }
+  .gcard { width: 250px; gap: 10px; align-items: flex-start; }
+  .gcard img { height: 52px; max-width: 150px; object-fit: contain; } .gcard b { font: 600 22px var(--font-head); } .gcard span { color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .stage { width: 340px; gap: 10px; } .stage b { font: 600 26px var(--font-head); } .stage > span:not(.chip) { font-size: 17px; line-height: 1.5; }
+  .stage .you { color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+  .lcard { width: 350px; gap: 10px; } .lcard b { font: 600 26px var(--font-head); } .lcard > span:not(.chip) { color: var(--muted); font-size: 18px; line-height: 1.55; }
+  .oneshot { display: flex; gap: 12px; align-items: center; font: 600 15px var(--font-mono); color: var(--dim); }
+  .oneshot span { padding: 8px 14px; border: 1px dashed var(--red); border-radius: 999px; color: var(--red-2); letter-spacing: .06em; }
+  table.envtbl.risk { font-size: 18px; } table.envtbl.risk td.k { font-size: 15px; }
+  .cyan { color: var(--cyan); } .green { color: var(--green); } .amber { color: var(--amber); }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b97ab"/></marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2ee6d6"/></marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff3b5c"/></marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb648"/></marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4ade80"/></marker>
+    <symbol id="i-term" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="6" cy="20" r="2.5"/><path d="M6 6.5v11M18 10.5a6 6 0 0 1-6 6h-2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L15 9V3"/><path d="M8 3h8M7 15h10"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M3 5h6l2 2h10v12H3z"/><path d="M7 13h4M7 16h8"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 100 100"><g stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 68 L84 16 L90 10 L84 22 Z" fill="currentColor" stroke-width="2"/><line x1="32" y1="68" x2="84" y2="16" stroke-width="7"/>
+      <line x1="22" y1="60" x2="40" y2="78"/><line x1="31" y1="69" x2="16" y2="84"/><circle cx="14" cy="86" r="4.5" fill="currentColor"/>
+      <path d="M68 68 L16 16 L10 10 L16 22 Z" fill="currentColor" stroke-width="2"/><line x1="68" y1="68" x2="16" y2="16" stroke-width="7"/>
+      <line x1="78" y1="60" x2="60" y2="78"/><line x1="69" y1="69" x2="84" y2="84"/><circle cx="86" cy="86" r="4.5" fill="currentColor"/>
+    </g></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h5M7 16h8"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-think" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/><path d="M12 7.5a2.5 2.5 0 0 0-2.5 2.5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><circle cx="18" cy="18" r="3.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/><path d="M2 13v3M22 13v3"/></symbol>
+    <symbol id="i-dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M12 3v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 7l1.4-1.4"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage"><div id="deck">
+
+<!-- ═══════════════════════════ 1 · Title ═══════════════════════════ -->
+<section class="slide title-slide" data-title="DAPT 619 · Analytics Computing">
+  <div class="course">DAPT 619 · Fall 2026 · Part 3</div>
+  <h1>Analytics<br><span class="grad">Computing 3</span></h1>
+  <div class="who">Vishal Patel</div>
+  <div class="when">MS in Decision Analytics · Virginia Commonwealth University</div>
+  <svg class="hero" viewBox="0 0 700 560" aria-hidden="true">
+    <defs>
+      <linearGradient id="cardfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36f0e0"/><stop offset="1" stop-color="#17b3a6"/></linearGradient>
+      <filter id="cardshadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="28" stdDeviation="22" flood-color="#000" flood-opacity=".55"/></filter>
+    </defs>
+    <g class="ink">
+      <path pathLength="1" d="M692.0,300.0 L719.0,321.8 L716.2,343.4 L684.4,357.5 L678.6,375.9 L696.6,405.7 L686.5,425.0 L651.9,427.3 L640.1,442.7 L646.8,476.8 L630.7,491.5 L597.3,481.9 L581.0,492.3 L575.7,526.6 L555.5,534.9 L527.5,514.4 L508.5,518.6 L491.8,549.0 L470.0,550.0 L450.7,521.2 L431.5,518.6 L405.3,541.5 L384.5,534.9 L376.2,501.2 L359.0,492.3 L326.6,504.8 L309.3,491.5 L313.0,457.0 L299.9,442.7 L265.2,443.4 L253.5,425.0 L268.8,393.8 L261.4,375.9 L228.5,364.7 L223.8,343.4 L248.8,319.3 L248.0,300.0 L221.0,278.2 L223.8,256.6 L255.6,242.5 L261.4,224.1 L243.4,194.3 L253.5,175.0 L288.1,172.7 L299.9,157.3 L293.2,123.2 L309.3,108.5 L342.7,118.1 L359.0,107.7 L364.3,73.4 L384.5,65.1 L412.5,85.6 L431.5,81.4 L448.2,51.0 L470.0,50.0 L489.3,78.8 L508.5,81.4 L534.7,58.5 L555.5,65.1 L563.8,98.8 L581.0,107.7 L613.4,95.2 L630.7,108.5 L627.0,143.0 L640.1,157.3 L674.8,156.6 L686.5,175.0 L671.2,206.2 L678.6,224.1 L711.5,235.3 L716.2,256.6 L691.2,280.7 Z"/>
+      <circle pathLength="1" cx="470" cy="300" r="170"/>
+      <circle pathLength="1" cx="470" cy="300" r="52"/>
+      <circle pathLength="1" cx="470" cy="300" r="22"/>
+      <path pathLength="1" d="M60 60 H250 V150" class="dash"/>
+      <path pathLength="1" d="M250 150 l-8 -16 h16 z"/>
+      <path pathLength="1" d="M616 420 q-40 10 -60 60" class="dash"/>
+      <path pathLength="1" d="M90 480 h150" />
+      <path pathLength="1" d="M90 480 v-60 l14 -30 l14 30 v60" />
+    </g>
+    <g class="ink-lbl">
+      <text x="40" y="44">170</text>
+      <text x="262" y="128">764</text>
+      <text x="130" y="470">766</text>
+      <text x="665" y="520" transform="rotate(-90 665 520)">FIG. 63</text>
+    </g>
+    <g class="card" transform="translate(90 110) rotate(-7 260 170)">
+      <path class="paper" d="M22 0 H520 a10 10 0 0 1 10 10 V330 a10 10 0 0 1 -10 10 H10 a10 10 0 0 1 -10 -10 V22 Z"/>
+      <g class="interp"><text data-col="0" x="32.0" y="28">A</text><text data-col="1" x="57.3" y="28">N</text><text data-col="2" x="82.7" y="28">A</text><text data-col="3" x="108.0" y="28">L</text><text data-col="4" x="133.3" y="28">Y</text><text data-col="5" x="158.7" y="28">T</text><text data-col="6" x="184.0" y="28">I</text><text data-col="7" x="209.3" y="28">C</text><text data-col="8" x="234.7" y="28">S</text><text data-col="9" x="260.0" y="28"> </text><text data-col="10" x="285.3" y="28">C</text><text data-col="11" x="310.7" y="28">O</text><text data-col="12" x="336.0" y="28">M</text><text data-col="13" x="361.3" y="28">P</text><text data-col="14" x="386.7" y="28">U</text><text data-col="15" x="412.0" y="28">T</text><text data-col="16" x="437.3" y="28">I</text><text data-col="17" x="462.7" y="28">N</text><text data-col="18" x="488.0" y="28">G</text></g>
+      <g class="digits"><text data-col="0" x="32.0" y="106.6">0</text><text data-col="0" x="32.0" y="154.3">2</text><text data-col="0" x="32.0" y="178.1">3</text><text data-col="0" x="32.0" y="201.9">4</text><text data-col="0" x="32.0" y="225.7">5</text><text data-col="0" x="32.0" y="249.5">6</text><text data-col="0" x="32.0" y="273.4">7</text><text data-col="0" x="32.0" y="297.2">8</text><text data-col="0" x="32.0" y="321.0">9</text><text data-col="1" x="57.3" y="106.6">0</text><text data-col="1" x="57.3" y="130.5">1</text><text data-col="1" x="57.3" y="154.3">2</text><text data-col="1" x="57.3" y="178.1">3</text><text data-col="1" x="57.3" y="201.9">4</text><text data-col="1" x="57.3" y="249.5">6</text><text data-col="1" x="57.3" y="273.4">7</text><text data-col="1" x="57.3" y="297.2">8</text><text data-col="1" x="57.3" y="321.0">9</text><text data-col="2" x="82.7" y="106.6">0</text><text data-col="2" x="82.7" y="154.3">2</text><text data-col="2" x="82.7" y="178.1">3</text><text data-col="2" x="82.7" y="201.9">4</text><text data-col="2" x="82.7" y="225.7">5</text><text data-col="2" x="82.7" y="249.5">6</text><text data-col="2" x="82.7" y="273.4">7</text><text data-col="2" x="82.7" y="297.2">8</text><text data-col="2" x="82.7" y="321.0">9</text><text data-col="3" x="108.0" y="106.6">0</text><text data-col="3" x="108.0" y="130.5">1</text><text data-col="3" x="108.0" y="154.3">2</text><text data-col="3" x="108.0" y="201.9">4</text><text data-col="3" x="108.0" y="225.7">5</text><text data-col="3" x="108.0" y="249.5">6</text><text data-col="3" x="108.0" y="273.4">7</text><text data-col="3" x="108.0" y="297.2">8</text><text data-col="3" x="108.0" y="321.0">9</text><text data-col="4" x="133.3" y="130.5">1</text><text data-col="4" x="133.3" y="154.3">2</text><text data-col="4" x="133.3" y="178.1">3</text><text data-col="4" x="133.3" y="201.9">4</text><text data-col="4" x="133.3" y="225.7">5</text><text data-col="4" x="133.3" y="249.5">6</text><text data-col="4" x="133.3" y="273.4">7</text><text data-col="4" x="133.3" y="321.0">9</text><text data-col="5" x="158.7" y="130.5">1</text><text data-col="5" x="158.7" y="154.3">2</text><text data-col="5" x="158.7" y="201.9">4</text><text data-col="5" x="158.7" y="225.7">5</text><text data-col="5" x="158.7" y="249.5">6</text><text data-col="5" x="158.7" y="273.4">7</text><text data-col="5" x="158.7" y="297.2">8</text><text data-col="5" x="158.7" y="321.0">9</text><text data-col="6" x="184.0" y="106.6">0</text><text data-col="6" x="184.0" y="130.5">1</text><text data-col="6" x="184.0" y="154.3">2</text><text data-col="6" x="184.0" y="178.1">3</text><text data-col="6" x="184.0" y="201.9">4</text><text data-col="6" x="184.0" y="225.7">5</text><text data-col="6" x="184.0" y="249.5">6</text><text data-col="6" x="184.0" y="273.4">7</text><text data-col="6" x="184.0" y="297.2">8</text><text data-col="7" x="209.3" y="106.6">0</text><text data-col="7" x="209.3" y="130.5">1</text><text data-col="7" x="209.3" y="154.3">2</text><text data-col="7" x="209.3" y="201.9">4</text><text data-col="7" x="209.3" y="225.7">5</text><text data-col="7" x="209.3" y="249.5">6</text><text data-col="7" x="209.3" y="273.4">7</text><text data-col="7" x="209.3" y="297.2">8</text><text data-col="7" x="209.3" y="321.0">9</text><text data-col="8" x="234.7" y="130.5">1</text><text data-col="8" x="234.7" y="178.1">3</text><text data-col="8" x="234.7" y="201.9">4</text><text data-col="8" x="234.7" y="225.7">5</text><text data-col="8" x="234.7" y="249.5">6</text><text data-col="8" x="234.7" y="273.4">7</text><text data-col="8" x="234.7" y="297.2">8</text><text data-col="8" x="234.7" y="321.0">9</text><text data-col="9" x="260.0" y="106.6">0</text><text data-col="9" x="260.0" y="130.5">1</text><text data-col="9" x="260.0" y="154.3">2</text><text data-col="9" x="260.0" y="178.1">3</text><text data-col="9" x="260.0" y="201.9">4</text><text data-col="9" x="260.0" y="225.7">5</text><text data-col="9" x="260.0" y="249.5">6</text><text data-col="9" x="260.0" y="273.4">7</text><text data-col="9" x="260.0" y="297.2">8</text><text data-col="9" x="260.0" y="321.0">9</text><text data-col="10" x="285.3" y="106.6">0</text><text data-col="10" x="285.3" y="130.5">1</text><text data-col="10" x="285.3" y="154.3">2</text><text data-col="10" x="285.3" y="201.9">4</text><text data-col="10" x="285.3" y="225.7">5</text><text data-col="10" x="285.3" y="249.5">6</text><text data-col="10" x="285.3" y="273.4">7</text><text data-col="10" x="285.3" y="297.2">8</text><text data-col="10" x="285.3" y="321.0">9</text><text data-col="11" x="310.7" y="106.6">0</text><text data-col="11" x="310.7" y="130.5">1</text><text data-col="11" x="310.7" y="154.3">2</text><text data-col="11" x="310.7" y="178.1">3</text><text data-col="11" x="310.7" y="201.9">4</text><text data-col="11" x="310.7" y="225.7">5</text><text data-col="11" x="310.7" y="273.4">7</text><text data-col="11" x="310.7" y="297.2">8</text><text data-col="11" x="310.7" y="321.0">9</text><text data-col="12" x="336.0" y="106.6">0</text><text data-col="12" x="336.0" y="130.5">1</text><text data-col="12" x="336.0" y="154.3">2</text><text data-col="12" x="336.0" y="178.1">3</text><text data-col="12" x="336.0" y="225.7">5</text><text data-col="12" x="336.0" y="249.5">6</text><text data-col="12" x="336.0" y="273.4">7</text><text data-col="12" x="336.0" y="297.2">8</text><text data-col="12" x="336.0" y="321.0">9</text><text data-col="13" x="361.3" y="106.6">0</text><text data-col="13" x="361.3" y="130.5">1</text><text data-col="13" x="361.3" y="154.3">2</text><text data-col="13" x="361.3" y="178.1">3</text><text data-col="13" x="361.3" y="201.9">4</text><text data-col="13" x="361.3" y="225.7">5</text><text data-col="13" x="361.3" y="249.5">6</text><text data-col="13" x="361.3" y="297.2">8</text><text data-col="13" x="361.3" y="321.0">9</text><text data-col="14" x="386.7" y="130.5">1</text><text data-col="14" x="386.7" y="154.3">2</text><text data-col="14" x="386.7" y="178.1">3</text><text data-col="14" x="386.7" y="225.7">5</text><text data-col="14" x="386.7" y="249.5">6</text><text data-col="14" x="386.7" y="273.4">7</text><text data-col="14" x="386.7" y="297.2">8</text><text data-col="14" x="386.7" y="321.0">9</text><text data-col="15" x="412.0" y="130.5">1</text><text data-col="15" x="412.0" y="154.3">2</text><text data-col="15" x="412.0" y="201.9">4</text><text data-col="15" x="412.0" y="225.7">5</text><text data-col="15" x="412.0" y="249.5">6</text><text data-col="15" x="412.0" y="273.4">7</text><text data-col="15" x="412.0" y="297.2">8</text><text data-col="15" x="412.0" y="321.0">9</text><text data-col="16" x="437.3" y="106.6">0</text><text data-col="16" x="437.3" y="130.5">1</text><text data-col="16" x="437.3" y="154.3">2</text><text data-col="16" x="437.3" y="178.1">3</text><text data-col="16" x="437.3" y="201.9">4</text><text data-col="16" x="437.3" y="225.7">5</text><text data-col="16" x="437.3" y="249.5">6</text><text data-col="16" x="437.3" y="273.4">7</text><text data-col="16" x="437.3" y="297.2">8</text><text data-col="17" x="462.7" y="106.6">0</text><text data-col="17" x="462.7" y="130.5">1</text><text data-col="17" x="462.7" y="154.3">2</text><text data-col="17" x="462.7" y="178.1">3</text><text data-col="17" x="462.7" y="201.9">4</text><text data-col="17" x="462.7" y="249.5">6</text><text data-col="17" x="462.7" y="273.4">7</text><text data-col="17" x="462.7" y="297.2">8</text><text data-col="17" x="462.7" y="321.0">9</text><text data-col="18" x="488.0" y="106.6">0</text><text data-col="18" x="488.0" y="130.5">1</text><text data-col="18" x="488.0" y="154.3">2</text><text data-col="18" x="488.0" y="178.1">3</text><text data-col="18" x="488.0" y="201.9">4</text><text data-col="18" x="488.0" y="225.7">5</text><text data-col="18" x="488.0" y="249.5">6</text><text data-col="18" x="488.0" y="297.2">8</text><text data-col="18" x="488.0" y="321.0">9</text></g>
+      <g class="rowlbl"><text x="13" y="58.0">12</text><text x="13" y="81.8">11</text><text x="13" y="105.6">0</text><text x="13" y="129.5">1</text><text x="13" y="153.3">2</text><text x="13" y="177.1">3</text><text x="13" y="200.9">4</text><text x="13" y="224.7">5</text><text x="13" y="248.5">6</text><text x="13" y="272.4">7</text><text x="13" y="296.2">8</text><text x="13" y="320.0">9</text></g>
+      <g class="holes"><rect class="hole" data-col="0" x="26.5" y="44.5" width="11" height="19" rx="4" style="--d:1.10s"/><rect class="hole" data-col="0" x="26.5" y="116.0" width="11" height="19" rx="4" style="--d:1.13s"/><rect class="hole" data-col="1" x="51.8" y="68.3" width="11" height="19" rx="4" style="--d:1.19s"/><rect class="hole" data-col="1" x="51.8" y="211.2" width="11" height="19" rx="4" style="--d:1.25s"/><rect class="hole" data-col="2" x="77.2" y="44.5" width="11" height="19" rx="4" style="--d:1.25s"/><rect class="hole" data-col="2" x="77.2" y="116.0" width="11" height="19" rx="4" style="--d:1.28s"/><rect class="hole" data-col="3" x="102.5" y="68.3" width="11" height="19" rx="4" style="--d:1.34s"/><rect class="hole" data-col="3" x="102.5" y="163.6" width="11" height="19" rx="4" style="--d:1.38s"/><rect class="hole" data-col="4" x="127.8" y="92.1" width="11" height="19" rx="4" style="--d:1.42s"/><rect class="hole" data-col="4" x="127.8" y="282.7" width="11" height="19" rx="4" style="--d:1.50s"/><rect class="hole" data-col="5" x="153.2" y="92.1" width="11" height="19" rx="4" style="--d:1.50s"/><rect class="hole" data-col="5" x="153.2" y="163.6" width="11" height="19" rx="4" style="--d:1.53s"/><rect class="hole" data-col="6" x="178.5" y="44.5" width="11" height="19" rx="4" style="--d:1.55s"/><rect class="hole" data-col="6" x="178.5" y="306.5" width="11" height="19" rx="4" style="--d:1.66s"/><rect class="hole" data-col="7" x="203.8" y="44.5" width="11" height="19" rx="4" style="--d:1.62s"/><rect class="hole" data-col="7" x="203.8" y="163.6" width="11" height="19" rx="4" style="--d:1.68s"/><rect class="hole" data-col="8" x="229.2" y="92.1" width="11" height="19" rx="4" style="--d:1.72s"/><rect class="hole" data-col="8" x="229.2" y="139.8" width="11" height="19" rx="4" style="--d:1.74s"/><rect class="hole" data-col="10" x="279.8" y="44.5" width="11" height="19" rx="4" style="--d:1.85s"/><rect class="hole" data-col="10" x="279.8" y="163.6" width="11" height="19" rx="4" style="--d:1.90s"/><rect class="hole" data-col="11" x="305.2" y="68.3" width="11" height="19" rx="4" style="--d:1.94s"/><rect class="hole" data-col="11" x="305.2" y="235.0" width="11" height="19" rx="4" style="--d:2.00s"/><rect class="hole" data-col="12" x="330.5" y="68.3" width="11" height="19" rx="4" style="--d:2.01s"/><rect class="hole" data-col="12" x="330.5" y="187.4" width="11" height="19" rx="4" style="--d:2.06s"/><rect class="hole" data-col="13" x="355.8" y="68.3" width="11" height="19" rx="4" style="--d:2.08s"/><rect class="hole" data-col="13" x="355.8" y="258.9" width="11" height="19" rx="4" style="--d:2.17s"/><rect class="hole" data-col="14" x="381.2" y="92.1" width="11" height="19" rx="4" style="--d:2.17s"/><rect class="hole" data-col="14" x="381.2" y="187.4" width="11" height="19" rx="4" style="--d:2.21s"/><rect class="hole" data-col="15" x="406.5" y="92.1" width="11" height="19" rx="4" style="--d:2.25s"/><rect class="hole" data-col="15" x="406.5" y="163.6" width="11" height="19" rx="4" style="--d:2.27s"/><rect class="hole" data-col="16" x="431.8" y="44.5" width="11" height="19" rx="4" style="--d:2.30s"/><rect class="hole" data-col="16" x="431.8" y="306.5" width="11" height="19" rx="4" style="--d:2.41s"/><rect class="hole" data-col="17" x="457.2" y="68.3" width="11" height="19" rx="4" style="--d:2.38s"/><rect class="hole" data-col="17" x="457.2" y="211.2" width="11" height="19" rx="4" style="--d:2.44s"/><rect class="hole" data-col="18" x="482.5" y="44.5" width="11" height="19" rx="4" style="--d:2.45s"/><rect class="hole" data-col="18" x="482.5" y="258.9" width="11" height="19" rx="4" style="--d:2.54s"/></g>
+      <text class="serial" x="506" y="330">0314</text>
+      <g class="hits"><rect class="colhit" data-col="0" data-ch="A" data-code="12 + 1" x="19.3" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="1" data-ch="N" data-code="11 + 5" x="44.7" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="2" data-ch="A" data-code="12 + 1" x="70.0" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="3" data-ch="L" data-code="11 + 3" x="95.3" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="4" data-ch="Y" data-code="0 + 8" x="120.7" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="5" data-ch="T" data-code="0 + 3" x="146.0" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="6" data-ch="I" data-code="12 + 9" x="171.3" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="7" data-ch="C" data-code="12 + 3" x="196.7" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="8" data-ch="S" data-code="0 + 2" x="222.0" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="9" data-ch=" " data-code="" x="247.3" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="10" data-ch="C" data-code="12 + 3" x="272.7" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="11" data-ch="O" data-code="11 + 6" x="298.0" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="12" data-ch="M" data-code="11 + 4" x="323.3" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="13" data-ch="P" data-code="11 + 7" x="348.7" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="14" data-ch="U" data-code="0 + 4" x="374.0" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="15" data-ch="T" data-code="0 + 3" x="399.3" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="16" data-ch="I" data-code="12 + 9" x="424.7" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="17" data-ch="N" data-code="11 + 5" x="450.0" y="34.1" width="25.3" height="293.8"/><rect class="colhit" data-col="18" data-ch="G" data-code="12 + 7" x="475.3" y="34.1" width="25.3" height="293.8"/></g>
+    </g>
+  </svg>
+</section>
+
+<!-- ═══════════════════════════ Quiz (paper) ═══════════════════════════ -->
+<!-- Holding slide for the 8:00 paper quiz. The "Start" link runs a 30-minute countdown on the slide (click it again to pause). -->
+<section class="slide" id="quiz" data-title="Quiz" style="justify-content:center;align-items:center;gap:34px">
+  <div class="chip amber">Quiz · Lectures 1 and 2</div>
+  <div id="quiz-timer" class="timer">30:00</div>
+  <div class="row" style="gap:16px">
+    <a class="timer-btn" href="#" data-minutes="30" id="quiz-start">Start</a>
+    <a class="timer-btn ghost" href="#" id="quiz-reset">Reset</a>
+  </div>
+  <div class="row" style="gap:28px;margin-top:10px">
+    <div class="card col qrule"><b>Closed book</b><span>Notes, laptops and phones away</span></div>
+    <div class="card col qrule"><b>Pen and paper</b><span>Multiple choice and fill in the blank</span></div>
+    <div class="card col qrule"><b>Questions?</b><span>Raise your hand; I’ll come to you</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Agenda ═══════════════════════════ -->
+<section class="slide" data-title="Today: two sessions">
+  <h1 class="title">Today</h1>
+  <div class="row fill" style="gap:40px;justify-content:center;align-items:center"><div class="row" style="gap:40px;align-items:stretch">
+    <div class="card glow-cyan col" data-f="1" style="width:520px;gap:16px;padding:28px 34px">
+      <div class="chip" style="align-self:flex-start">Session 1 · after the quiz</div>
+      <ol class="list" style="font-size:24px;line-height:1.35;margin:0">
+        <li><b>Homework debrief</b><br><span class="muted" style="font-size:19px">what the data was hiding</span></li>
+        <li><b>GitHub Actions</b><br><span class="muted" style="font-size:19px"><span class="amber">Hands-on</span>: run your tests on every push</span></li>
+        <li><b>Optuna</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: tune a credit-default model</span></li>
+      </ol>
+    </div>
+    <div class="card glow-red col" data-f="2" style="width:520px;gap:16px;padding:28px 34px">
+      <div class="chip red" style="align-self:flex-start">Session 2 · 1h 45m</div>
+      <ol class="list" style="font-size:24px;line-height:1.35;margin:0;counter-reset:n 3">
+        <li><b>FastAPI</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: serve that model</span></li>
+        <li><b>LLM API</b><br><span class="muted" style="font-size:19px">two things that surprise people</span></li>
+        <li><b>Coding with AI agents</b><br><span class="muted" style="font-size:19px"><span class="amber">Demos</span>: Copilot agent mode, a skill</span></li>
+        <li><b>Wrap-up</b> and your questions</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" data-title="Start now: update the repo">
+  <h1 class="title">Start Now: Update the Course Repo</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="term" style="width:640px"><div class="bar"><i></i><i></i><i></i><span>Git Bash (Mac: Terminal)</span></div>
+      <div class="body" style="font-size:18px;line-height:1.8;white-space:nowrap"><span class="dim">$</span> cd dapt-619<br><span class="dim">$</span> git pull<br><span class="dim">$</span> conda activate dapt619<br><span class="dim">$</span> pip install -r requirements.txt<br><span class="dim">$</span> pytest -q src/test_credit_api.py</div></div>
+    <div class="col" style="gap:16px;width:440px">
+      <p data-f="1" style="font-size:20px;margin:0;line-height:1.5"><code>requirements.txt</code> has two new packages: <code>httpx</code> (testing an API) and <code>requests</code> (calling one). Everything else is already installed.</p>
+      <p data-f="2" style="font-size:20px;margin:0;line-height:1.5">The last line should end with <span class="green"><b>7 passed</b></span>.</p>
+      <p data-f="3" class="muted" style="font-size:17px;margin:0;line-height:1.5">Today’s how-tos: <code>class-material/github-actions.md</code>, <code>optuna.md</code>, <code>fastapi.md</code>, <code>llm-api.md</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Section 01: Homework debrief ═══════════════════════════ -->
+<!-- Numbers from instructor/homework/answer_key.md (seed 314 data). Keep it general: no student names or grades. -->
+<section class="slide section" id="hw" data-section="Homework" data-title="Homework debrief">
+  <div class="kicker">Section 01</div>
+  <h1>Homework <span>Debrief</span></h1>
+  <p class="teaser">What <code class="plain">churn_raw.csv</code> was hiding, and what a good answer looks like.</p>
+  <svg class="big-ico ico"><use href="#i-doc"/></svg>
+  <div class="secnum">01</div>
+</section>
+
+<section class="slide" data-section="Homework" data-title="Six problems in the raw data">
+  <h1 class="title">Six Problems in the Raw Data</h1>
+  <div class="fill" style="align-items:center">
+  <table class="spec wide" style="width:1080px">
+    <tr><th>#</th><th style="text-align:left">Problem</th><th>Rows</th><th style="text-align:left">A reasonable decision</th></tr>
+    <tr data-f="1"><td>1</td><td style="text-align:left">Exact duplicate rows (loaded twice)</td><td>20</td><td style="text-align:left">Drop the copies</td></tr>
+    <tr data-f="1"><td>2</td><td style="text-align:left"><code>total_charges</code> blank when <code>tenure_months</code> is 0</td><td>42</td><td style="text-align:left">Set to 0: they haven’t been billed yet. Dropping them throws away the newest, riskiest customers.</td></tr>
+    <tr data-f="1"><td>3</td><td style="text-align:left"><code>age</code> is 0: a missing value in disguise</td><td>35</td><td style="text-align:left">Set to missing and impute, or drop (about 1%)</td></tr>
+    <tr data-f="1"><td>4</td><td style="text-align:left"><code>month-to-month</code> vs <code>Month-to-month</code>; a trailing space in <code>"Electronic check "</code></td><td>71</td><td style="text-align:left">Normalize the labels, or you get extra dummy columns</td></tr>
+    <tr data-f="1"><td>5</td><td style="text-align:left">Negative <code>monthly_charges</code></td><td>4</td><td style="text-align:left">A sign error: <code>total_charges</code> is positive and matches the amount × tenure. Flip the sign, or drop the 4 rows.</td></tr>
+    <tr data-f="2" class="hl"><td>6</td><td style="text-align:left"><code>cancellation_reason</code></td><td>877</td><td style="text-align:left">No test catches this one; see the next slide.</td></tr>
+  </table>
+  <p data-f="1" class="muted" style="font-size:17px;margin:20px 0 0">A test can find problems 1–5. Most of the credit is for explaining <b>why</b> you make each decision.</p>
+  </div>
+</section>
+
+<section class="slide" data-section="Homework" data-title="The one no test catches">
+  <h1 class="title">The One No Test Catches</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:560px">
+      <p style="font-size:23px;margin:0;line-height:1.5"><code>cancellation_reason</code> is filled in for <b>all 877</b> customers who churned, and for <b>nobody</b> else.</p>
+      <p data-f="1" style="font-size:23px;margin:0;line-height:1.5">Keep it, and even logistic regression gets an AUC of <b class="red">1.000</b>.</p>
+      <p data-f="2" style="font-size:23px;margin:0;line-height:1.5">But we only learn the reason <b>after</b> the customer has left. At the moment we need the prediction, this column is <b>always empty</b>.</p>
+    </div>
+    <div class="card glow-amber col" data-f="3" style="width:480px;gap:14px">
+      <div class="chip amber" style="align-self:flex-start">Leakage</div>
+      <p style="font-size:21px;margin:0;line-height:1.5">A feature that contains the answer. The model looks perfect on your data and is useless in practice.</p>
+      <p style="font-size:21px;margin:0;line-height:1.5"><span class="think"><svg class="ico"><use href="#i-think"/></svg></span>For every column, ask: <b>would I know this at the moment I make the prediction?</b></p>
+      <p class="muted" style="font-size:17px;margin:0;line-height:1.5">When the AUC is close to 1.0, check for leakage before you trust it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="Homework" data-title="Which model would you pick?">
+  <h1 class="title">Which Model Would You Pick?</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:14px">
+      <table class="spec" style="white-space:nowrap">
+        <tr><th style="text-align:left">Model</th><th>AUC (3-fold)</th><th>Time</th></tr>
+        <tr><td style="text-align:left">Logistic regression</td><td>0.832 ± 0.002</td><td>&lt; 0.1 s</td></tr>
+        <tr><td style="text-align:left">Gradient boosting (defaults)</td><td>0.802 ± 0.002</td><td>~0.4 s</td></tr>
+        <tr><td style="text-align:left">TabICL</td><td>0.838 ± 0.007</td><td>2–25 s</td></tr>
+      </table>
+      <p class="muted" style="font-size:15px;margin:0">± is the standard deviation of the AUC across the 3 folds. Cleaned data, leakage column dropped, seed 314. Your numbers may differ a little.</p>
+    </div>
+    <div class="col" style="gap:16px;width:500px">
+      <p data-f="1" style="font-size:21px;margin:0;line-height:1.5"><span class="badge">1</span> Gradient boosting <b>without tuning</b> came last. We will tune one with Optuna later today.</p>
+      <p data-f="2" style="font-size:21px;margin:0;line-height:1.5"><span class="badge">2</span> TabICL leads by 0.006, which is less than its own fold-to-fold spread (<b>± 0.007</b>). I would call it a tie.</p>
+      <p data-f="3" style="font-size:21px;margin:0;line-height:1.5"><span class="badge">3</span> For a retention call list, logistic regression is fast, cheap to retrain, and easy to explain: <i>“month-to-month, fiber, and new.”</i></p>
+      <p data-f="4" class="amber" style="font-size:20px;margin:0;line-height:1.5">A good answer also considers speed, cost, how easy the model is to explain, and its license.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Section 02: GitHub Actions ═══════════════════════════ -->
+<section class="slide section" id="ci" data-section="CI" data-title="GitHub Actions">
+  <div class="kicker">Section 02</div>
+  <h1>GitHub <span>Actions</span></h1>
+  <p class="teaser">A teammate who runs your tests every time you push, and never forgets.</p>
+  <svg class="big-ico ico"><use href="#i-robot"/></svg>
+  <div class="secnum">02</div>
+</section>
+
+<!-- Knight Capital, Aug 1, 2012: SEC order (Oct 2013). A technician copied new RLP code to 7 of 8 SMARS servers; the 8th still had
+     the old "Power Peg" code, which a repurposed flag switched back on. ~4 million executions in 45 minutes; loss = $460M (SEC order, para. 17);
+     Knight's own first estimate, widely quoted in the press, was $440M. Knight was acquired by Getco within months. -->
+<section class="slide" data-section="CI" data-title="Knight Capital, Aug 1, 2012">
+  <h1 class="title">Knight Capital · August 1, 2012</h1>
+  <div class="row fill" style="gap:44px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:600px">
+      <p style="font-size:22px;margin:0;line-height:1.5">Knight Capital was one of the largest stock traders in the US. In the days before August 1, a technician installed new trading code on its <b>8 servers</b>, by hand.</p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">The technician copied the new code to <b>7</b> of them and missed the 8th. That server still had old code that had not been used for years, and the new release switched it back on.</p>
+      <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">When the market opened at 9:30 am, the 8th server started sending millions of orders that nobody intended to send.</p>
+      <p data-f="4" class="muted" style="font-size:18px;margin:0;line-height:1.5">The process depended on one person completing a long checklist perfectly, every time.</p>
+    </div>
+    <div class="col" data-f="3" style="gap:18px;align-items:center;width:420px">
+      <div class="bignum red">45 min</div>
+      <div class="bignum amber">$460M</div>
+      <p class="muted center" style="font-size:18px;margin:0">lost. The company was sold within months.</p>
+    </div>
+  </div>
+  <div class="foot">SEC order on Knight Capital (2013): <a href="https://www.sec.gov/litigation/admin/2013/34-70694.pdf" target="_blank">sec.gov/litigation/admin/2013/34-70694.pdf</a></div>
+</section>
+
+<section class="slide" data-section="CI" data-title="Works on my machine">
+  <h1 class="title">“It Works on My Machine”</h1>
+  <div class="row fill" style="gap:50px;justify-content:center;align-items:center">
+    <img src="assets/worksonmymachine.png" alt="Works on my machine badge" style="height:300px;border-radius:12px">
+    <div class="col" style="gap:20px;width:600px">
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Tests only protect you <b>if somebody runs them</b>. People forget, especially right before a deadline.</p>
+      <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">Your laptop has files and packages your repo doesn’t: a data file you never committed, a package you installed months ago.</p>
+      <p data-f="3" style="font-size:22px;margin:0;line-height:1.5"><b class="cyan">Continuous integration (CI)</b>: on every push, a <b>fresh computer</b> gets your repo, installs what you listed, and runs your tests. It follows the same steps every time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="CI" data-title="What happens when you push">
+  <h1 class="title">What Happens When You Push</h1>
+  <div class="diagram" style="height:330px;flex:none;margin-top:30px">
+    <div class="box dark" style="left:0;top:60px;width:180px;height:90px">git push</div>
+    <div class="box dark" data-f="1" style="left:240px;top:60px;width:200px;height:90px">fresh Linux<br>computer</div>
+    <div class="box dark" data-f="2" style="left:500px;top:60px;width:200px;height:90px">install Python<br>+ packages</div>
+    <div class="box dark" data-f="3" style="left:760px;top:60px;width:180px;height:90px"><code>pytest</code></div>
+    <div class="box" data-f="4" style="left:1000px;top:10px;width:136px;height:80px;border-color:var(--green);color:var(--green);font-size:26px">✓</div>
+    <div class="box" data-f="4" style="left:1000px;top:120px;width:136px;height:80px;border-color:var(--red);color:var(--red);font-size:26px">✗</div>
+    <svg class="wires">
+      <line x1="182" y1="105" x2="234" y2="105" marker-end="url(#arr-m)" data-f="1"/>
+      <line x1="442" y1="105" x2="494" y2="105" marker-end="url(#arr-m)" data-f="2"/>
+      <line x1="702" y1="105" x2="754" y2="105" marker-end="url(#arr-m)" data-f="3"/>
+      <line x1="942" y1="95" x2="994" y2="55" marker-end="url(#arr-g)" data-f="4"/>
+      <line x1="942" y1="115" x2="994" y2="155" marker-end="url(#arr-r)" data-f="4"/>
+    </svg>
+    <div class="lbl" style="left:0;width:180px;top:170px;font-size:16px">you, as usual</div>
+    <div class="lbl" data-f="1" style="left:240px;width:200px;top:170px;font-size:16px">GitHub lends you one for free, then throws it away</div>
+    <div class="lbl" data-f="2" style="left:500px;width:200px;top:170px;font-size:16px">only what your repo says to install</div>
+    <div class="lbl" data-f="3" style="left:760px;width:180px;top:170px;font-size:16px">your tests, exactly as on your laptop</div>
+    <div class="lbl" data-f="4" style="left:990px;width:160px;top:220px;font-size:16px">next to the commit on GitHub</div>
+  </div>
+  <p class="center" data-f="5" style="font-size:22px;margin:0">The instructions live in your repo, in one file: <code>.github/workflows/tests.yml</code></p>
+</section>
+
+<section class="slide" data-section="CI" data-title="Anatomy of a workflow file">
+  <h1 class="title">Anatomy of a Workflow File</h1>
+  <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">.github/workflows/tests.yml</div>
+<pre class="src" style="font-size:18px;line-height:1.55"><span class="c"><span class="hlx" data-fh="1">name: tests</span></span>
+
+<span class="hlx" data-fh="2"><span class="kw">on</span>: [push, pull_request]</span>
+
+<span class="kw">jobs</span>:
+  test:
+    <span class="hlx" data-fh="3"><span class="kw">runs-on</span>: ubuntu-latest</span>
+    <span class="kw">steps</span>:
+      - <span class="hlx" data-fh="4">uses: actions/checkout@v7</span>
+      - <span class="hlx" data-fh="4">uses: actions/setup-python@v7</span>
+        with:
+          python-version: <span class="s">"3.12"</span>
+      - name: Install packages
+        <span class="hlx" data-fh="5">run: pip install polars pandas pyarrow pytest</span>
+      - name: Run the cleaning tests
+        <span class="hlx" data-fh="6">run: pytest -v tests/test_cleaning.py</span></pre>
+    </div>
+    <div class="col" style="gap:12px;width:420px;font-size:19px;line-height:1.45">
+      <div data-f="1"><span class="badge">1</span> a name, shown in the <b>Actions</b> tab</div>
+      <div data-f="2"><span class="badge">2</span> <b>when</b> to run: every push, every pull request</div>
+      <div data-f="3"><span class="badge">3</span> <b>where</b>: a fresh Ubuntu computer</div>
+      <div data-f="4"><span class="badge">4</span> ready-made steps (<b>actions</b>) published by GitHub: copy the repo, install Python. <code>@v7</code> is the action’s version.</div>
+      <div data-f="5"><span class="badge">5</span> <code>pip install</code>, but only the four packages these tests need. The full <code>requirements.txt</code> would also download PyTorch on every run.</div>
+      <div data-f="6"><span class="badge">6</span> the same <code>pytest</code> you type</div>
+      <div data-f="6" class="muted" style="font-size:17px;margin-top:6px">The <code style="white-space:nowrap">pip install</code> line has no version numbers, so CI installs the latest release of each package. To match your laptop exactly, pin them: <code>polars==2.1.0</code>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section quiz" data-section="CI · Hands-on" data-title="Hands-on: CI for your homework repo">
+  <div class="kicker green">Hands-on · 10 min</div>
+  <h1>CI for Your Homework Repo</h1>
+  <pre style="margin-top:30px;font-size:17px;line-height:1.65;color:var(--text);max-width:900px;position:relative;z-index:1"><span class="dim">$</span> cd dapt619-churn-&lt;your-last-name&gt;
+<span class="dim">$</span> git switch -c ci            <span class="dim"># a new branch: main stays as you submitted it</span>
+<span class="dim">$</span> mkdir -p .github/workflows
+<span class="dim">$</span> cp ../dapt-619/class-material/templates/tests.yml .github/workflows/
+<span class="dim">$</span> git add .github &amp;&amp; git commit -m "Run the cleaning tests on every push"
+<span class="dim">$</span> git push -u origin ci       <span class="dim"># then open the Actions tab on GitHub</span></pre>
+  <p class="muted" style="font-size:18px;margin:18px 0 0">Then break a test on purpose, push, and watch it turn red. Steps: <code>class-material/github-actions.md</code></p>
+  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-robot"/></svg>
+</section>
+
+<section class="slide" data-section="CI" data-title="Two choices in that file">
+  <h1 class="title">Two Choices in That File</h1>
+  <div class="row fill eq" style="gap:34px;justify-content:center">
+    <div class="card col" data-f="1" style="width:500px;gap:12px">
+      <b style="font-size:22px">Why only <code>test_cleaning.py</code>?</b>
+      <p style="font-size:19px;margin:0;line-height:1.5"><code>test_raw_data.py</code> is <b>supposed</b> to fail: those failures are how you found the data problems.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">CI guards your <b>code</b>: does <code>clean()</code> still do its job after every change?</p>
+    </div>
+    <div class="card col" data-f="2" style="width:500px;gap:12px">
+      <b style="font-size:22px">Why only four packages?</b>
+      <p style="font-size:19px;margin:0;line-height:1.5">The computer starts empty <b>every time</b>, so every package is downloaded on every run.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">Your full <code>requirements.txt</code> includes PyTorch (about 2 GB on Linux). The cleaning tests need four packages and finish in about a minute.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Section 03: Optuna ═══════════════════════════ -->
+<section class="slide section" id="optuna" data-section="Optuna" data-title="Optuna">
+  <div class="kicker">Section 03</div>
+  <h1><span>Optuna</span></h1>
+  <p class="teaser">Hyperparameter tuning: a systematic way to choose your model’s settings.</p>
+  <svg class="big-ico ico"><use href="#i-dial"/></svg>
+  <div class="secnum">03</div>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="Baking cookies with a new oven">
+  <h1 class="title">Baking Cookies with a New Oven</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:560px">
+      <p style="font-size:23px;margin:0;line-height:1.5">You choose the <b class="amber">temperature</b> and the <b class="amber">baking time</b> before the tray goes in.</p>
+      <p data-f="1" style="font-size:23px;margin:0;line-height:1.5">You only find out if they were good by <b>baking a batch</b> and tasting it. Each batch costs time and dough.</p>
+      <p data-f="2" style="font-size:23px;margin:0;line-height:1.5">How do you find the best settings in <b>as few batches as possible</b>?</p>
+    </div>
+    <div class="col" style="gap:14px;width:480px">
+      <div class="card col" data-f="3" style="gap:6px"><span class="chip amber" style="align-self:flex-start">Hyperparameter</span><span style="font-size:19px;line-height:1.5">Chosen <b>before</b> training. Oven temperature. <code>max_depth</code>, <code>learning_rate</code>.</span></div>
+      <div class="card col" data-f="4" style="gap:6px"><span class="chip" style="align-self:flex-start">Parameter</span><span style="font-size:19px;line-height:1.5">Learned <b>from the data</b> during training. How the dough rises. Coefficients, tree splits.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="Hyperparameter or not?">
+  <h1 class="title">Hyperparameter or Not?</h1>
+  <div class="fill" style="justify-content:center;align-items:center">
+  <table class="names">
+    <tr><td>The intercept in logistic regression</td><td data-f="1"><span class="v bad">✗ No.</span> Learned from the data.</td></tr>
+    <tr><td>The number of trees in a random forest</td><td data-f="2"><span class="v good">✓ Yes.</span> Chosen before training.</td></tr>
+    <tr><td>The weights of a neural network</td><td data-f="3"><span class="v bad">✗ No.</span> They are what training learns.</td></tr>
+    <tr><td>The number of layers in a neural network</td><td data-f="4"><span class="v good">✓ Yes.</span> It sets the model’s shape.</td></tr>
+    <tr><td>The random seed</td><td data-f="5"><span class="v ok">~ Not really.</span> Chosen before, but tuning it just finds a lucky split.</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- Bergstra & Bengio, "Random Search for Hyper-Parameter Optimization", JMLR 13 (2012). Their Figure 1 is the classic picture:
+     with 9 trials, a 3×3 grid tests only 3 values of the important parameter; random search tests 9. -->
+<section class="slide" data-section="Optuna" data-title="Grid search vs random search">
+  <h1 class="title">Grid Search vs Random Search</h1>
+  <div class="row fill" style="gap:60px;justify-content:center;align-items:center">
+    <div class="col" style="gap:10px;align-items:center">
+      <b style="font-size:20px">Grid · 9 trials</b>
+      <svg width="300" height="300" viewBox="0 0 300 300" class="gvr">
+        <rect x="40" y="10" width="250" height="230" class="plotbox"/>
+        <path class="curve" d="M40 290 C 90 290, 110 250, 150 250 S 205 290, 290 290"/>
+        <g class="pts"><circle cx="80" cy="50" r="7"/><circle cx="165" cy="50" r="7"/><circle cx="250" cy="50" r="7"/><circle cx="80" cy="125" r="7"/><circle cx="165" cy="125" r="7"/><circle cx="250" cy="125" r="7"/><circle cx="80" cy="200" r="7"/><circle cx="165" cy="200" r="7"/><circle cx="250" cy="200" r="7"/></g>
+        <g class="ticks" data-f="2"><line x1="80" y1="240" x2="80" y2="282"/><line x1="165" y1="240" x2="165" y2="282"/><line x1="250" y1="240" x2="250" y2="282"/></g>
+        <text x="165" y="300" class="ax">important setting →</text>
+        <text x="20" y="125" class="ax" transform="rotate(-90 20 125)">unimportant →</text>
+      </svg>
+      <span data-f="2" class="red" style="font-size:18px">only <b>3</b> different values of the setting that matters</span>
+    </div>
+    <div class="col" style="gap:10px;align-items:center" data-f="1">
+      <b style="font-size:20px">Random · 9 trials</b>
+      <svg width="300" height="300" viewBox="0 0 300 300" class="gvr">
+        <rect x="40" y="10" width="250" height="230" class="plotbox"/>
+        <path class="curve" d="M40 290 C 90 290, 110 250, 150 250 S 205 290, 290 290"/>
+        <g class="pts"><circle cx="62" cy="160" r="7"/><circle cx="95" cy="40" r="7"/><circle cx="118" cy="210" r="7"/><circle cx="141" cy="95" r="7"/><circle cx="157" cy="180" r="7"/><circle cx="183" cy="60" r="7"/><circle cx="208" cy="140" r="7"/><circle cx="236" cy="220" r="7"/><circle cx="270" cy="85" r="7"/></g>
+        <g class="ticks" data-f="2"><line x1="62" y1="240" x2="62" y2="282"/><line x1="95" y1="240" x2="95" y2="282"/><line x1="118" y1="240" x2="118" y2="282"/><line x1="141" y1="240" x2="141" y2="282"/><line x1="157" y1="240" x2="157" y2="282"/><line x1="183" y1="240" x2="183" y2="282"/><line x1="208" y1="240" x2="208" y2="282"/><line x1="236" y1="240" x2="236" y2="282"/><line x1="270" y1="240" x2="270" y2="282"/></g>
+        <text x="165" y="300" class="ax">important setting →</text>
+      </svg>
+      <span data-f="2" class="green" style="font-size:18px"><b>9</b> different values, for the same cost</span>
+    </div>
+    <div class="col" data-f="3" style="gap:14px;width:330px">
+      <p style="font-size:20px;margin:0;line-height:1.5">James Bergstra and Yoshua Bengio, <b>2012</b>: usually only a few settings really matter, and you don’t know which ones in advance.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">So a grid wastes most of its trials repeating the same values of the one that counts.</p>
+    </div>
+  </div>
+  <div class="foot">Bergstra &amp; Bengio, “Random Search for Hyper-Parameter Optimization,” JMLR 13 (2012) · the curve: how much the score depends on each setting</div>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="Smarter: learn from earlier trials">
+  <h1 class="title">Smarter Still: Learn from Earlier Trials</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:560px">
+      <p style="font-size:22px;margin:0;line-height:1.5">Random search ignores what the earlier trials showed. A good cook uses it: after a burnt batch at 450°F, the next one goes in cooler.</p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5"><b class="cyan">Bayesian optimization</b> does the same: split past trials into “good” and “bad”, and try next where the good ones cluster.</p>
+      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">Optuna’s default is one such method, <b>TPE</b> (Bergstra et al., 2011). The first ~10 trials are random; after that it starts aiming.</p>
+    </div>
+    <div class="card col" data-f="3" style="width:470px;gap:14px;align-items:center">
+      <img src="assets/optuna-logo.png" alt="Optuna" style="width:320px;background:#fff;border-radius:10px;padding:10px 16px">
+      <p style="font-size:18px;margin:0;line-height:1.5">Built at <b>Preferred Networks</b> in Tokyo; open source since 2018, paper at KDD 2019.</p>
+      <p class="muted" style="font-size:17px;margin:0;line-height:1.5">Works with scikit-learn, XGBoost, LightGBM, PyTorch… anything you can train in a Python function.</p>
+    </div>
+  </div>
+  <div class="foot"><a href="https://optuna.org" target="_blank">optuna.org</a> · Akiba et al., “Optuna: A Next-generation Hyperparameter Optimization Framework,” KDD 2019</div>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="Why not just try everything?">
+  <h1 class="title">Why Not Just Try Everything?</h1>
+  <div class="fill" style="justify-content:center;align-items:center;gap:30px">
+    <p style="font-size:26px;margin:0">5 hyperparameters × 10 values each =</p>
+    <div class="bignum amber" data-f="1">100,000 models</div>
+    <p data-f="2" style="font-size:22px;margin:0" class="muted">At 2 seconds each: about <b>2.3 days</b>. Add one more setting: <b>23 days</b>.</p>
+    <p data-f="3" style="font-size:24px;margin:10px 0 0">Optuna usually gets close to the best in <b>tens to hundreds</b> of trials.</p>
+  </div>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="Three pieces: objective, trial, study">
+  <h1 class="title">Three Pieces: Objective, Trial, Study</h1>
+  <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
+<pre class="src" style="font-size:20px;line-height:1.6;width:620px"><span class="kw">import</span> optuna
+
+<span class="hlx" data-fh="1"><span class="kw">def</span> <span class="f">objective</span>(trial):</span>
+    <span class="hlx" data-fh="2">x = trial.suggest_float(<span class="s">"x"</span>, <span class="n">-10</span>, <span class="n">10</span>)</span>
+    <span class="hlx" data-fh="1"><span class="kw">return</span> (x - <span class="n">2</span>) ** <span class="n">2</span></span>
+
+<span class="hlx" data-fh="3">study = optuna.create_study(direction=<span class="s">"minimize"</span>)</span>
+<span class="hlx" data-fh="3">study.optimize(objective, n_trials=<span class="n">100</span>)</span>
+
+<span class="hlx" data-fh="4">print(study.best_params)  <span class="c"># {'x': 2.003...}</span></span></pre>
+    <div class="col" style="gap:14px;width:440px;font-size:19px;line-height:1.45">
+      <div data-f="1"><b class="amber">objective</b>: one batch of cookies. Takes settings, returns a score.</div>
+      <div data-f="2"><b class="amber">trial</b>: suggests the settings to try this time, within the ranges you give.</div>
+      <div data-f="3"><b class="amber">study</b>: runs many trials and keeps the score of each. <code>direction</code>: is bigger better or worse?</div>
+      <div data-f="4">The best <code>x</code> is 2, where (x − 2)² is smallest. Optuna is not told this; it finds it by trying values.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="On a real model">
+  <h1 class="title">On a Real Model</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/optuna_1.py <span class="dim">(trimmed)</span></div>
+<pre class="src" style="font-size:14.5px;line-height:1.45;width:640px"><span class="kw">def</span> <span class="f">objective</span>(trial):
+    params = {
+        <span class="s">"max_depth"</span>: trial.suggest_int(<span class="s">"max_depth"</span>, <span class="n">4</span>, <span class="n">6</span>),
+        <span class="s">"min_child_weight"</span>: trial.suggest_float(
+            <span class="s">"min_child_weight"</span>, <span class="n">0.02</span>, <span class="n">0.06</span>, step=<span class="n">0.02</span>),
+        <span class="s">"learning_rate"</span>: trial.suggest_float(
+            <span class="s">"learning_rate"</span>, <span class="n">0.05</span>, <span class="n">0.2</span>, step=<span class="n">0.01</span>),
+        <span class="s">"n_estimators"</span>: <span class="n">200</span>,
+    }
+    model = xgb.XGBClassifier(**params)
+    model.fit(X_train, y_train)
+    y_pred = model.predict_proba(X_val)[:, <span class="n">1</span>]
+    <span class="kw">return</span> roc_auc_score(y_val, y_pred)
+
+study1 = optuna.create_study(
+    direction=<span class="s">"maximize"</span>,
+    storage=<span class="s">"sqlite:///optuna_credit.db"</span>,   <span class="c"># keep every trial</span>
+)
+study1.optimize(objective, n_trials=<span class="n">30</span>)</pre>
+    </div>
+    <div class="col" style="gap:14px;width:400px;font-size:19px;line-height:1.45">
+      <div data-f="1"><b>Data:</b> 30,000 credit-card customers. Will they miss next month’s payment?</div>
+      <div data-f="2"><b>Score:</b> validation AUC, so <code>"maximize"</code>.</div>
+      <div data-f="3"><b>Storage:</b> a SQLite file. Every trial is saved, so the dashboard can show them all.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section quiz" data-section="Optuna · Demo" data-title="Demo: three rounds of tuning">
+  <div class="kicker green">Live demo</div>
+  <h1>Three Rounds of Tuning</h1>
+  <pre style="margin-top:34px;font-size:22px;line-height:1.7;color:var(--amber)">python src/optuna_1.py   <span class="dim"># wide ranges</span>
+python src/optuna_2.py   <span class="dim"># narrower, around round 1's best</span>
+python src/optuna_3.py   <span class="dim"># fix two, tune the other two</span>
+optuna-dashboard sqlite:///optuna_credit.db</pre>
+  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-dial"/></svg>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="The Optuna dashboard" style="justify-content:center;align-items:center;gap:24px">
+  <h1 class="title" style="margin-bottom:0">The Optuna Dashboard</h1>
+  <img src="assets/optuna-chart.png" alt="Optuna dashboard charts" style="max-width:1100px;max-height:470px;border-radius:12px;background:#fff">
+  <p class="muted" style="font-size:18px;margin:0">Every trial, the best so far, and which settings mattered. <code>http://127.0.0.1:8080</code></p>
+</section>
+
+<!-- Numbers from src/optuna_4_cv.py, seed 314, run 2026-12-01: best mean AUC 0.7696; folds 0.792, 0.7434, 0.7735. -->
+<section class="slide" data-section="Optuna" data-title="The trap: tuning to one split">
+  <h1 class="title">The Trap: Tuning to One Lucky Split</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:560px">
+      <p style="font-size:22px;margin:0;line-height:1.5">Each trial is scored on the <b>same</b> 1,000 validation rows. Run enough trials and the winner may just be the settings that happen to suit <b>those rows</b>.</p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Same model, same settings, three different splits:</p>
+      <div class="row" data-f="1" style="gap:14px">
+        <div class="foldbox">fold 1<b>0.792</b></div><div class="foldbox">fold 2<b>0.743</b></div><div class="foldbox">fold 3<b>0.774</b></div>
+      </div>
+      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">The AUC moves by about 0.05 from the split alone, which is more than tuning usually gains.</p>
+    </div>
+    <div class="card glow-cyan col" data-f="3" style="width:470px;gap:12px">
+      <b style="font-size:21px">Fix: cross-validation inside the objective</b>
+<pre class="src" style="font-size:13.5px;line-height:1.5;margin:0">folds = StratifiedKFold(n_splits=<span class="n">3</span>, shuffle=<span class="kw">True</span>,
+                        random_state=<span class="n">314</span>)
+aucs = cross_val_score(model, X, y, cv=folds,
+                       scoring=<span class="s">"roc_auc"</span>)
+<span class="kw">return</span> aucs.mean()</pre>
+      <p class="muted" style="font-size:17px;margin:0;line-height:1.5"><code>src/optuna_4_cv.py</code>. The same idea as the 3-fold CV in your homework. Costs 3× the time per trial.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="Pruning: stop bad trials early">
+  <h1 class="title">Pruning: Stop Bad Trials Early</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:560px">
+      <p style="font-size:22px;margin:0;line-height:1.5">You can tell a batch is going wrong <b>halfway</b> through baking. You don’t wait for the timer.</p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">A trial reports its score <b>as it trains</b> (after 50 trees, 100, 150…). If it’s already worse than most earlier trials at the same point, Optuna <b>stops it</b>.</p>
+      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">Most useful when each trial is slow: neural networks, big boosting models.</p>
+    </div>
+<pre class="src" data-f="1" style="font-size:16.5px;line-height:1.6;width:480px"><span class="kw">for</span> step <span class="kw">in</span> range(<span class="n">10</span>):
+    train_a_bit_more(model)
+    score = evaluate(model)
+    trial.report(score, step)
+    <span class="kw">if</span> trial.should_prune():
+        <span class="kw">raise</span> optuna.TrialPruned()
+<span class="kw">return</span> score</pre>
+  </div>
+</section>
+
+<section class="slide section quiz" data-section="Optuna · Quick check" data-title="Quick check: Optuna">
+  <div class="kicker">Quick check</div>
+  <h1>Optuna</h1>
+  <svg class="big-ico ico"><use href="#i-quiz"/></svg>
+  <a class="jump skip" href="#fastapi">Skip the quick check → FastAPI</a>
+</section>
+<section class="slide q" data-section="Optuna · Quick check" data-title="direction">
+  <div class="fill"><p><span class="chip amber qn">Q1</span> Your objective returns the model’s <b>error rate</b>. What should <code>direction</code> be in <code>create_study()</code>?</p>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span><code>"minimize"</code>. For AUC or accuracy, where bigger is better, it’s <code>"maximize"</code>.</span></div></div>
+</section>
+<section class="slide q" data-section="Optuna · Quick check" data-title="suggest_int">
+  <div class="fill"><p><span class="chip amber qn">Q2</span> What does <code>trial.suggest_int("max_depth", 4, 6)</code> do?</p>
+    <ol class="list abc"><li>Sets <code>max_depth</code> to 5</li><li data-fa="1">Picks an integer from 4 to 6 for this trial</li><li>Tries 4, 5 and 6 in every trial</li></ol>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>B. Each trial gets one value; the study tries many trials. Both ends are included.</span></div></div>
+</section>
+<section class="slide q" data-section="Optuna · Quick check" data-title="Why fix some settings?">
+  <div class="fill"><p><span class="chip amber qn">Q3</span> In <code>optuna_3.py</code>, <code>max_depth</code> is fixed at 3 instead of using <code>trial.suggest_int</code>. Why?</p>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>Earlier rounds already found a good value, so round 3 spends its trials on the settings that are still uncertain.</span></div></div>
+</section>
+
+<!-- ═══════════════════════════ Section 04: FastAPI ═══════════════════════════ -->
+<section class="slide section" id="fastapi" data-section="FastAPI" data-title="FastAPI">
+  <div class="kicker">Section 04</div>
+  <h1><span>FastAPI</span></h1>
+  <p class="teaser">Serve your model so any program can call it.</p>
+  <svg class="big-ico ico"><use href="#i-plug"/></svg>
+  <div class="secnum">04</div>
+</section>
+
+<!-- Source: Steve Yegge's "Stevey's Google Platforms Rant" (Oct 2011), an internal Google+ post accidentally made public.
+     He recounts a mandate Bezos issued around 2002. Paraphrased on the slide; the "fired" and "have a nice day" lines are Yegge's wording. -->
+<section class="slide" data-section="FastAPI" data-title="Amazon, around 2002">
+  <h1 class="title">Amazon, Around 2002</h1>
+  <div class="row fill" style="gap:44px;justify-content:center;align-items:center">
+    <div class="card col" style="width:620px;gap:12px;font-size:20px;line-height:1.5">
+      <span class="chip amber" style="align-self:flex-start">Jeff Bezos’s memo, as Steve Yegge retold it</span>
+      <ol class="list sm" style="margin:0">
+        <li data-f="1">All teams will expose their data and functionality through <b>service interfaces</b>.</li>
+        <li data-f="2">Teams must talk to each other <b>only</b> through these interfaces. No reading another team’s database.</li>
+        <li data-f="3">Every interface must be designed so that it could be offered to <b>outside developers</b>.</li>
+        <li data-f="4">Anyone who doesn’t do this <b>will be fired</b>.</li>
+      </ol>
+      <p data-f="4" class="muted" style="margin:0;font-size:18px">“Thank you; have a nice day!”</p>
+    </div>
+    <div class="col" data-f="5" style="gap:16px;width:400px">
+      <p style="font-size:21px;margin:0;line-height:1.5">Those interfaces are <b>APIs</b>. Years later, Amazon sold the same building blocks to everyone else: that became <b>AWS</b>.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">A model that stays in a notebook can only be used by you. Behind an API, any team’s program can use it.</p>
+    </div>
+  </div>
+  <div class="foot">Steve Yegge, “Stevey’s Google Platforms Rant” (2011)</div>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="An API is a waiter">
+  <h1 class="title">An API Is a Waiter</h1>
+  <div class="row" style="gap:70px;justify-content:center;align-items:flex-end;margin-top:20px">
+    <div class="col" style="align-items:center;gap:12px"><img src="assets/table.png" alt="" style="height:170px"><b style="font-size:21px">You</b><span class="muted" style="font-size:17px">the program asking</span></div>
+    <div class="col" data-f="1" style="align-items:center;gap:12px"><img src="assets/waiter.png" alt="" style="height:170px;border-radius:12px"><b style="font-size:21px" class="amber">The waiter = the API</b><span class="muted" style="font-size:17px">takes orders in a set format</span></div>
+    <div class="col" data-f="2" style="align-items:center;gap:12px"><img src="assets/kitchen.png" alt="" style="height:170px;border-radius:12px"><b style="font-size:21px">The kitchen</b><span class="muted" style="font-size:17px">your model</span></div>
+  </div>
+  <div class="row" style="gap:26px;justify-content:center;margin-top:44px">
+    <div class="card" data-f="3" style="width:340px;font-size:18px;line-height:1.5">You don’t walk into the kitchen. You order <b>from the menu</b>.</div>
+    <div class="card" data-f="4" style="width:340px;font-size:18px;line-height:1.5">The waiter <b>checks the order</b> before it reaches the kitchen.</div>
+    <div class="card" data-f="5" style="width:340px;font-size:18px;line-height:1.5">The dish comes back <b>the way you expect</b> it.</div>
+  </div>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="GET and POST">
+  <h1 class="title">Two Ways to Order: GET and POST</h1>
+  <div class="row fill eq" style="gap:40px;justify-content:center">
+    <div class="card glow-cyan col" data-f="1" style="width:500px;gap:12px">
+      <span class="chip" style="align-self:flex-start">GET</span>
+      <p style="font-size:22px;margin:0;line-height:1.5"><i>“Can I see the menu?”</i></p>
+      <p class="muted" style="font-size:19px;margin:0;line-height:1.5">Ask for something. Nothing on the server changes. Your browser does a GET every time you open a page.</p>
+    </div>
+    <div class="card glow-red col" data-f="2" style="width:500px;gap:12px">
+      <span class="chip red" style="align-self:flex-start">POST</span>
+      <p style="font-size:22px;margin:0;line-height:1.5"><i>“Here’s my grandma’s salsa recipe. Please make it.”</i></p>
+      <p class="muted" style="font-size:19px;margin:0;line-height:1.5">Send data to be processed. A prediction is a POST: you send a customer’s details, you get a score back.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="Gradio or an API?">
+  <h1 class="title">Gradio or an API?</h1>
+  <div class="row fill eq" style="gap:40px;justify-content:center">
+    <div class="card col" data-f="1" style="width:500px;gap:12px">
+      <img src="assets/gradio.png" alt="Gradio" style="height:44px;align-self:flex-start;background:#fff;border-radius:8px;padding:4px 10px">
+      <p style="font-size:21px;margin:0;line-height:1.5">For a <b>person</b>: sliders, buttons, a page to click.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">The retention team tries a customer and sees the risk.</p>
+    </div>
+    <div class="card col" data-f="2" style="width:500px;gap:12px">
+      <img src="assets/fastapi.png" alt="FastAPI" style="height:44px;align-self:flex-start;background:#fff;border-radius:8px;padding:4px 10px">
+      <p style="font-size:21px;margin:0;line-height:1.5">For a <b>program</b>: JSON in, JSON out.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">The CRM scores every customer the moment a call-center agent opens their record. A nightly job scores all 3 million.</p>
+    </div>
+  </div>
+  <p class="center muted" data-f="3" style="font-size:18px;margin:0 0 20px">Remember: a Gradio app is also an API underneath. FastAPI gives you full control over that API.</p>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="Hello, API">
+  <h1 class="title">Hello, API</h1>
+  <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/fast_api.py</div>
+<pre class="src" style="font-size:19px;line-height:1.6;width:640px"><span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI
+<span class="kw">import</span> uvicorn
+
+app = FastAPI()
+
+<span class="hlx" data-fh="1"><span class="dec">@app.get</span>(<span class="s">"/"</span>)</span>
+<span class="kw">def</span> <span class="f">read_root</span>():
+    <span class="hlx" data-fh="2"><span class="kw">return</span> {<span class="s">"Hello"</span>: <span class="s">"World"</span>}</span>
+
+<span class="kw">if</span> __name__ == <span class="s">"__main__"</span>:
+    <span class="hlx" data-fh="3">uvicorn.run(app, host=<span class="s">"127.0.0.1"</span>, port=<span class="n">8000</span>)</span></pre>
+    </div>
+    <div class="col" style="gap:14px;width:380px;font-size:19px;line-height:1.45">
+      <div data-f="1"><b class="amber">@app.get("/")</b>: when someone sends a GET to <code>/</code>, run the function below.</div>
+      <div data-f="2"><b class="amber">return a dict</b>: FastAPI turns it into JSON.</div>
+      <div data-f="3"><b class="amber">uvicorn</b>: the web server that listens on port 8000.</div>
+      <div data-f="4" class="muted" style="font-size:17px">FastAPI: Sebastián Ramírez, 2018. Today one of the most-used Python web frameworks.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="The order form: a Pydantic model">
+  <h1 class="title">The Order Form</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/credit_api.py</div>
+<pre class="src" style="font-size:16.5px;line-height:1.6;width:760px"><span class="kw">from</span> pydantic <span class="kw">import</span> BaseModel, Field
+
+<span class="kw">class</span> <span class="f">Applicant</span>(BaseModel):
+    <span class="hlx" data-fh="1">credit_limit: float = Field(gt=<span class="n">0</span>)</span>
+    <span class="hlx" data-fh="1">age: int = Field(ge=<span class="n">18</span>, le=<span class="n">100</span>)</span>
+    avg_utilization: float = Field(ge=<span class="n">0</span>)
+    pay_to_bill_ratio: float = Field(ge=<span class="n">0</span>)
+    total_paid_6m: float = Field(ge=<span class="n">0</span>)
+    <span class="hlx" data-fh="2">months_2_late: int = Field(ge=<span class="n">0</span>, le=<span class="n">6</span>)</span>
+
+<span class="dec">@app.post</span>(<span class="s">"/predict"</span>)
+<span class="kw">def</span> <span class="f">predict</span>(<span class="hlx" data-fh="3">applicant: Applicant</span>) -&gt; Prediction:
+    row = to_dataframe(applicant)          <span class="c"># 6 columns, the model's names</span>
+    p = model.predict_proba(row)[<span class="n">0</span>, <span class="n">1</span>]
+    <span class="kw">return</span> Prediction(default_probability=p, risk=risk_label(p))</pre>
+    </div>
+    <div class="col" style="gap:14px;width:340px;font-size:19px;line-height:1.45">
+      <div data-f="1">Each field: a <b>name</b>, a <b>type</b>, and the <b>allowed range</b>.</div>
+      <div data-f="2">Only 6 months of history, so at most 6.</div>
+      <div data-f="3">FastAPI checks every request against the form <b>before</b> your function runs.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="A bad order never reaches the kitchen">
+  <h1 class="title">A Bad Order Never Reaches the Kitchen</h1>
+  <div class="row fill" style="gap:30px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px;width:520px">
+      <div class="fname">request</div>
+<pre class="src" style="font-size:17px;line-height:1.55">{
+  <span class="s">"credit_limit"</span>: <span class="n">50000</span>,
+  <span class="s">"age"</span>: <span class="hlx now"><span class="s">"thirty-five"</span></span>,
+  <span class="s">"avg_utilization"</span>: <span class="n">0.4</span>,
+  <span class="s">"pay_to_bill_ratio"</span>: <span class="n">0.1</span>,
+  <span class="s">"total_paid_6m"</span>: <span class="n">12000</span>,
+  <span class="s">"months_2_late"</span>: <span class="n">0</span>
+}</pre>
+    </div>
+    <div class="col" data-f="1" style="gap:8px;width:600px">
+      <div class="fname">response · <span class="red">422 Unprocessable Content</span></div>
+<pre class="src" style="font-size:16px;line-height:1.55">{<span class="s">"detail"</span>: [{
+  <span class="s">"type"</span>: <span class="s">"int_parsing"</span>,
+  <span class="s">"loc"</span>: [<span class="s">"body"</span>, <span class="s">"age"</span>],
+  <span class="s">"msg"</span>: <span class="s">"Input should be a valid integer,
+          unable to parse string as an integer"</span>,
+  <span class="s">"input"</span>: <span class="s">"thirty-five"</span>
+}]}</pre>
+      <p data-f="2" class="muted" style="font-size:18px;margin:8px 0 0;line-height:1.5">We did not write a single <code>if</code> statement. The message says <b>which field</b> and <b>why</b>. (The Mars Climate Orbiter software never raised an error.)</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="Free documentation: /docs" style="justify-content:center;align-items:center;gap:20px">
+  <h1 class="title" style="margin-bottom:0">Free Documentation: <code style="font-size:36px">/docs</code></h1>
+  <img src="assets/credit-api-docs.png" alt="FastAPI interactive docs page for the credit API" style="max-width:1080px;max-height:470px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)">
+  <p class="muted" style="font-size:18px;margin:0">Written from your code and the order form. Click <b>Try it out</b> to send a real request.</p>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="Calling the API">
+  <h1 class="title">Calling the API</h1>
+  <div class="row fill" style="gap:30px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">from a terminal</div>
+      <div class="term" style="width:520px"><div class="bar"><i></i><i></i><i></i><span>Git Bash</span></div>
+        <div class="body" style="font-size:14px;line-height:1.6"><span class="dim">$</span> curl -X POST http://localhost:8000/predict \<br>&nbsp;&nbsp;-H "Content-Type: application/json" \<br>&nbsp;&nbsp;-d '{"credit_limit": 50000, "age": 35,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"avg_utilization": 0.4, "pay_to_bill_ratio": 0.1,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"total_paid_6m": 12000, "months_2_late": 0}'<br><span class="green">{"default_probability":0.114,"risk":"low"}</span></div></div>
+    </div>
+    <div class="col" data-f="1" style="gap:8px">
+      <div class="fname">from Python</div>
+<pre class="src" style="font-size:14px;line-height:1.55;width:620px"><span class="kw">import</span> requests
+
+applicant = {<span class="s">"credit_limit"</span>: <span class="n">20000</span>, <span class="s">"age"</span>: <span class="n">35</span>,
+             <span class="s">"avg_utilization"</span>: <span class="n">0.9</span>, <span class="s">"pay_to_bill_ratio"</span>: <span class="n">0.02</span>,
+             <span class="s">"total_paid_6m"</span>: <span class="n">800</span>, <span class="s">"months_2_late"</span>: <span class="n">4</span>}
+r = requests.post(<span class="s">"http://localhost:8000/predict"</span>,
+                  json=applicant)
+print(r.json())
+<span class="c"># {'default_probability': 0.7698, 'risk': 'high'}</span></pre>
+    </div>
+  </div>
+  <p class="center muted" data-f="2" style="font-size:18px;margin:0 0 16px">Any language that can send HTTP can use your model: Excel, R, JavaScript, a phone app.</p>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="Test the API with pytest">
+  <h1 class="title">Test the API with pytest</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/test_credit_api.py <span class="dim">(trimmed)</span></div>
+<pre class="src" style="font-size:14.5px;line-height:1.5;width:760px"><span class="kw">from</span> fastapi.testclient <span class="kw">import</span> TestClient
+<span class="kw">from</span> credit_api <span class="kw">import</span> app
+
+client = TestClient(app)    <span class="c"># no server, no port</span>
+
+<span class="kw">def</span> <span class="f">test_late_payments_raise_the_risk</span>():
+    on_time = client.post(<span class="s">"/predict"</span>, json=GOOD).json()
+    late = client.post(<span class="s">"/predict"</span>,
+                       json={**GOOD, <span class="s">"months_2_late"</span>: <span class="n">4</span>}).json()
+    <span class="kw">assert</span> late[<span class="s">"default_probability"</span>] &gt; on_time[<span class="s">"default_probability"</span>]
+
+<span class="dec">@pytest.mark.parametrize</span>(<span class="s">"field, bad_value"</span>, [
+    (<span class="s">"age"</span>, <span class="s">"thirty-five"</span>),     <span class="c"># wrong type</span>
+    (<span class="s">"credit_limit"</span>, <span class="n">-5000</span>),    <span class="c"># out of range</span>
+    (<span class="s">"months_2_late"</span>, <span class="n">9</span>),       <span class="c"># only 6 months</span>
+])
+<span class="kw">def</span> <span class="f">test_bad_input_is_rejected</span>(field, bad_value):
+    r = client.post(<span class="s">"/predict"</span>, json={**GOOD, field: bad_value})
+    <span class="kw">assert</span> r.status_code == <span class="n">422</span></pre>
+    </div>
+    <div class="col" style="gap:16px;width:340px">
+      <p data-f="1" style="font-size:18px;margin:0;line-height:1.5">Everything from lecture 2 still applies: <code>parametrize</code>, one behavior per test, test the <b>intent</b> (late payments should raise the risk).</p>
+      <div class="term" data-f="2"><div class="bar"><i></i><i></i><i></i><span>bash</span></div>
+        <div class="body" style="font-size:14px;line-height:1.6;white-space:nowrap"><span class="dim">$</span> pytest -q src/test_credit_api.py<br><span class="green">.......</span>  <span class="dim">[100%]</span><br><span class="green">7 passed</span> in 1.1s</div></div>
+      <p data-f="3" class="muted" style="font-size:17px;margin:0;line-height:1.5">Put this in a CI workflow and every push checks the API.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide section quiz" data-section="FastAPI · Demo" data-title="Demo: the credit-default API">
+  <div class="kicker green">Live demo</div>
+  <h1>The Credit-Default API</h1>
+  <pre style="margin-top:34px;font-size:22px;line-height:1.7;color:var(--amber)">python src/fast_api.py              <span class="dim"># hello world</span>
+python src/train_credit_model.py    <span class="dim"># optional: already saved</span>
+python src/credit_api.py            <span class="dim"># then open /docs</span>
+pytest -v src/test_credit_api.py</pre>
+  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-plug"/></svg>
+</section>
+
+<section class="slide section quiz" data-section="FastAPI · Quick check" data-title="Quick check: FastAPI">
+  <div class="kicker">Quick check</div>
+  <h1>FastAPI</h1>
+  <svg class="big-ico ico"><use href="#i-quiz"/></svg>
+  <a class="jump skip" href="#llm">Skip the quick check → LLM API</a>
+</section>
+<section class="slide q" data-section="FastAPI · Quick check" data-title="GET or POST?">
+  <div class="fill"><p><span class="chip amber qn">Q1</span> A dashboard sends a customer’s details to your model and gets a churn score back. GET or POST?</p>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>POST: it sends data to be processed. GET is for asking for something without sending a body, like <code>/</code> or a page.</span></div></div>
+</section>
+<section class="slide q" data-section="FastAPI · Quick check" data-title="What does 422 mean?">
+  <div class="fill"><p><span class="chip amber qn">Q2</span> Your request comes back with status <b>422</b>. Whose mistake is it, and where do you look?</p>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>Usually the caller’s: the request didn’t match the Pydantic model. The response’s <code>detail</code> names the field and the reason. (A <b>500</b> would mean the server’s code broke.)</span></div></div>
+</section>
+<section class="slide q" data-section="FastAPI · Quick check" data-title="Server needed for tests?">
+  <div class="fill"><p><span class="chip amber qn">Q3</span> True or false: you must start <code>python src/credit_api.py</code> before running <code>pytest src/test_credit_api.py</code>.</p>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>False. <code>TestClient</code> calls the app directly, in memory. That’s also why the tests can run in CI.</span></div></div>
+</section>
+
+<!-- ═══════════════════════════ Section 05: LLM API ═══════════════════════════ -->
+<section class="slide section" id="llm" data-section="LLMs" data-title="LLM API">
+  <div class="kicker">Section 05</div>
+  <h1>Calling an <span>LLM</span> from Python</h1>
+  <p class="teaser">You already know tokens and chat windows; here are two ideas that surprise people.</p>
+  <svg class="big-ico ico"><use href="#i-chat"/></svg>
+  <div class="secnum">05</div>
+</section>
+
+<!-- Memento (2000, dir. Christopher Nolan): Leonard Shelby has anterograde amnesia and can't form new memories; he keeps going
+     with Polaroids, notes and tattoos. The analogy: the model's "memory" within a chat is only what you send in the call. -->
+<section class="slide" data-section="LLMs" data-title="Idea 1: the model has no memory">
+  <h1 class="title">Idea 1: The Model Has No Memory</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:560px">
+      <p style="font-size:22px;margin:0;line-height:1.5">In the film <b>Memento</b> (2000), Leonard can’t form new memories. Every few minutes he starts over, so he carries <b>Polaroids and notes</b> that tell him who people are and what he was doing.</p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Every API call to an LLM starts from zero, like Leonard. It doesn’t remember your last call.</p>
+      <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">A chat app “remembers” only because it <b>sends the whole conversation again</b> with every new message. Those are the notes.</p>
+    </div>
+    <div class="col" data-f="1" style="gap:12px;width:440px">
+      <div class="polaroid" style="transform:rotate(-3deg)"><b>Call 1</b><span>“Hi! My name is Ana.”</span></div>
+      <div class="polaroid" style="transform:rotate(2deg)"><b>Call 2</b><span>“What’s my name?” → <span class="red">“I don’t know.”</span></span></div>
+      <div class="polaroid" data-f="2" style="transform:rotate(-1deg);border-color:var(--green)"><b>Call 3</b><span>call 1 + its reply + “What’s my name?” → <span class="green">“Ana.”</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="LLMs" data-title="The notes are a list of messages">
+  <h1 class="title">The Notes Are a List of Messages</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/llm_memory.py <span class="dim">(trimmed)</span></div>
+<pre class="src" style="font-size:17px;line-height:1.6;width:660px">client, MODEL = get_client()
+
+<span class="kw">def</span> <span class="f">ask</span>(messages):
+    r = client.chat.completions.create(model=MODEL,
+                                       messages=messages)
+    <span class="kw">return</span> r.choices[<span class="n">0</span>].message.content
+
+first = [{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hi! My name is Ana..."</span>}]
+reply = ask(first)
+
+<span class="hlx" data-fh="1">ask([{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"What's my name?"</span>}])</span>
+
+<span class="hlx" data-fh="2">history = first + [
+    {<span class="s">"role"</span>: <span class="s">"assistant"</span>, <span class="s">"content"</span>: reply},
+    {<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"What's my name?"</span>},
+]
+ask(history)</span></pre>
+    </div>
+    <div class="col" style="gap:16px;width:420px">
+      <p data-f="1" style="font-size:19px;margin:0;line-height:1.5"><b>Call 2</b> sends one message. The model has never “met” Ana.</p>
+      <p data-f="2" style="font-size:19px;margin:0;line-height:1.5"><b>Call 3</b> sends all three. Now it knows.</p>
+      <div class="card col" data-f="3" style="gap:8px;font-size:17px;line-height:1.5">
+        <b style="font-size:18px">So…</b>
+        <span>Long chats cost more: every call re-sends everything.</span>
+        <span>“It forgot what I said” = the app dropped old messages to make room.</span>
+        <span>The model doesn’t learn from your chat. Next week, it’s Leonard again.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="LLMs" data-title="Idea 2: an LLM as a function">
+  <h1 class="title">Idea 2: An LLM as a Function from Text to a Table</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:540px">
+      <p style="font-size:22px;margin:0;line-height:1.5">You have <b>10,000 notes</b> from customers who called to cancel. Your manager asks: <i>why are they leaving?</i></p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">You could hire an intern to read every note and fill in a spreadsheet: <b>reason</b>, <b>mood</b>, <b>competitor named?</b></p>
+      <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">An LLM can be that intern, if you give it the <b>exact columns</b> and the <b>only values</b> allowed in each.</p>
+    </div>
+    <div class="col" data-f="3" style="gap:10px;width:470px">
+      <div class="polaroid" style="transform:none"><span>“Verizon offered me the same plan for $20 less a month. Hard to say no to that.”</span></div>
+      <div style="text-align:center;font-size:30px;color:var(--amber)">↓</div>
+      <table class="spec" style="font-size:16px"><tr><th>reason</th><th>sentiment</th><th>competitor?</th><th>name</th></tr><tr><td>competitor</td><td>negative</td><td>True</td><td>Verizon</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="LLMs" data-title="The columns, as a Pydantic model">
+  <h1 class="title">The Columns, as a Pydantic Model</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/llm_extract.py <span class="dim">(trimmed)</span></div>
+<pre class="src" style="font-size:16.5px;line-height:1.6;width:720px"><span class="kw">class</span> <span class="f">CommentInfo</span>(BaseModel):
+    <span class="hlx" data-fh="1">reason: Literal[<span class="s">"price"</span>, <span class="s">"service"</span>, <span class="s">"competitor"</span>, <span class="s">"coverage"</span>,
+                    <span class="s">"moving"</span>, <span class="s">"no_longer_needed"</span>, <span class="s">"other"</span>]</span>
+    sentiment: Literal[<span class="s">"negative"</span>, <span class="s">"neutral"</span>, <span class="s">"positive"</span>]
+    mentions_competitor: bool
+    competitor_name: str | <span class="kw">None</span>
+
+response = client.chat.completions.parse(
+    model=MODEL,
+    messages=[{<span class="s">"role"</span>: <span class="s">"system"</span>, <span class="s">"content"</span>: INSTRUCTIONS},
+              {<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: comment}],
+    <span class="hlx" data-fh="2">response_format=CommentInfo,</span>
+    <span class="hlx" data-fh="3">temperature=<span class="n">0</span>,</span>
+)
+<span class="hlx" data-fh="4">info = response.choices[<span class="n">0</span>].message.parsed   <span class="c"># a CommentInfo</span></span></pre>
+    </div>
+    <div class="col" style="gap:14px;width:360px;font-size:19px;line-height:1.45">
+      <div data-f="1"><b class="amber">Literal</b>: the only values allowed. No “pricing”, no “Price”, no “too expensive”.</div>
+      <div data-f="2"><b class="amber">response_format</b>: the model must answer in exactly this shape (<i>structured output</i>).</div>
+      <div data-f="3"><b class="amber">temperature=0</b>: as repeatable as possible.</div>
+      <div data-f="4">The same Pydantic idea as the API’s order form, used the other way around.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="LLMs" data-title="Before you trust the intern">
+  <h1 class="title">Before You Trust the Intern</h1>
+  <div class="row fill eq" style="gap:34px;justify-content:center">
+    <div class="card col" data-f="1" style="width:340px;gap:10px"><b style="font-size:21px">Read a sample</b><span class="muted" style="font-size:18px;line-height:1.5">Label 50 notes yourself and compare. How often does it agree with you?</span></div>
+    <div class="card col" data-f="2" style="width:340px;gap:10px"><b style="font-size:21px">Watch “other”</b><span class="muted" style="font-size:18px;line-height:1.5">If “other” is 30% of the rows, the categories need another look.</span></div>
+    <div class="card col" data-f="3" style="width:340px;gap:10px"><b style="font-size:21px">Mind the data</b><span class="muted" style="font-size:18px;line-height:1.5">Customer notes are personal data. Free tiers may keep what you send. Ask before you upload.</span></div>
+  </div>
+  <p class="center" data-f="4" style="font-size:21px;margin:0 0 20px">Then the new columns become <b>features</b> for your churn model, or a chart for your manager.</p>
+</section>
+
+<section class="slide" data-section="LLMs" data-title="Get a free key: GitHub Models">
+  <h1 class="title">Get a Free Key: GitHub Models</h1>
+  <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
+    <div class="col" style="gap:14px;width:560px">
+      <ol class="list sm" style="margin:0">
+        <li>GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained</b> → <b>Generate</b></li>
+        <li>Permissions → <b>Models</b> → <b>Read-only</b>. Nothing else.</li>
+        <li>Copy the token (<code>github_pat_…</code>). GitHub shows it once.</li>
+        <li>In the repo root: <code>echo "GITHUB_TOKEN=github_pat_..." &gt; .env</code></li>
+      </ol>
+      <p class="muted" style="font-size:17px;margin:0;line-height:1.5">Step by step: <code>class-material/llm-api.md</code></p>
+    </div>
+    <div class="col" style="gap:14px;width:440px">
+      <div class="card col" data-f="1" style="gap:8px;font-size:18px;line-height:1.5"><b>Free, no credit card</b><span class="muted">Rate-limited: fine for class, not for 10,000 notes. Several OpenAI models are available.</span></div>
+      <div class="card col" data-f="2" style="gap:8px;font-size:18px;line-height:1.5"><b>Same Python code</b><span class="muted">The <code>openai</code> library, pointed at GitHub’s URL. Have an OpenAI key? <code>OPENAI_API_KEY=…</code> in <code>.env</code> works too.</span></div>
+      <div class="card col" data-f="3" style="gap:8px;font-size:18px;line-height:1.5;border-color:rgba(255,59,92,.5)"><b class="red">Never commit .env</b><span class="muted">Bots scan GitHub for leaked keys within minutes.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section quiz" data-section="LLMs · Demo" data-title="Demo: the LLM scripts">
+  <div class="kicker green">Live demo</div>
+  <h1>LLM Scripts</h1>
+  <pre style="margin-top:34px;font-size:22px;line-height:1.7;color:var(--amber)">python src/openai_api_text.py    <span class="dim"># first call</span>
+python src/llm_memory.py         <span class="dim"># Leonard</span>
+python src/llm_extract.py        <span class="dim"># the intern</span>
+python src/openai_api_chart.py   <span class="dim"># explain the Optuna chart</span></pre>
+  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-chat"/></svg>
+</section>
+
+<!-- ═══════════════════════════ Section 06: Coding with AI agents ═══════════════════════════ -->
+<section class="slide section" id="agents" data-section="Agents" data-title="Coding with AI agents">
+  <div class="kicker">Section 06</div>
+  <h1>Coding with <span>AI Agents</span></h1>
+  <p class="teaser">How to work faster with an agent and still understand your own code.</p>
+  <svg class="big-ico ico"><use href="#i-agent"/></svg>
+  <div class="secnum">06</div>
+</section>
+
+<section class="slide" data-section="Agents" data-title="An agent is an LLM in a loop">
+  <h1 class="title">An Agent Is an LLM with Tools, in a Loop</h1>
+  <div class="diagram" style="height:360px;flex:none;margin-top:10px">
+    <div class="box dark" style="left:60px;top:130px;width:200px;height:90px">your goal<br><span class="muted" style="font-size:14px">“add a batch endpoint”</span></div>
+    <div class="box pill" data-f="1" style="left:420px;top:20px;width:220px;height:80px;border-color:var(--cyan)">LLM decides<br>the next step</div>
+    <div class="box dark" data-f="2" style="left:780px;top:130px;width:230px;height:90px">use a tool<br><span class="muted" style="font-size:14px">read a file · edit · run pytest</span></div>
+    <div class="box dark" data-f="3" style="left:420px;top:250px;width:220px;height:80px">see the result<br><span class="muted" style="font-size:14px">appended to the messages</span></div>
+    <div class="box" data-f="4" style="left:1000px;top:10px;width:150px;height:70px;border-color:var(--green);color:var(--green)">done → you review</div>
+    <svg class="wires">
+      <line x1="262" y1="160" x2="414" y2="70" marker-end="url(#arr-m)" data-f="1"/>
+      <line x1="642" y1="70" x2="800" y2="126" marker-end="url(#arr-c)" data-f="2"/>
+      <line x1="840" y1="222" x2="644" y2="290" marker-end="url(#arr-c)" data-f="3"/>
+      <line x1="470" y1="248" x2="470" y2="104" marker-end="url(#arr-c)" data-f="3"/>
+      <line x1="642" y1="45" x2="994" y2="45" class="dashed" marker-end="url(#arr-g)" data-f="4"/>
+    </svg>
+  </div>
+  <p class="center" data-f="3" style="font-size:21px;margin:0">The loop is Leonard again: every step, the whole history goes back in.</p>
+  <p class="center muted" data-f="4" style="font-size:18px;margin:8px 0 0">Copilot agent mode, Claude Code, Codex, Cursor: the same loop, different tools and models.</p>
+</section>
+
+<!-- Adapted from Vishal's own "Working with AI" deck (slide 2), client details removed. METR figure as cited there. -->
+<section class="slide" data-section="Agents" data-title="From assistant to coworker">
+  <h1 class="title">In Three Years: From Answering Questions to Finishing Work</h1>
+  <div class="row fill eq" style="gap:22px;justify-content:center">
+    <div class="card col stage" data-f="1"><span class="chip" style="align-self:flex-start">2023</span><b>Assistant</b><span>Answers a question in a chat window.</span><span class="you">Your part: do the work, copy and paste, check every answer.</span></div>
+    <div class="card col stage" data-f="2"><span class="chip" style="align-self:flex-start">2024–2025</span><b>Copilot</b><span>Drafts next to you, inside the tools you already use.</span><span class="you">Your part: take turns with it; edit and approve each draft.</span></div>
+    <div class="card col stage glow-amber" data-f="3"><span class="chip amber" style="align-self:flex-start">2026</span><b>Coworker</b><span>Takes a goal, makes a plan, uses tools and files, works for hours and reports back.</span><span class="you">Your part: brief it well, steer it, and review what comes back.</span></div>
+  </div>
+  <div class="row" data-f="4" style="justify-content:center;gap:18px;align-items:center;margin-bottom:24px">
+    <span class="bignum amber" style="font-size:46px">3.6 months</span><span style="font-size:19px;max-width:560px;line-height:1.45">The length of task an AI agent can finish is doubling about every 3.6 months. <span class="dim">(METR, Nov 2026)</span></span>
+  </div>
+</section>
+
+<!-- Adapted from Vishal's own "Working with AI" deck (slide 5). -->
+<section class="slide" data-section="Agents" data-title="How I work today">
+  <h1 class="title">How I Work Today</h1>
+  <p class="center" style="font-size:22px;margin:-10px 0 20px">AI writes almost all of my code. I check the <b>evidence</b> around it; I rarely read it line by line.</p>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:20px;width:520px">
+      <div class="col" style="gap:6px"><span class="muted" style="font:600 13px var(--font-mono);letter-spacing:.12em">BEFORE</span>
+        <div class="tbar"><div style="width:80%;background:var(--blue)">80% writing code</div><div style="width:20%;background:var(--amber);color:#111">20%</div></div></div>
+      <div class="col" data-f="1" style="gap:6px"><span class="muted" style="font:600 13px var(--font-mono);letter-spacing:.12em">NOW</span>
+        <div class="tbar"><div style="width:20%;background:var(--blue)">20%</div><div style="width:80%;background:var(--amber);color:#111">80% reviewing, verifying, thinking, communicating</div></div></div>
+      <p class="muted" data-f="1" style="font-size:16px;margin:0"><span style="color:var(--blue)">■</span> writing code / directing the AI &nbsp; <span class="amber">■</span> reviewing and thinking</p>
+    </div>
+    <div class="col" data-f="2" style="gap:10px;width:540px">
+      <div class="ev"><span class="badge">1</span>A written brief and plan, agreed with the client before anything is built.</div>
+      <div class="ev"><span class="badge">2</span>A second AI model challenges the first one’s plan, point by point.</div>
+      <div class="ev"><span class="badge">3</span>Automated tests that run before every change.</div>
+      <div class="ev"><span class="badge">4</span>A record of every run: model, prompt version, cost.</div>
+      <div class="ev"><span class="badge">5</span>Results reviewed by eye against an answer key, then checked by an AI judge.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Adapted from "Working with AI" slide 4, generalized (no project names or counts). -->
+<section class="slide" data-section="Agents" data-title="A workflow you can use">
+  <h1 class="title">A Workflow You Can Use</h1>
+  <div class="row" style="gap:12px;justify-content:center;align-items:stretch;margin-top:20px">
+    <div class="wstep" data-f="1"><span class="num">1</span><b>Context</b><span>Write the goal, the limits, and what “good” looks like.</span><i>you write</i></div>
+    <div class="wstep" data-f="2"><span class="num">2</span><b>Plan</b><span>Ask the agent for a plan. No code yet.</span><i>AI drafts</i></div>
+    <div class="wstep" data-f="3"><span class="num">3</span><b>Challenge</b><span>Ask why. Push back. A second model can critique it.</span><i>you decide</i></div>
+    <div class="wstep" data-f="4"><span class="num">4</span><b>Build</b><span>Small steps, with tests, on a branch.</span><i>AI builds</i></div>
+    <div class="wstep" data-f="5"><span class="num">5</span><b>Review</b><span>Read the diff. Run the tests yourself.</span><i>you check</i></div>
+    <div class="wstep" data-f="6"><span class="num">6</span><b>Learn</b><span>A mistake seen twice becomes a written rule.</span><i>you keep</i></div>
+  </div>
+  <div class="row" data-f="7" style="gap:30px;justify-content:center;margin-top:36px">
+    <div class="card" style="width:500px;font-size:18px;line-height:1.5"><b class="amber">You keep:</b> the intent, the approvals, and the responsibility for the result.</div>
+    <div class="card" style="width:500px;font-size:18px;line-height:1.5"><b class="cyan">The AI takes on:</b> drafting, building, testing, and keeping notes up to date.</div>
+  </div>
+</section>
+
+<section class="slide" data-section="Agents" data-title="Guardrails you already have">
+  <h1 class="title">Guardrails You Already Have</h1>
+  <div class="row fill eq" style="gap:22px;justify-content:center">
+    <div class="card col gcard" data-f="1"><img src="assets/git.png" alt=""><b>Git</b><span>The undo button. Work on a branch; commit before every agent run.</span></div>
+    <div class="card col gcard" data-f="2"><img src="assets/pytest.png" alt="" style="background:#fff;border-radius:8px;padding:4px"><b>Tests</b><span>The spec. “Done” means the tests pass.</span></div>
+    <div class="card col gcard" data-f="3"><img src="assets/venv.png" alt=""><b>Environments</b><span>The sandbox. An agent’s <code>pip install</code> stays inside the project.</span></div>
+    <div class="card col gcard" data-f="4"><svg class="ico" style="width:56px;height:56px;color:var(--cyan)"><use href="#i-robot"/></svg><b>CI</b><span>The second check. Runs the tests on a clean machine, whoever wrote the code.</span></div>
+  </div>
+  <p class="center muted" data-f="5" style="font-size:19px;margin:0 0 24px">What we covered in lectures 1–3 is what makes working with an agent safe.</p>
+</section>
+
+<section class="slide section quiz" data-section="Agents · Demo" data-title="Demo: Copilot agent mode">
+  <div class="kicker green">Live demo</div>
+  <h1>Copilot Agent Mode in VS Code</h1>
+  <div class="col" style="gap:12px;margin-top:30px;font-size:21px;line-height:1.5;max-width:860px">
+    <span><span class="amber">1 ·</span> “Don’t edit yet. Tell me your plan for a <code>POST /predict_batch</code> endpoint, and the tests you’d add.”</span>
+    <span><span class="amber">2 ·</span> Push back on the plan.</span>
+    <span><span class="amber">3 ·</span> “Go ahead, then run the tests.”</span>
+    <span><span class="amber">4 ·</span> Read the diff. Run <code>pytest</code> ourselves. Commit.</span>
+  </div>
+  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-agent"/></svg>
+</section>
+
+<section class="slide" data-section="Agents" data-title="Don't one-shot it">
+  <h1 class="title">Don’t One-Shot It</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:540px">
+      <div class="oneshot"><span>one prompt</span>→<span>accept all</span>→<span>submit</span></div>
+      <p data-f="1" style="font-size:21px;margin:0;line-height:1.5">The code runs and looks finished. However:</p>
+      <ul class="list sm" style="margin:0">
+        <li data-f="2">You <b>learned nothing</b>, so next time you need the agent again for the same thing.</li>
+        <li data-f="3">You <b>can’t explain or defend</b> it when someone asks “why?”</li>
+        <li data-f="4"><b>Anyone</b> could have typed that prompt.</li>
+      </ul>
+    </div>
+    <div class="card glow-amber col" data-f="5" style="width:500px;gap:14px">
+      <p style="font-size:24px;margin:0;line-height:1.4;font-family:var(--font-head)">What value am I adding on top of the AI?</p>
+      <div class="col" style="gap:8px;font-size:18px;line-height:1.45">
+        <span><b class="amber">Context</b>: what the stakeholders actually need</span>
+        <span><b class="amber">Judgment</b>: <code>cancellation_reason</code> has to go</span>
+        <span><b class="amber">Verification</b>: the numbers you checked yourself</span>
+        <span><b class="amber">Taste</b>: what’s good enough, and what isn’t</span>
+      </div>
+      <p class="muted" data-f="6" style="font-size:17px;margin:0;line-height:1.5">I ask myself this on every project. Work that adds nothing on top of the AI is the easiest to automate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Adapted from "Working with AI" appendix slide A2. -->
+<section class="slide" data-section="Agents" data-title="Two things break first">
+  <h1 class="title">When AI Writes the Code, Two Things Break First</h1>
+  <div class="row fill eq" style="gap:34px;justify-content:center">
+    <div class="card col" data-f="1" style="width:500px;gap:12px">
+      <span class="chip red" style="align-self:flex-start">Volume</span>
+      <p style="font-size:20px;margin:0;line-height:1.5">An agent writes in an afternoon what used to take a week. Reading all of it becomes the bottleneck, and a tired reviewer starts skimming.</p>
+    </div>
+    <div class="card col" data-f="2" style="width:500px;gap:12px">
+      <span class="chip red" style="align-self:flex-start">Understanding</span>
+      <p style="font-size:20px;margin:0;line-height:1.5">If the author can’t explain the change <b>without the agent</b>, nobody on the team understands that code.</p>
+    </div>
+  </div>
+  <p class="center" data-f="3" style="font-size:21px;margin:0 0 26px">The author is responsible for the change, whoever typed it. The agent never approves its own work.</p>
+</section>
+
+<!-- Adapted from "Working with AI" slide 6, examples rewritten for students. -->
+<section class="slide" data-section="Agents" data-title="How much checking?">
+  <h1 class="title">How Much Checking? Let the Risk Decide</h1>
+  <div class="fill" style="justify-content:center;align-items:center">
+  <table class="envtbl risk" style="width:1060px">
+    <tr><th>Risk</th><th>Examples</th><th>Your check</th></tr>
+    <tr data-f="1"><td class="k" style="color:var(--green)">Low</td><td>Exploring a dataset, a throwaway script, notes to yourself</td><td>Read it before you rely on it. Spot checks are enough.</td></tr>
+    <tr data-f="2"><td class="k">Medium</td><td>Homework, an analysis for your manager, an internal tool</td><td>Review the diff, run the tests, check key numbers by hand.</td></tr>
+    <tr data-f="3"><td class="k" style="color:var(--red)">High</td><td>Prices, personal data, anything customers see, production systems</td><td>A second person reviews it. Tested before release.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section class="slide" data-section="Agents" data-title="Instructions that persist">
+  <h1 class="title">Instructions That Stick: <code style="font-size:36px">AGENTS.md</code></h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">AGENTS.md <span class="dim">(or .github/copilot-instructions.md)</span></div>
+<pre class="src" style="font-size:16.5px;line-height:1.6;width:600px"><span class="c"># How we work in this repo</span>
+- Python 3.12. Use Polars, not pandas, for new code.
+- Run `pytest -q` before saying a task is done.
+- Never edit files in data/raw/.
+- Random seed: 314.
+- Ask before adding a new package to requirements.txt.
+- Explain your plan before changing more than one file.</pre>
+    </div>
+    <div class="col" style="gap:14px;width:440px">
+      <p data-f="1" style="font-size:20px;margin:0;line-height:1.5">The agent reads this file <b>at the start of every chat</b>. Leonard’s tattoos: the notes that are always there.</p>
+      <p data-f="2" style="font-size:20px;margin:0;line-height:1.5">When you correct the agent twice for the same thing, <b>add a line</b>.</p>
+      <p data-f="3" class="muted" style="font-size:18px;margin:0;line-height:1.5">Three levels: <b>personal</b> (your habits) → <b>team</b> (the repo’s file) → <b>organization</b> (privacy, approved tools). Good personal habits get promoted.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Adapted from "Working with AI" appendix slide A3 (decks → playbook). -->
+<section class="slide" data-section="Agents" data-title="How a habit becomes a skill">
+  <h1 class="title">How Several Decks Became One Reusable Playbook</h1>
+  <div class="row" style="gap:14px;justify-content:center;align-items:stretch;margin-top:30px">
+    <div class="wstep wide" data-f="1"><span class="num">1</span><b>Build</b><span>I built several slide decks with AI, each over many review rounds.</span><i>me + AI</i></div>
+    <div class="wstep wide" data-f="2"><span class="num">2</span><b>Capture</b><span>After each one, I asked the AI to write down how I work: style, process, where I push back.</span><i>AI writes</i></div>
+    <div class="wstep wide" data-f="3"><span class="num">3</span><b>Compare</b><span>I asked it where those notes contradict each other. I decided each conflict myself.</span><i>I decide</i></div>
+    <div class="wstep wide" data-f="4"><span class="num">4</span><b>Reuse</b><span>One saved set of instructions. Every new deck starts from it (including this one).</span><i>me + AI</i></div>
+  </div>
+  <p class="center" data-f="5" style="font-size:22px;margin:40px 0 0">That saved set of instructions is a <b class="amber">skill</b>.</p>
+</section>
+
+<section class="slide" data-section="Agents" data-title="What is a skill?">
+  <h1 class="title">What Is a Skill?</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">.github/skills/data-quality-check/SKILL.md <span class="dim">(trimmed)</span></div>
+<pre class="src" style="font-size:15.5px;line-height:1.55;width:680px"><span class="hlx" data-fh="1">---
+name: data-quality-check
+description: Check a CSV file for data-quality problems
+  (duplicates, missing values, impossible values, inconsistent
+  labels) ... Use when the user asks whether a dataset can be
+  trusted, or adds a new raw data file.
+---</span>
+<span class="hlx" data-fh="2"><span class="c"># Data-quality check</span>
+1. Load it with Polars; report rows, columns, types.
+2. Look for these problems, one column at a time ...
+3. Do not change the data file. Raw data is read-only.
+4. Write the report to reports/data_quality_&lt;file&gt;.md
+5. Write pytest tests, one per problem.
+6. Run the tests and paste the summary into the report.</span></pre>
+    </div>
+    <div class="col" style="gap:14px;width:400px;font-size:19px;line-height:1.45">
+      <div data-f="1"><b class="amber">description</b>: the agent reads only this at first, and decides <b>when</b> the skill applies.</div>
+      <div data-f="2"><b class="amber">the steps</b>: loaded only when needed. Your homework’s Part 1, written down once.</div>
+      <div data-f="3" class="muted" style="font-size:17px">A folder with a <code>SKILL.md</code>. Started at Anthropic in 2025; Copilot, Claude Code, Codex and others now read the same format.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section quiz" data-section="Agents · Demo" data-title="Demo: build a skill">
+  <div class="kicker green">Live demo</div>
+  <h1>Build a Skill, Then Use It</h1>
+  <div class="col" style="gap:12px;margin-top:30px;font-size:21px;line-height:1.5;max-width:860px">
+    <span><span class="amber">1 ·</span> Ask the agent to write <code>.github/skills/data-quality-check/SKILL.md</code></span>
+    <span><span class="amber">2 ·</span> Read it. Fix the description.</span>
+    <span><span class="amber">3 ·</span> New chat: “Can <code>data/heart.csv</code> be trusted?”</span>
+  </div>
+  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-agent"/></svg>
+</section>
+
+<!-- Greg LeMond's line is usually quoted as "It never gets any easier, you just go faster." -->
+<section class="slide" data-section="Agents" data-title="It never gets easier">
+  <div class="fill" style="justify-content:center;gap:30px">
+    <p class="quote" style="font-size:42px"><span class="amber">“</span>It never gets any easier. You just go faster.<span class="amber">”</span></p>
+    <p class="cite">Greg LeMond, three-time Tour de France winner</p>
+    <p data-f="1" class="center" style="font-size:22px;margin:20px auto 0;max-width:900px;line-height:1.5">With an agent, the hands-on work shrinks. What’s left is the <b>judgment</b> work: giving context, reviewing, deciding. That is harder, and there’s more of it per hour.</p>
+    <p data-f="2" class="center muted" style="font-size:19px;margin:0 auto;max-width:900px">I feel this myself, and I see it in client teams. Expect it, so it doesn’t surprise you.</p>
+  </div>
+</section>
+
+<section class="slide" data-section="Agents" data-title="What can go wrong">
+  <h1 class="title">What Can Go Wrong</h1>
+  <div class="row fill" style="gap:34px;justify-content:center;align-items:center">
+    <div class="col" style="gap:10px;align-items:center">
+      <img src="assets/iceberg.png" alt="Iceberg: visible and hidden value of AI code assistants (Gartner)" style="height:400px;background:#fff;border-radius:12px;padding:6px">
+      <span class="dim" style="font-size:12px">Source: Gartner</span>
+    </div>
+    <div class="col" style="gap:9px;width:620px;font-size:17.5px;line-height:1.4">
+      <div data-f="1"><b class="amber">Nobody owns it</b>: “the AI wrote it” becomes everyone’s excuse.</div>
+      <div data-f="2"><b class="amber">Checking AI with AI</b>: the same model writes the code and the tests, so both share its blind spots.</div>
+      <div data-f="3"><b class="amber">Understanding debt</b>: code that works today and that nobody can change tomorrow.</div>
+      <div data-f="4"><b class="amber">“Looks good to me”</b>: approving a long diff you didn’t really read.</div>
+      <div data-f="5"><b class="amber">Polished but wrong</b>: clean formatting and confident comments make bad logic look right.</div>
+      <div data-f="6"><b class="amber">Skill decay</b>: you stop being able to do the thing yourself.</div>
+      <div data-f="7"><b class="amber">Less learning together</b>: fewer questions to colleagues, fewer code reviews that teach.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ Wrap-up ═══════════════════════════ -->
+<section class="slide section" id="wrap" data-section="Wrap-up" data-title="Wrap-up">
+  <div class="kicker">Section 07</div>
+  <h1>Wrap-<span>up</span></h1>
+  <p class="teaser">What we covered in three lectures, and where to go next.</p>
+  <svg class="big-ico ico"><use href="#i-flag"/></svg>
+  <div class="secnum">07</div>
+</section>
+
+<section class="slide" data-section="Wrap-up" data-title="What we covered">
+  <h1 class="title">What We Covered</h1>
+  <div class="row fill eq" style="gap:22px;justify-content:center">
+    <div class="card col lcard" data-f="1"><span class="chip" style="align-self:flex-start">Lecture 1 · Nov 6</span><b>Foundations</b><span>command line · git and GitHub · virtual environments · unit testing</span></div>
+    <div class="card col lcard" data-f="2"><span class="chip" style="align-self:flex-start">Lecture 2 · Nov 21</span><b>Building blocks</b><span>conda · pytest in depth · project structure · Gradio · Polars · tabular foundation models</span></div>
+    <div class="card col lcard glow-amber" data-f="3"><span class="chip amber" style="align-self:flex-start">Lecture 3 · today</span><b>Shipping it</b><span>GitHub Actions · Optuna · FastAPI · LLM APIs · AI agents</span></div>
+  </div>
+  <p class="center" data-f="4" style="font-size:22px;margin:0 0 30px">The tools will keep changing. I expect version control, tests, reproducible environments and careful review to stay useful through all of it.</p>
+</section>
+
+<section class="slide" data-section="Wrap-up" data-title="Keep going">
+  <h1 class="title">Keep Going</h1>
+  <div class="row fill eq" style="gap:26px;justify-content:center">
+    <div class="card col" style="width:350px;gap:10px;font-size:17px;line-height:1.5"><b style="font-size:20px">The basics, deeper</b>
+      <a href="https://missing.csail.mit.edu/" target="_blank">The Missing Semester (MIT)</a>
+      <a href="https://git-scm.com/book/en/v2" target="_blank">Pro Git (free book)</a>
+      <a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank">pytest: getting started</a></div>
+    <div class="card col" style="width:350px;gap:10px;font-size:17px;line-height:1.5"><b style="font-size:20px">Today’s tools</b>
+      <a href="https://fastapi.tiangolo.com/tutorial/" target="_blank">FastAPI tutorial</a>
+      <a href="https://optuna.readthedocs.io/en/stable/tutorial/" target="_blank">Optuna tutorial</a>
+      <a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank">GitHub Actions quickstart</a></div>
+    <div class="card col" style="width:350px;gap:10px;font-size:17px;line-height:1.5"><b style="font-size:20px">Practice</b>
+      <span>Add CI to one of your own repos.</span>
+      <span>Put a model you built this year behind an API.</span>
+      <span>Write one skill for a task you repeat.</span></div>
+  </div>
+</section>
+
+<section class="slide" id="thanks" data-title="Thank you" style="justify-content:center;align-items:center;gap:26px">
+  <h1 class="title" style="font-size:64px;margin:0">Thank You, and Good Luck!</h1>
+  <p style="font-size:26px;margin:0" class="muted">Questions? Ask now, or email me any time.</p>
+  <p data-f="1" style="font-size:20px;margin:30px 0 0" class="dim">Appendix: <a class="jump" style="position:static" href="#appendix-a">A · Docker</a> &nbsp; <a class="jump" style="position:static" href="#appendix-b">B · An image-classifier API</a></p>
+</section>
+
+<!-- ═══════════════════════════ Appendix A: Docker ═══════════════════════════ -->
+<section class="slide section" id="appendix-a" data-section="Docker" data-title="Appendix A: Docker">
+  <div class="kicker">Appendix A</div>
+  <h1><span>Docker</span></h1>
+  <p class="teaser">Package your code together with the machine it runs on.</p>
+  <svg class="big-ico ico"><use href="#i-box"/></svg>
+  <a class="jump back" href="#thanks">↩ Back</a>
+</section>
+
+<!-- Malcom McLean's Ideal-X, Newark → Houston, April 26, 1956, 58 containers. Loading cost figures ($5.86/ton by hand vs
+     ~$0.16/ton) are from Marc Levinson, "The Box" (2006). -->
+<section class="slide" data-section="Docker" data-title="The box that changed shipping">
+  <h1 class="title">1956: The Box That Changed Shipping</h1>
+  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
+    <div class="col" style="gap:18px;width:580px">
+      <p style="font-size:22px;margin:0;line-height:1.5">Before 1956, ships were loaded <b>by hand</b>: sacks, barrels and crates, each a different shape. Loading took days, and a lot went missing.</p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Trucking owner <b>Malcom McLean</b> sent 58 identical steel boxes from Newark to Houston on the <i>Ideal-X</i>. Cranes, ships, trains and trucks only had to handle <b>one shape</b>.</p>
+      <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">Loading cost fell from about <b>$5.86</b> a ton to about <b>16 cents</b>.</p>
+    </div>
+    <div class="card glow-cyan col" data-f="3" style="width:440px;gap:12px">
+      <b style="font-size:22px">Docker does this for software</b>
+      <p style="font-size:19px;margin:0;line-height:1.5">Your code, the exact Python version, the packages, and the system libraries go into <b>one standard box</b> (a <i>container</i>).</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">Any computer with Docker runs it the same way: your laptop, a teammate’s, a cloud server.</p>
+    </div>
+  </div>
+  <div class="foot">Marc Levinson, <i>The Box</i> (2006)</div>
+</section>
+
+<section class="slide" data-section="Docker" data-title="Image and container">
+  <h1 class="title">Image and Container</h1>
+  <div class="row fill" style="gap:34px;justify-content:center;align-items:center">
+    <div class="card col" data-f="1" style="width:340px;gap:10px"><span class="chip" style="align-self:flex-start">Dockerfile</span><span style="font-size:19px;line-height:1.5">The <b>recipe</b>: start from Python 3.12, copy these files, install these packages.</span></div>
+    <div style="font-size:34px;color:var(--amber)" data-f="2">→</div>
+    <div class="card col" data-f="2" style="width:340px;gap:10px"><span class="chip amber" style="align-self:flex-start">Image</span><span style="font-size:19px;line-height:1.5">The <b>packed box</b>, built once from the recipe. Can be shared and stored.</span></div>
+    <div style="font-size:34px;color:var(--amber)" data-f="3">→</div>
+    <div class="card col" data-f="3" style="width:340px;gap:10px"><span class="chip green" style="align-self:flex-start">Container</span><span style="font-size:19px;line-height:1.5">The box <b>running</b>. Start as many as you need from one image.</span></div>
+  </div>
+</section>
+
+<section class="slide" data-section="Docker" data-title="A Dockerfile for the credit API">
+  <h1 class="title">A Dockerfile for the Credit API</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">Dockerfile</div>
+<pre class="src" style="font-size:18px;line-height:1.6;width:640px"><span class="kw">FROM</span> python:3.12-slim
+<span class="kw">WORKDIR</span> /app
+<span class="kw">COPY</span> requirements-api.txt .
+<span class="kw">RUN</span> pip install -r requirements-api.txt
+<span class="kw">COPY</span> src/credit_api.py src/
+<span class="kw">COPY</span> models/credit_model*.json models/
+<span class="kw">CMD</span> ["uvicorn", "src.credit_api:app",
+     "--host", "0.0.0.0", "--port", "8000"]</pre>
+      <div class="term" data-f="1" style="width:640px"><div class="bar"><i></i><i></i><i></i><span>bash</span></div>
+        <div class="body" style="font-size:16px;line-height:1.6"><span class="dim">$</span> docker build -t credit-api .<br><span class="dim">$</span> docker run -p 8000:8000 credit-api</div></div>
+    </div>
+    <div class="col" style="gap:14px;width:400px">
+      <table class="envtbl" data-f="2" style="font-size:15px">
+        <tr><th></th><th>venv / conda</th><th>Docker</th></tr>
+        <tr><td class="k">isolates</td><td>Python packages</td><td>everything: OS, system libraries, Python</td></tr>
+        <tr><td class="k">weight</td><td>a folder</td><td>a small virtual computer</td></tr>
+        <tr><td class="k">use it for</td><td>your own work</td><td>shipping an app to a server</td></tr>
+      </table>
+      <p class="muted" data-f="3" style="font-size:16px;margin:0;line-height:1.5">Not installed in this course: Docker Desktop is a big install. Hugging Face Spaces and most cloud hosts run Dockerfiles like this one.</p>
+    </div>
+  </div>
+  <a class="jump back" href="#thanks">↩ Back</a>
+</section>
+
+<!-- ═══════════════════════════ Appendix B: image classifier API ═══════════════════════════ -->
+<section class="slide section" id="appendix-b" data-section="Image API" data-title="Appendix B: An image-classifier API">
+  <div class="kicker">Appendix B</div>
+  <h1>An Image-Classifier <span>API</span></h1>
+  <p class="teaser">Upload a picture, get one of 10 labels back.</p>
+  <svg class="big-ico ico"><use href="#i-plug"/></svg>
+  <a class="jump back" href="#thanks">↩ Back</a>
+</section>
+
+<section class="slide" data-section="Image API" data-title="cifar_api.py">
+  <h1 class="title">Uploading a File</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/cifar_api.py <span class="dim">(trimmed)</span></div>
+<pre class="src" style="font-size:17px;line-height:1.6;width:660px"><span class="kw">from</span> fastapi <span class="kw">import</span> FastAPI, File, UploadFile
+<span class="kw">from</span> utils <span class="kw">import</span> load_model, preprocess_image, predict_image
+
+load_model()
+app = FastAPI()
+
+<span class="dec">@app.post</span>(<span class="s">"/predict"</span>)
+<span class="kw">async def</span> <span class="f">predict</span>(file: UploadFile = File(...)):
+    image_bytes = <span class="kw">await</span> file.read()
+    image_tensor = preprocess_image(image_bytes)
+    predicted_class, confidence = predict_image(image_tensor)
+    <span class="kw">return</span> {<span class="s">"prediction"</span>: predicted_class,
+            <span class="s">"confidence"</span>: <span class="s">f"{confidence:.2f}%"</span>}</pre>
+      <div class="term" style="width:660px"><div class="bar"><i></i><i></i><i></i><span>bash</span></div>
+        <div class="body" style="font-size:15px;line-height:1.6"><span class="dim">$</span> curl -X POST http://localhost:8000/predict -F "file=@data/image_1.png"</div></div>
+    </div>
+    <div class="col" style="gap:14px;width:380px;font-size:18px;line-height:1.45">
+      <div><b class="amber">UploadFile</b>: the request carries a file, not JSON.</div>
+      <div><b class="amber">async / await</b>: while one upload is still arriving, the server can serve other requests.</div>
+      <div><b class="amber">load_model()</b> runs once at start-up, not on every request.</div>
+      <div class="muted" style="font-size:16px">Needs PyTorch and <code>models/cifar10_model.pth</code>.</div>
+    </div>
+  </div>
+  <a class="jump back" href="#thanks">↩ Back</a>
+</section>
+
+
+</div></div>
+
+<!-- ───────── chrome ───────── -->
+<div id="progress"><i></i></div>
+<div id="hud"><span id="hud-l"></span><span id="hud-r"></span></div>
+<button id="help">? help</button>
+<div id="helpbox"><div>
+  <h3>Keyboard</h3>
+  <kbd>→</kbd><kbd>Space</kbd><kbd>Click</kbd><kbd>Wheel</kbd> next build / slide<br>
+  <kbd>←</kbd><kbd>Shift+Click</kbd> previous<br>
+  <kbd>n</kbd><kbd>p</kbd> skip builds, next / previous slide<br>
+  <kbd>o</kbd><kbd>Esc</kbd> slide overview<br>
+  <kbd>f</kbd> fullscreen &nbsp; <kbd>b</kbd> blackout &nbsp; <kbd>a</kbd> toggle animations<br>
+  <kbd>Home</kbd><kbd>End</kbd> first / last slide<br>
+  <span class="dim">Presentation clickers (PageUp / PageDown) work too. URL hash <code>#12.3</code> = slide 12, build 3.</span>
+</div></div>
+<div id="secbadge"></div>
+<div id="roadmap"></div>
+<div id="overview"><div class="grid"></div></div>
+<script src="deck.js"></script>
+</body>
+</html>

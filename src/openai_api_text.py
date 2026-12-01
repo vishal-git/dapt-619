@@ -1,14 +1,15 @@
-from openai import OpenAI
-import os
-from dotenv import load_dotenv
+# Your first LLM API call.
+# run from the repo root:  python src/openai_api_text.py
+# needs GITHUB_TOKEN=... (free, GitHub Models) or OPENAI_API_KEY=... in .env (see llm_client.py)
+from llm_client import get_client
 
-load_dotenv()
-api_key = os.getenv("OPENAI_API_KEY")
-client = OpenAI(api_key=api_key)
+client, MODEL = get_client()
 
-response = client.responses.create(
-    model="gpt-5-nano",
-    input="Describe an AI learning about humans for the first time, using only two silly sentences."
+response = client.chat.completions.create(
+    model=MODEL,
+    messages=[
+        {"role": "user", "content": "Describe an AI learning about humans for the first time, using only two silly sentences."}
+    ],
 )
 
-print(response.output_text)
+print(response.choices[0].message.content)

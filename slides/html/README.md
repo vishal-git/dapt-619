@@ -4,6 +4,7 @@ Each sub-folder is a self-contained HTML version of the matching `.pptx` deck in
 
 - `part-1/index.html` — DAPT 619 · Analytics Computing · Part 1 (80 slides, click-builds mirror the PowerPoint animations)
 - `part-2/index.html` — Part 2 (110 slides: main deck with 6 quick checks + appendices A–C, two 1h45 sessions): unit testing (revisited, with Exercise 1), project code structure, Gradio (use cases + two live demos: digits tutorial, heart data explorer), Polars, foundation models for tabular data
+- `part-3/index.html` — Part 3 (81 slides, Dec 5: quiz timer slide, two sessions after the quiz + appendices A–B): homework debrief, GitHub Actions (hands-on), Optuna, FastAPI, LLM API (GitHub Models), coding with AI agents (Copilot demos, skills), wrap-up; appendix: Docker, image-classifier API
 
 ## Presenting
 

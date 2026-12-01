@@ -36,6 +36,8 @@ gradio==6.32.0
 fastapi==0.165.0
 uvicorn==0.54.0
 python-multipart==0.0.34 # file uploads in FastAPI
+httpx==0.29.0            # FastAPI's TestClient (testing an API with pytest)
+requests==2.34.2         # calling an API from Python
 openai==3.55.1
 python-dotenv==1.2.4
 

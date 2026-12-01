@@ -1,0 +1,21 @@
+{
+  "features": {
+    "credit_limit": "LIMIT_BAL",
+    "age": "AGE",
+    "avg_utilization": "utilization_avg",
+    "pay_to_bill_ratio": "pay_to_billed_ratio",
+    "total_paid_6m": "pay_amt_total",
+    "months_2_late": "pay_bucket_2_count"
+  },
+  "validation_auc": 0.7824,
+  "params": {
+    "max_depth": 3,
+    "min_child_weight": 0.03,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "n_estimators": 200,
+    "objective": "binary:logistic",
+    "eval_metric": "auc",
+    "random_state": 314
+  }
+}

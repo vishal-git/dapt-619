@@ -1,20 +1,20 @@
-from openai import OpenAI
-import os
-from dotenv import load_dotenv
+# Send a chart image to a vision-capable model and ask it to explain the chart.
+# run from the repo root:  python src/openai_api_chart.py
+# needs GITHUB_TOKEN=... (free, GitHub Models) or OPENAI_API_KEY=... in .env (see llm_client.py)
 import base64
 
-load_dotenv()
-api_key = os.getenv("OPENAI_API_KEY")
-client = OpenAI(api_key=api_key)
+from llm_client import get_client
+
+client, MODEL = get_client()   # gpt-4.1-mini can read images
 
 chart_path = "./data/optuna_chart.png"
 
-# OpenAI requires base64 encoding for local images
+# a local image is sent as text: base64-encode the bytes
 with open(chart_path, "rb") as image_file:
     base64_image = base64.b64encode(image_file.read()).decode('utf-8')
 
 chart_response = client.chat.completions.create(
-    model="gpt-4o",  # Using vision-capable model
+    model=MODEL,
     messages=[
         {
             "role": "user",
