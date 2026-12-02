@@ -604,12 +604,12 @@
       <div class="fname">src/optuna_1.py <span class="dim">(trimmed)</span></div>
 <pre class="src" style="font-size:14.5px;line-height:1.45;width:640px"><span class="kw">def</span> <span class="f">objective</span>(trial):
     params = {
-        <span class="s">"max_depth"</span>: trial.suggest_int(<span class="s">"max_depth"</span>, <span class="n">4</span>, <span class="n">6</span>),
-        <span class="s">"min_child_weight"</span>: trial.suggest_float(
-            <span class="s">"min_child_weight"</span>, <span class="n">0.02</span>, <span class="n">0.06</span>, step=<span class="n">0.02</span>),
+        <span class="s">"max_depth"</span>: trial.suggest_int(<span class="s">"max_depth"</span>, <span class="n">2</span>, <span class="n">8</span>),
+        <span class="s">"min_child_weight"</span>: trial.suggest_int(
+            <span class="s">"min_child_weight"</span>, <span class="n">1</span>, <span class="n">10</span>),
         <span class="s">"learning_rate"</span>: trial.suggest_float(
-            <span class="s">"learning_rate"</span>, <span class="n">0.05</span>, <span class="n">0.2</span>, step=<span class="n">0.01</span>),
-        <span class="s">"n_estimators"</span>: <span class="n">200</span>,
+            <span class="s">"learning_rate"</span>, <span class="n">0.01</span>, <span class="n">0.3</span>, step=<span class="n">0.01</span>),
+        <span class="s">"n_estimators"</span>: <span class="n">100</span>,
     }
     model = xgb.XGBClassifier(**params)
     model.fit(X_train, y_train)
@@ -630,12 +630,10 @@ study1.optimize(objective, n_trials=<span class="n">30</span>)</pre>
   </div>
 </section>
 
-<section class="slide section quiz" data-section="Optuna · Demo" data-title="Demo: three rounds of tuning">
+<section class="slide section quiz" data-section="Optuna · Demo" data-title="Demo: from untuned to tuned">
   <div class="kicker green">Live demo</div>
-  <h1>Three Rounds of Tuning</h1>
-  <pre style="margin-top:34px;font-size:22px;line-height:1.7;color:var(--amber)">python src/optuna_1.py   <span class="dim"># wide ranges</span>
-python src/optuna_2.py   <span class="dim"># narrower, around round 1's best</span>
-python src/optuna_3.py   <span class="dim"># fix two, tune the other two</span>
+  <h1>From Untuned to Tuned</h1>
+  <pre style="margin-top:34px;font-size:22px;line-height:1.7;color:var(--amber)">python src/optuna_1.py   <span class="dim"># untuned, then 30 trials</span>
 optuna-dashboard sqlite:///optuna_credit.db</pre>
   <svg class="big-ico ico" style="color:var(--green)"><use href="#i-dial"/></svg>
 </section>
@@ -646,7 +644,9 @@ optuna-dashboard sqlite:///optuna_credit.db</pre>
   <p class="muted" style="font-size:18px;margin:0">Every trial, the best so far, and which settings mattered. <code>http://127.0.0.1:8080</code></p>
 </section>
 
-<!-- Numbers from src/optuna_4_cv.py, seed 314, run 2026-12-01: best mean AUC 0.7696; folds 0.792, 0.7434, 0.7735. -->
+<!-- Numbers from src/optuna_2_cv.py, seed 314, run 2026-12-02: best mean AUC 0.7719; folds 0.7987, 0.7466, 0.7703.
+     Across the 30 trials the gap between the best and worst fold is 0.032 to 0.057 (mean 0.048).
+     For comparison, src/optuna_1.py on one split: 0.7314 with default settings, 0.7543 after 30 trials (a gain of 0.023). -->
 <section class="slide" data-section="Optuna" data-title="The trap: tuning to one split">
   <h1 class="title">The Trap: Tuning to One Lucky Split</h1>
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
@@ -654,9 +654,9 @@ optuna-dashboard sqlite:///optuna_credit.db</pre>
       <p style="font-size:22px;margin:0;line-height:1.5">Each trial is scored on the <b>same</b> 1,000 validation rows. Run enough trials and the winner may just be the settings that happen to suit <b>those rows</b>.</p>
       <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Same model, same settings, three different splits:</p>
       <div class="row" data-f="1" style="gap:14px">
-        <div class="foldbox">fold 1<b>0.792</b></div><div class="foldbox">fold 2<b>0.743</b></div><div class="foldbox">fold 3<b>0.774</b></div>
+        <div class="foldbox">fold 1<b>0.799</b></div><div class="foldbox">fold 2<b>0.747</b></div><div class="foldbox">fold 3<b>0.770</b></div>
       </div>
-      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">The AUC moves by about 0.05 from the split alone, which is more than tuning usually gains.</p>
+      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">The AUC moves by about 0.05 from the split alone. Tuning gained 0.02.</p>
     </div>
     <div class="card glow-cyan col" data-f="3" style="width:470px;gap:12px">
       <b style="font-size:21px">Fix: cross-validation inside the objective</b>
@@ -665,7 +665,7 @@ optuna-dashboard sqlite:///optuna_credit.db</pre>
 aucs = cross_val_score(model, X, y, cv=folds,
                        scoring=<span class="s">"roc_auc"</span>)
 <span class="kw">return</span> aucs.mean()</pre>
-      <p class="muted" style="font-size:17px;margin:0;line-height:1.5"><code>src/optuna_4_cv.py</code>. The same idea as the 3-fold CV in your homework. Costs 3× the time per trial.</p>
+      <p class="muted" style="font-size:17px;margin:0;line-height:1.5"><code>src/optuna_2_cv.py</code>. The same idea as the 3-fold CV in your homework. Costs 3× the time per trial.</p>
     </div>
   </div>
 </section>
@@ -699,13 +699,13 @@ aucs = cross_val_score(model, X, y, cv=folds,
     <div class="answer" data-f="1"><span class="chip green">Answer</span><span><code>"minimize"</code>. For AUC or accuracy, where bigger is better, it’s <code>"maximize"</code>.</span></div></div>
 </section>
 <section class="slide q" data-section="Optuna · Quick check" data-title="suggest_int">
-  <div class="fill"><p><span class="chip amber qn">Q2</span> What does <code>trial.suggest_int("max_depth", 4, 6)</code> do?</p>
-    <ol class="list abc"><li>Sets <code>max_depth</code> to 5</li><li data-fa="1">Picks an integer from 4 to 6 for this trial</li><li>Tries 4, 5 and 6 in every trial</li></ol>
+  <div class="fill"><p><span class="chip amber qn">Q2</span> What does <code>trial.suggest_int("max_depth", 2, 8)</code> do?</p>
+    <ol class="list abc"><li>Sets <code>max_depth</code> to 5</li><li data-fa="1">Picks an integer from 2 to 8 for this trial</li><li>Tries every value from 2 to 8 in every trial</li></ol>
     <div class="answer" data-f="1"><span class="chip green">Answer</span><span>B. Each trial gets one value; the study tries many trials. Both ends are included.</span></div></div>
 </section>
 <section class="slide q" data-section="Optuna · Quick check" data-title="Why fix some settings?">
-  <div class="fill"><p><span class="chip amber qn">Q3</span> In <code>optuna_3.py</code>, <code>max_depth</code> is fixed at 3 instead of using <code>trial.suggest_int</code>. Why?</p>
-    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>Earlier rounds already found a good value, so round 3 spends its trials on the settings that are still uncertain.</span></div></div>
+  <div class="fill"><p><span class="chip amber qn">Q3</span> In <code>optuna_1.py</code>, <code>n_estimators</code> is fixed at 100 instead of using <code>trial.suggest_int</code>. Why?</p>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>Every extra setting to tune needs more trials. Fixing one keeps the 30 trials for the four settings we are less sure about.</span></div></div>
 </section>
 
 <!-- ═══════════════════════════ Section 04: FastAPI ═══════════════════════════ -->
