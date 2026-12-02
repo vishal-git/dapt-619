@@ -61,7 +61,7 @@
     { key: 'Agents', label: 'AI agents', icon: '#i-agent', s: 2 },
     { key: 'Wrap-up', label: 'Wrap-up', icon: '#i-flag', s: 2 },
   ];
-  const APPENDIX = { 'Docker': 'A', 'Image API': 'B' };
+  const APPENDIX = { 'Docker': 'A', 'Image API': 'B', 'Decision models': 'C' };
   const roadEl = document.getElementById('roadmap');
   function roadmap(i) {
     if (!roadEl) return;

@@ -26,6 +26,7 @@
   table.spec td { text-align: right; padding: 7px 22px; border-bottom: 1px solid rgba(255,255,255,.05); }
   table.spec.wide { font: 400 17px var(--font-body); width: 100%; }
   table.spec.wide th:first-child, table.spec.wide td:first-child { text-align: left; }
+  table.spec.nw3 td:nth-child(-n+3) { white-space: nowrap; }
   table.spec tr.hl td { color: var(--amber); font-weight: 600; background: rgba(255,182,72,.07); }
   .mockui { background: #fff; color: #1f2937; border-radius: 14px; padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,.5); font-family: var(--font-body); }
   .mockui .mlabel { font-size: 13px; color: #6b7280; margin: 4px 0 6px; }
@@ -1130,6 +1131,7 @@ response = client.chat.completions.parse(
     <div class="card col" data-f="3" style="width:340px;gap:10px"><b style="font-size:21px">Mind the data</b><span class="muted" style="font-size:18px;line-height:1.5">Customer notes are personal data. Free tiers may keep what you send. Ask before you upload.</span></div>
   </div>
   <p class="center" data-f="4" style="font-size:21px;margin:0 0 20px">Then the new columns become <b>features</b> for your churn model, or a chart for your manager.</p>
+  <p class="center muted" data-f="4" style="font-size:17px;margin:0 0 6px">A new kind of model does this labeling directly, with a probability for every answer. &nbsp;<a class="jump" style="position:static;white-space:nowrap" href="#appendix-c">Appendix C →</a></p>
 </section>
 
 <section class="slide" data-section="LLMs" data-title="Get a free key: GitHub Models">
@@ -1173,18 +1175,19 @@ python src/openai_api_chart.py   <span class="dim"># explain the Optuna chart</s
 
 <section class="slide" data-section="Agents" data-title="An agent is an LLM in a loop">
   <h1 class="title">An Agent Is an LLM with Tools, in a Loop</h1>
-  <div class="diagram" style="height:360px;flex:none;margin-top:10px">
-    <div class="box dark" style="left:60px;top:130px;width:200px;height:90px">your goal<br><span class="muted" style="font-size:14px">“add a batch endpoint”</span></div>
-    <div class="box pill" data-f="1" style="left:420px;top:20px;width:220px;height:80px;border-color:var(--cyan)">LLM decides<br>the next step</div>
-    <div class="box dark" data-f="2" style="left:780px;top:130px;width:230px;height:90px">use a tool<br><span class="muted" style="font-size:14px">read a file · edit · run pytest</span></div>
-    <div class="box dark" data-f="3" style="left:420px;top:250px;width:220px;height:80px">see the result<br><span class="muted" style="font-size:14px">appended to the messages</span></div>
-    <div class="box" data-f="4" style="left:1000px;top:10px;width:150px;height:70px;border-color:var(--green);color:var(--green)">done → you review</div>
-    <svg class="wires">
-      <line x1="262" y1="160" x2="414" y2="70" marker-end="url(#arr-m)" data-f="1"/>
-      <line x1="642" y1="70" x2="800" y2="126" marker-end="url(#arr-c)" data-f="2"/>
-      <line x1="840" y1="222" x2="644" y2="290" marker-end="url(#arr-c)" data-f="3"/>
-      <line x1="470" y1="248" x2="470" y2="104" marker-end="url(#arr-c)" data-f="3"/>
-      <line x1="642" y1="45" x2="994" y2="45" class="dashed" marker-end="url(#arr-g)" data-f="4"/>
+  <!-- Connectors are horizontal/vertical only, and each end sits on the mid-point of a box side. -->
+  <div class="diagram" style="height:400px;flex:none;margin-top:10px">
+    <div class="box dark" style="left:60px;top:85px;width:200px;height:90px">your goal<br><span class="muted" style="font-size:14px">“add a batch endpoint”</span></div>
+    <div class="box pill" data-f="1" style="left:420px;top:90px;width:220px;height:80px;border-color:var(--cyan)">LLM decides<br>the next step</div>
+    <div class="box dark" data-f="2" style="left:780px;top:200px;width:230px;height:90px">use a tool<br><span class="muted" style="font-size:14px">read a file · edit · run pytest</span></div>
+    <div class="box dark" data-f="3" style="left:420px;top:310px;width:220px;height:80px">see the result<br><span class="muted" style="font-size:14px">appended to the messages</span></div>
+    <div class="box" data-f="4" style="left:780px;top:5px;width:230px;height:60px;white-space:nowrap;border-color:var(--green);color:var(--green)">done → you review</div>
+    <svg class="wires" stroke-linejoin="round">
+      <polyline points="262,130 414,130" marker-end="url(#arr-m)" data-f="1"/>
+      <polyline points="642,130 895,130 895,194" marker-end="url(#arr-c)" data-f="2"/>
+      <polyline points="895,292 895,350 646,350" marker-end="url(#arr-c)" data-f="3"/>
+      <polyline points="530,308 530,176" marker-end="url(#arr-c)" data-f="3"/>
+      <polyline points="530,88 530,35 774,35" class="dashed" marker-end="url(#arr-g)" data-f="4"/>
     </svg>
   </div>
   <p class="center" data-f="3" style="font-size:21px;margin:0">The loop is Leonard again: every step, the whole history goes back in.</p>
@@ -1210,11 +1213,11 @@ python src/openai_api_chart.py   <span class="dim"># explain the Optuna chart</s
   <p class="center" style="font-size:22px;margin:-10px 0 20px">AI writes almost all of my code. I check the <b>evidence</b> around it; I rarely read it line by line.</p>
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
     <div class="col" style="gap:20px;width:520px">
+      <p class="muted" style="font-size:16px;margin:0;line-height:1.7"><span style="color:var(--blue)">■</span> writing code / directing the AI<br><span class="amber">■</span> reviewing, verifying, thinking, communicating</p>
       <div class="col" style="gap:6px"><span class="muted" style="font:600 13px var(--font-mono);letter-spacing:.12em">BEFORE</span>
-        <div class="tbar"><div style="width:80%;background:var(--blue)">80% writing code</div><div style="width:20%;background:var(--amber);color:#111">20%</div></div></div>
+        <div class="tbar"><div style="width:80%;background:var(--blue)">80%</div><div style="width:20%;background:var(--amber);color:#111">20%</div></div></div>
       <div class="col" data-f="1" style="gap:6px"><span class="muted" style="font:600 13px var(--font-mono);letter-spacing:.12em">NOW</span>
-        <div class="tbar"><div style="width:20%;background:var(--blue)">20%</div><div style="width:80%;background:var(--amber);color:#111">80% reviewing, verifying, thinking, communicating</div></div></div>
-      <p class="muted" data-f="1" style="font-size:16px;margin:0"><span style="color:var(--blue)">■</span> writing code / directing the AI &nbsp; <span class="amber">■</span> reviewing and thinking</p>
+        <div class="tbar"><div style="width:20%;background:var(--blue)">20%</div><div style="width:80%;background:var(--amber);color:#111">80%</div></div></div>
     </div>
     <div class="col" data-f="2" style="gap:10px;width:540px">
       <div class="ev"><span class="badge">1</span>A written brief and plan, agreed with the client before anything is built.</div>
@@ -1234,12 +1237,12 @@ python src/openai_api_chart.py   <span class="dim"># explain the Optuna chart</s
     <div class="wstep" data-f="2"><span class="num">2</span><b>Plan</b><span>Ask the agent for a plan. No code yet.</span><i>AI drafts</i></div>
     <div class="wstep" data-f="3"><span class="num">3</span><b>Challenge</b><span>Ask why. Push back. A second model can critique it.</span><i>you decide</i></div>
     <div class="wstep" data-f="4"><span class="num">4</span><b>Build</b><span>Small steps, with tests, on a branch.</span><i>AI builds</i></div>
-    <div class="wstep" data-f="5"><span class="num">5</span><b>Review</b><span>Read the diff. Run the tests yourself.</span><i>you check</i></div>
-    <div class="wstep" data-f="6"><span class="num">6</span><b>Learn</b><span>A mistake seen twice becomes a written rule.</span><i>you keep</i></div>
+    <div class="wstep" data-f="5"><span class="num">5</span><b>Review</b><span>An AI judge checks first. You check the evidence: test results, key outputs.</span><i>AI, then you</i></div>
+    <div class="wstep" data-f="6"><span class="num">6</span><b>Capture</b><span>A mistake seen twice becomes a rule; a way of working becomes a skill. Ask the AI to write both.</span><i>AI writes</i></div>
   </div>
   <div class="row" data-f="7" style="gap:30px;justify-content:center;margin-top:36px">
     <div class="card" style="width:500px;font-size:18px;line-height:1.5"><b class="amber">You keep:</b> the intent, the approvals, and the responsibility for the result.</div>
-    <div class="card" style="width:500px;font-size:18px;line-height:1.5"><b class="cyan">The AI takes on:</b> drafting, building, testing, and keeping notes up to date.</div>
+    <div class="card" style="width:500px;font-size:18px;line-height:1.5"><b class="cyan">The AI takes on:</b> drafting, building, testing, a first review, and keeping notes up to date.</div>
   </div>
 </section>
 
@@ -1261,7 +1264,8 @@ python src/openai_api_chart.py   <span class="dim"># explain the Optuna chart</s
     <span><span class="amber">1 ·</span> “Don’t edit yet. Tell me your plan for a <code>POST /predict_batch</code> endpoint, and the tests you’d add.”</span>
     <span><span class="amber">2 ·</span> Push back on the plan.</span>
     <span><span class="amber">3 ·</span> “Go ahead, then run the tests.”</span>
-    <span><span class="amber">4 ·</span> Read the diff. Run <code>pytest</code> ourselves. Commit.</span>
+    <span><span class="amber">4 ·</span> A second model reviews the change.</span>
+    <span><span class="amber">5 ·</span> Check the evidence: the test results, and the new endpoint in <code>/docs</code>. Commit.</span>
   </div>
   <svg class="big-ico ico" style="color:var(--green)"><use href="#i-agent"/></svg>
 </section>
@@ -1404,19 +1408,19 @@ description: Check a CSV file for data-quality problems
 
 <section class="slide" data-section="Agents" data-title="What can go wrong">
   <h1 class="title">What Can Go Wrong</h1>
-  <div class="row fill" style="gap:34px;justify-content:center;align-items:center">
-    <div class="col" style="gap:10px;align-items:center">
-      <img src="assets/iceberg.png" alt="Iceberg: visible and hidden value of AI code assistants (Gartner)" style="height:400px;background:#fff;border-radius:12px;padding:6px">
-      <span class="dim" style="font-size:12px">Source: Gartner</span>
+  <div class="row fill eq" style="gap:34px">
+    <div class="card col" data-f="1" style="width:540px;gap:16px;font-size:20px;line-height:1.45">
+      <span class="chip amber" style="align-self:flex-start">In the work</span>
+      <div><b class="amber">Nobody owns it</b>: “the AI wrote it” becomes everyone’s excuse.</div>
+      <div><b class="amber">Checking AI with AI</b>: the same model writes the code and the tests, so both share its blind spots.</div>
+      <div><b class="amber">Polished but wrong</b>: clean formatting and confident comments make bad logic look right.</div>
+      <div><b class="amber">“Looks good to me”</b>: approving because the summary sounds right, without checking the evidence.</div>
     </div>
-    <div class="col" style="gap:9px;width:620px;font-size:17.5px;line-height:1.4">
-      <div data-f="1"><b class="amber">Nobody owns it</b>: “the AI wrote it” becomes everyone’s excuse.</div>
-      <div data-f="2"><b class="amber">Checking AI with AI</b>: the same model writes the code and the tests, so both share its blind spots.</div>
-      <div data-f="3"><b class="amber">Understanding debt</b>: code that works today and that nobody can change tomorrow.</div>
-      <div data-f="4"><b class="amber">“Looks good to me”</b>: approving a long diff you didn’t really read.</div>
-      <div data-f="5"><b class="amber">Polished but wrong</b>: clean formatting and confident comments make bad logic look right.</div>
-      <div data-f="6"><b class="amber">Skill decay</b>: you stop being able to do the thing yourself.</div>
-      <div data-f="7"><b class="amber">Less learning together</b>: fewer questions to colleagues, fewer code reviews that teach.</div>
+    <div class="card col" data-f="2" style="width:540px;gap:16px;font-size:20px;line-height:1.45">
+      <span class="chip" style="align-self:flex-start">In you and the team</span>
+      <div><b class="cyan">Understanding debt</b>: code that works today and that nobody can change tomorrow.</div>
+      <div><b class="cyan">Skill decay</b>: you stop being able to do the thing yourself.</div>
+      <div><b class="cyan">Less learning together</b>: fewer questions to colleagues, fewer code reviews that teach.</div>
     </div>
   </div>
 </section>
@@ -1461,7 +1465,7 @@ description: Check a CSV file for data-quality problems
 <section class="slide" id="thanks" data-title="Thank you" style="justify-content:center;align-items:center;gap:26px">
   <h1 class="title" style="font-size:64px;margin:0">Thank You, and Good Luck!</h1>
   <p style="font-size:26px;margin:0" class="muted">Questions? Ask now, or email me any time.</p>
-  <p data-f="1" style="font-size:20px;margin:30px 0 0" class="dim">Appendix: <a class="jump" style="position:static" href="#appendix-a">A · Docker</a> &nbsp; <a class="jump" style="position:static" href="#appendix-b">B · An image-classifier API</a></p>
+  <p style="font:500 26px var(--font-mono);margin:6px 0 0"><a href="mailto:vishal@derive.io" style="color:var(--cyan);text-decoration:none">vishal@derive.io</a></p>
 </section>
 
 <!-- ═══════════════════════════ Appendix A: Docker ═══════════════════════════ -->
@@ -1571,6 +1575,65 @@ app = FastAPI()
   </div>
   <a class="jump back" href="#thanks">↩ Back</a>
 </section>
+
+<!-- ═══════════════════════════ Appendix C: decision models (Jev and others) ═══════════════════════════ -->
+<section class="slide section" id="appendix-c" data-section="Decision models" data-title="Appendix C: Decision models">
+  <div class="kicker">Appendix C</div>
+  <h1>Decision <span>Models</span></h1>
+  <p class="teaser">Models that fill in a multiple-choice form and say how sure they are.</p>
+  <svg class="big-ico ico"><use href="#i-dial"/></svg>
+  <a class="jump back" href="#thanks">↩ Back</a>
+</section>
+
+<!-- Sources (read 2026-12-02): docs.typesafe.ai (quickstart, primitives/choice, confidence, models, changelog).
+     The request code follows the Choice example in the docs, with our churn comment in place of theirs. It has not been run:
+     no API key, and no free tier is documented. The numbers in the answer are example values, not real output
+     (confidence follows the documented Choice formula (p_max - 1/n) / (1 - 1/n) with n = 4).
+     The docs read the answer as response.answers[...] on one page and response.choices[...] on another, so the slide
+     shows the raw JSON answer only. -->
+<section class="slide" data-section="Decision models" data-title="Jev: a probability with every answer">
+  <h1 class="title">Jev: A Probability with Every Answer</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">the same <code>reason</code> column, asked with <code>typesafe-sdk</code> <span class="dim">(adapted from the Jev docs)</span></div>
+<pre class="src" style="font-size:15px;line-height:1.55;width:700px">response = client.system_one(
+    state=comment,
+    questions={
+        <span class="s">"reason"</span>: <span class="hlx" data-fh="1">Choice(</span>
+            instructions=<span class="s">"Why did the customer leave?"</span>,
+            criteria={
+                <span class="s">"price"</span>: <span class="s">"Too expensive, or found a cheaper plan"</span>,
+                <span class="s">"service"</span>: <span class="s">"Poor support or billing problems"</span>,
+                <span class="s">"competitor"</span>: <span class="s">"Switched to another provider"</span>,
+                <span class="s">"other"</span>: <span class="s">"None of the above"</span>,
+            },
+        ),
+    },
+)</pre>
+      <div class="fname" style="margin-top:6px">the answer <span class="dim">(example values)</span></div>
+<pre class="src" style="font-size:15px;line-height:1.55;width:700px"><span class="s">"reason"</span>: {<span class="s">"choice"</span>: <span class="s">"competitor"</span>, <span class="s">"confidence"</span>: <span class="n">0.91</span>,
+           <span class="hlx" data-fh="2"><span class="s">"probabilities"</span>: {<span class="s">"price"</span>: <span class="n">0.07</span>, <span class="s">"service"</span>: <span class="n">0.0</span>,
+                             <span class="s">"competitor"</span>: <span class="n">0.93</span>, <span class="s">"other"</span>: <span class="n">0.0</span>}</span>}</pre>
+    </div>
+    <div class="col" style="gap:14px;width:380px;font-size:18px;line-height:1.45">
+      <div data-f="1"><b class="amber">Three kinds of question</b>: pick one option (<i>Choice</i>), rate on an ordered scale (<i>Score</i>), or yes/no (<i>Noul</i>). The model writes no text.</div>
+      <div data-f="2"><b class="amber">probabilities</b>: one per option, adding up to 1. Rows where no option stands out can go to a person to read.</div>
+      <div data-f="3"><b class="amber">Limits</b>: it cannot pull out the competitor’s name, because that needs written text. A high probability can still be wrong, so the 50 notes you labeled yourself are still the test.</div>
+      <div class="muted" data-f="3" style="font-size:16px">OpenAI, Google and Microsoft released similar models in October and November 2026. Google’s has a no-cost tier.</div>
+    </div>
+  </div>
+  <div class="foot">TypeSafe AI, Jev documentation (read Dec 2026) · OpenAI (Oct 2026) · Google (Nov 2026) · Microsoft (Nov 2026)</div>
+  <a class="jump back" href="#thanks">↩ Back</a>
+</section>
+
+<!-- Sources (read 2026-12-02), release date and price per 1M input tokens:
+     Jev: typesafe.ai/blog/introducing-system-one-models-and-jev (Sep 15, 2026 shown on the post); docs.typesafe.ai/models
+     OpenAI: openai.com/index/decisions-api (Oct 22, 2026, general availability); developers.openai.com/api/docs/guides/decisions
+     Google: blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api (Nov 11, 2026)
+     Microsoft: techcommunity.microsoft.com "Introducing Microsoft-Decision-1.1" (Nov 18, 2026, general availability in Foundry;
+     $0.042 is the Global Standard price). Microsoft-Decision-1 came out in Oct 2026.
+     Left out: Databricks ai_decide (SQL function) and the open-weight models; not checked against primary sources.
+     These back the last line on the Jev slide above; the comparison table slide was removed on 2026-12-02. -->
 
 
 </div></div>
