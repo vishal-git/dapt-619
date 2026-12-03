@@ -261,7 +261,7 @@
       <ol class="list" style="font-size:24px;line-height:1.35;margin:0;counter-reset:n 2">
         <li><b>FastAPI</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: serve a credit-default model</span></li>
         <li><b>LLM API</b><br><span class="muted" style="font-size:19px">no memory; an LLM as a function</span></li>
-        <li><b>Coding with AI agents</b><br><span class="muted" style="font-size:19px"><span class="amber">Demos</span>: Copilot agent mode, a skill</span></li>
+        <li><b>Coding with AI agents</b><br><span class="muted" style="font-size:19px"><span class="amber">Demos</span>: Copilot CLI, a skill</span></li>
         <li><b>Wrap-up</b> and your questions</li>
       </ol>
     </div>
@@ -1223,7 +1223,7 @@ response = client.chat.completions.parse(
     </svg>
   </div>
   <p class="center" data-f="3" style="font-size:21px;margin:0">The loop is Leonard again: every step, the whole history goes back in.</p>
-  <p class="center muted" data-f="4" style="font-size:18px;margin:8px 0 0">Copilot agent mode, Claude Code, Codex, Cursor: the same loop, different tools and models.</p>
+  <p class="center muted" data-f="4" style="font-size:18px;margin:8px 0 0">Copilot, Claude Code, Codex, Cursor: the same loop, different tools and models.</p>
 </section>
 
 <!-- Adapted from Vishal's own "Working with AI" deck (slide 2), client details removed. METR figure as cited there. -->
@@ -1289,14 +1289,14 @@ response = client.chat.completions.parse(
   <p class="center muted" data-f="5" style="font-size:19px;margin:0 0 24px">What we covered in lectures 1–3 is what makes working with an agent safe.</p>
 </section>
 
-<section class="slide section quiz" data-section="Agents · Demo" data-title="Demo: Copilot agent mode">
+<section class="slide section quiz" data-section="Agents · Demo" data-title="Demo: Copilot CLI">
   <div class="kicker green">Live demo</div>
-  <h1>Copilot Agent Mode in VS Code</h1>
+  <h1>GitHub Copilot CLI in Git Bash</h1>
   <div class="col" style="gap:12px;margin-top:30px;font-size:21px;line-height:1.5;max-width:860px">
-    <span><span class="amber">1 ·</span> <b>Plan</b> mode, files attached with <code>#</code>: “Show me your plan for a <code style="white-space:nowrap">POST /predict_batch</code> endpoint, and the tests you’d add.”</span>
+    <span><span class="amber">1 ·</span> Plan mode (<code>Shift+Tab</code>), files attached with <code>@</code>: “Could you show me your plan for a <code style="white-space:nowrap">POST /predict_batch</code> endpoint?”</span>
     <span><span class="amber">2 ·</span> Answer its questions. Push back on the plan.</span>
-    <span><span class="amber">3 ·</span> <b>Agent</b> mode: “Go ahead, then run the tests.”</span>
-    <span><span class="amber">4 ·</span> A second model reviews the change.</span>
+    <span><span class="amber">3 ·</span> Standard mode: “Please go ahead, then run the tests.”</span>
+    <span><span class="amber">4 ·</span> <code>/new</code> and <code>/model</code>: a second model reviews the change.</span>
     <span><span class="amber">5 ·</span> Check the evidence: the test results, and the new endpoint in <code>/docs</code>. Commit.</span>
     <span class="muted" style="font-size:17px;margin-top:6px">Prompts to copy: <code>class-material/ai-agents.md</code></span>
   </div>
@@ -1424,7 +1424,7 @@ description: Check a CSV file for data-quality problems
   <div class="col" style="gap:12px;margin-top:30px;font-size:21px;line-height:1.5;max-width:860px">
     <span><span class="amber">1 ·</span> Ask the agent to write <code>.github/skills/data-quality-check/SKILL.md</code></span>
     <span><span class="amber">2 ·</span> Read it. Fix the description.</span>
-    <span><span class="amber">3 ·</span> New chat: “Can <code>data/heart.csv</code> be trusted?”</span>
+    <span><span class="amber">3 ·</span> <code>/new</code>: “Can <code>data/heart.csv</code> be trusted?”</span>
   </div>
   <svg class="big-ico ico" style="color:var(--green)"><use href="#i-agent"/></svg>
 </section>
