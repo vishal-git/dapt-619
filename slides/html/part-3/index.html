@@ -121,6 +121,7 @@
   .polaroid { background: #f4f1ea; color: #1f2430; border-radius: 6px; padding: 14px 18px; box-shadow: 0 12px 30px rgba(0,0,0,.45); font-size: 18px; line-height: 1.45; border: 3px solid transparent; display: flex; flex-direction: column; gap: 4px; }
   .polaroid b { font: 600 12px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: #6b7280; }
   .polaroid .red { color: #c81e3a; } .polaroid .green { color: #15803d; }
+  .polaroid .who { font-style: normal; font-weight: 600; color: #6b7280; margin-right: 6px; }
   .tbar { display: flex; height: 54px; border-radius: 10px; overflow: hidden; font: 600 15px var(--font-body); }
   .tbar > div { display: flex; align-items: center; padding: 0 12px; white-space: nowrap; overflow: hidden; color: #0b0e14; }
   .ev { display: flex; gap: 12px; align-items: center; font-size: 17px; line-height: 1.4; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
@@ -958,7 +959,18 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
 </section>
 <section class="slide q" data-section="FastAPI · Quick check" data-title="What does 422 mean?">
   <div class="fill"><p><span class="chip amber qn">Q2</span> Your request comes back with status <b>422</b>. Whose mistake is it, and where do you look?</p>
-    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>Usually the caller’s: the request didn’t match the Pydantic model. The response’s <code>detail</code> names the field and the reason. (A <b>500</b> would mean the server’s code broke.)</span></div></div>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>Usually the caller’s: the request didn’t match the Pydantic model. The response’s <code>detail</code> names the field and the reason. (A <b>500</b> would mean the server’s code broke.)</span></div>
+    <div data-f="2" class="col" style="gap:8px;align-self:center">
+      <table class="spec" style="font:400 18px var(--font-body);white-space:nowrap">
+        <tr><th>Code</th><th style="text-align:left">Name</th><th style="text-align:left">Meaning</th></tr>
+        <tr><td><code class="green">200</code></td><td style="text-align:left">OK</td><td style="text-align:left">It worked</td></tr>
+        <tr><td><code class="amber">404</code></td><td style="text-align:left">Not Found</td><td style="text-align:left">Nothing at that address, e.g. the browser asking for <code>/favicon.ico</code></td></tr>
+        <tr><td><code class="amber">405</code></td><td style="text-align:left">Method Not Allowed</td><td style="text-align:left">Right address, wrong method, e.g. opening <code>/predict</code> in the browser (GET)</td></tr>
+        <tr><td><code class="amber">422</code></td><td style="text-align:left">Unprocessable Entity</td><td style="text-align:left">The request didn’t match the order form</td></tr>
+        <tr><td><code class="red">500</code></td><td style="text-align:left">Internal Server Error</td><td style="text-align:left">The server’s code broke</td></tr>
+      </table>
+      <p class="muted" style="font-size:17px;margin:0">Codes starting with <b>4</b> point at the caller; codes starting with <b>5</b> point at the server.</p>
+    </div></div>
 </section>
 <section class="slide q" data-section="FastAPI · Quick check" data-title="Server needed for tests?">
   <div class="fill"><p><span class="chip amber qn">Q3</span> True or false: you must start <code>python src/credit_api.py</code> before running <code>pytest src/test_credit_api.py</code>.</p>
@@ -984,10 +996,10 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
       <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Every API call to an LLM starts from zero, like Leonard. It doesn’t remember your last call.</p>
       <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">A chat app “remembers” only because it <b>sends the whole conversation again</b> with every new message. Those are the notes.</p>
     </div>
-    <div class="col" data-f="1" style="gap:12px;width:440px">
-      <div class="polaroid" style="transform:rotate(-3deg)"><b>Call 1</b><span>“Hi! My name is Ana.”</span></div>
-      <div class="polaroid" style="transform:rotate(2deg)"><b>Call 2</b><span>“What’s my name?” → <span class="red">“I don’t know.”</span></span></div>
-      <div class="polaroid" data-f="2" style="transform:rotate(-1deg);border-color:var(--green)"><b>Call 3</b><span>call 1 + its reply + “What’s my name?” → <span class="green">“Ana.”</span></span></div>
+    <div class="col" data-f="1" style="gap:22px;width:440px">
+      <div class="polaroid" style="transform:rotate(-3deg)"><b>Call 1</b><span><i class="who">You:</i>“Hi! My name is Ana.”</span><span><i class="who">Model:</i>“Nice to meet you, Ana!”</span></div>
+      <div class="polaroid" style="transform:rotate(2deg)"><b>Call 2</b><span><i class="who">You:</i>“What’s my name?”</span><span><i class="who">Model:</i><span class="red">“I don’t know.”</span></span></div>
+      <div class="polaroid" data-f="2" style="transform:rotate(-1deg);border-color:var(--green)"><b>Call 3</b><span><i class="who">You:</i>call 1 + its reply + “What’s my name?”</span><span><i class="who">Model:</i><span class="green">“Ana.”</span></span></div>
     </div>
   </div>
 </section>
@@ -1010,7 +1022,38 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
       <div class="card col" data-f="3" style="gap:8px;font-size:18px;line-height:1.5;border-color:rgba(255,59,92,.5)"><b class="red">Never commit .env</b><span class="muted">Bots scan GitHub for leaked keys within minutes.</span></div>
     </div>
   </div>
-  <div class="runit" data-f="4"><span class="chip green">Run it</span><code>python src/openai_api_text.py</code><span class="dim">your first call</span></div>
+</section>
+
+<section class="slide" data-section="LLMs" data-title="Your first call">
+  <h1 class="title">Your First Call</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/llm_client.py <span class="dim">(trimmed)</span></div>
+<pre class="src" style="font-size:14.5px;line-height:1.5;width:700px"><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<span class="hlx" data-fh="1">load_dotenv()</span>                  <span class="c"># reads .env: GITHUB_TOKEN=github_pat_...</span>
+<span class="kw">def</span> <span class="f">get_client</span>():
+    <span class="hlx" data-fh="2">client = OpenAI(base_url=<span class="s">"https://models.github.ai/inference"</span>,
+                    api_key=os.getenv(<span class="s">"GITHUB_TOKEN"</span>))</span>
+    <span class="kw">return</span> client, <span class="hlx" data-fh="3"><span class="s">"openai/gpt-4.1-mini"</span></span></pre>
+      <div class="fname" style="margin-top:6px">src/openai_api_text.py</div>
+<pre class="src" style="font-size:14.5px;line-height:1.5;width:700px"><span class="kw">from</span> llm_client <span class="kw">import</span> get_client
+client, MODEL = get_client()
+response = client.chat.completions.create(
+    model=MODEL,
+    <span class="hlx" data-fh="4">messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>,
+               <span class="s">"content"</span>: <span class="s">"Describe an AI learning about humans..."</span>}],</span>
+)
+<span class="hlx" data-fh="5">print(response.choices[<span class="n">0</span>].message.content)</span></pre>
+    </div>
+    <div class="col" style="gap:13px;width:390px;font-size:18px;line-height:1.45">
+      <div data-f="1"><b class="amber">load_dotenv()</b>: copies the key from <code>.env</code> into the environment. The key never appears in the code.</div>
+      <div data-f="2"><b class="amber">OpenAI(base_url=...)</b>: the <code>openai</code> library, pointed at GitHub’s address. With an OpenAI key, leave out <code>base_url</code>; nothing else changes.</div>
+      <div data-f="3"><b class="amber">The model</b>: which LLM answers. GitHub Models offers several.</div>
+      <div data-f="4"><b class="amber">messages</b>: a list of messages, each with a <b>role</b> and its <b>content</b>. This one has a single message from the user.</div>
+      <div data-f="5"><b class="amber">The reply</b>: <code>choices[0]</code> is the first answer; <code>.message.content</code> is its text.</div>
+    </div>
+  </div>
+  <div class="runit" data-f="6"><span class="chip green">Run it</span><code>python src/openai_api_text.py</code><span class="dim">run it twice: the answer changes</span></div>
 </section>
 
 <section class="slide" data-section="LLMs" data-title="The notes are a list of messages">
@@ -1140,7 +1183,7 @@ response = client.chat.completions.parse(
       <div data-f="4">The same Pydantic idea as the API’s order form, used the other way around.</div>
     </div>
   </div>
-  <div class="runit" data-f="5"><span class="chip green">Run it</span><code>python src/llm_extract.py</code><span class="dim">also: <code>python src/openai_api_chart.py</code> sends a chart image</span></div>
+  <div class="runit" data-f="5"><span class="chip green">Run it</span><code>python src/llm_extract.py</code></div>
 </section>
 
 <section class="slide" data-section="LLMs" data-title="Before you trust the intern">

@@ -7,10 +7,17 @@
 import os
 import sys
 
+import certifi
 from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
+
+# Some Windows setups point SSL_CERT_FILE at a certificate file that no longer exists, and then
+# every call fails with "FileNotFoundError: No such file or directory". If that happens, we use
+# the certificate file that comes with Python's certifi package instead.
+if os.getenv("SSL_CERT_FILE") and not os.path.isfile(os.environ["SSL_CERT_FILE"]):
+    os.environ["SSL_CERT_FILE"] = certifi.where()
 
 
 def get_client() -> tuple[OpenAI, str]:
