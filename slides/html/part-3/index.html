@@ -981,15 +981,15 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
 <section class="slide section" id="llm" data-section="LLMs" data-title="LLM API">
   <div class="kicker">Section 04</div>
   <h1>Calling an <span>LLM</span> from Python</h1>
-  <p class="teaser">You already know tokens and chat windows. Two ideas for using one from code: the model has no memory, and an LLM can be called like a function.</p>
+  <p class="teaser">You already know tokens and chat windows. Calling one from code: why the model has no memory, and how to use an LLM like a function.</p>
   <svg class="big-ico ico"><use href="#i-chat"/></svg>
   <div class="secnum">04</div>
 </section>
 
 <!-- Memento (2000, dir. Christopher Nolan): Leonard Shelby has anterograde amnesia and can't form new memories; he keeps going
      with Polaroids, notes and tattoos. The analogy: the model's "memory" within a chat is only what you send in the call. -->
-<section class="slide" data-section="LLMs" data-title="Idea 1: the model has no memory">
-  <h1 class="title">Idea 1: The Model Has No Memory</h1>
+<section class="slide" data-section="LLMs" data-title="The model has no memory">
+  <h1 class="title">The Model Has No Memory</h1>
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
     <div class="col" style="gap:18px;width:560px">
       <p style="font-size:22px;margin:0;line-height:1.5">In the film <b>Memento</b> (2000), Leonard can’t form new memories. Every few minutes he starts over, so he carries <b>Polaroids and notes</b> that tell him who people are and what he was doing.</p>
@@ -1138,8 +1138,8 @@ ask(history)</span></pre>
   </div>
 </section>
 
-<section class="slide" data-section="LLMs" data-title="Idea 2: an LLM as a function">
-  <h1 class="title">Idea 2: An LLM as a Function from Text to a Table</h1>
+<section class="slide" data-section="LLMs" data-title="An LLM as a function">
+  <h1 class="title">An LLM as a Function from Text to a Table</h1>
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
     <div class="col" style="gap:18px;width:540px">
       <p style="font-size:22px;margin:0;line-height:1.5">You have <b>10,000 notes</b> from customers who called to cancel. Your manager asks: <i>why are they leaving?</i></p>
@@ -1185,8 +1185,8 @@ response = client.chat.completions.parse(
   <div class="runit" data-f="5"><span class="chip green">Run it</span><code>python src/llm_extract.py</code></div>
 </section>
 
-<section class="slide" data-section="LLMs" data-title="Before you trust the intern">
-  <h1 class="title">Before You Trust the Intern</h1>
+<section class="slide" data-section="LLMs" data-title="Before you trust the LLM’s labels">
+  <h1 class="title">Before You Trust the LLM’s Labels</h1>
   <div class="row fill eq" style="gap:34px;justify-content:center">
     <div class="card col" data-f="1" style="width:340px;gap:10px"><b style="font-size:21px">Read a sample</b><span class="muted" style="font-size:18px;line-height:1.5">Label 50 notes yourself and compare. How often does it agree with you?</span></div>
     <div class="card col" data-f="2" style="width:340px;gap:10px"><b style="font-size:21px">Watch “other”</b><span class="muted" style="font-size:18px;line-height:1.5">If “other” is 30% of the rows, the categories need another look.</span></div>
@@ -1293,11 +1293,12 @@ response = client.chat.completions.parse(
   <div class="kicker green">Live demo</div>
   <h1>Copilot Agent Mode in VS Code</h1>
   <div class="col" style="gap:12px;margin-top:30px;font-size:21px;line-height:1.5;max-width:860px">
-    <span><span class="amber">1 ·</span> “Don’t edit yet. Tell me your plan for a <code>POST /predict_batch</code> endpoint, and the tests you’d add.”</span>
-    <span><span class="amber">2 ·</span> Push back on the plan.</span>
-    <span><span class="amber">3 ·</span> “Go ahead, then run the tests.”</span>
+    <span><span class="amber">1 ·</span> <b>Plan</b> mode, files attached with <code>#</code>: “Show me your plan for a <code style="white-space:nowrap">POST /predict_batch</code> endpoint, and the tests you’d add.”</span>
+    <span><span class="amber">2 ·</span> Answer its questions. Push back on the plan.</span>
+    <span><span class="amber">3 ·</span> <b>Agent</b> mode: “Go ahead, then run the tests.”</span>
     <span><span class="amber">4 ·</span> A second model reviews the change.</span>
     <span><span class="amber">5 ·</span> Check the evidence: the test results, and the new endpoint in <code>/docs</code>. Commit.</span>
+    <span class="muted" style="font-size:17px;margin-top:6px">Prompts to copy: <code>class-material/ai-agents.md</code></span>
   </div>
   <svg class="big-ico ico" style="color:var(--green)"><use href="#i-agent"/></svg>
 </section>

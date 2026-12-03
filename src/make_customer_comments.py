@@ -18,7 +18,6 @@ comments = [
     "Friend switched to Mint Mobile and pays half what I pay. I'm doing the same.",
     "The app is great and support was friendly, but money is tight right now.",
     "I was charged a fee I never agreed to and it took three calls to get a refund.",
-    "My mom passed away and this was her account. Please close it.",
 ]
 random.shuffle(comments)
 

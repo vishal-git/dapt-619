@@ -32,7 +32,6 @@ From the repo root, with `conda activate dapt619`:
 | `python src/openai_api_text.py` | your first call |
 | `python src/llm_memory.py` | the model forgets everything between calls unless you send the conversation again |
 | `python src/llm_extract.py` | turns customer comments into table columns (`reason`, `sentiment`, …) with a fixed schema |
-| `python src/openai_api_chart.py` | sends a chart image and asks the model to explain it |
 
 `src/llm_client.py` creates the client for all of them. `data/customer_comments.csv` is made-up data (`python src/make_customer_comments.py` recreates it).
 
