@@ -597,35 +597,67 @@
   </div>
 </section>
 
-<section class="slide" data-section="Optuna" data-title="On a real model">
-  <h1 class="title">On a Real Model</h1>
+<!-- The two code slides below walk through src/optuna_1.py in the order the script runs, so the file does not need to be
+     opened in class. AUC figures are from the instructor PC run on 2026-12-02 (seed 314); they can differ slightly by machine. -->
+<section class="slide" data-section="Optuna" data-title="On a real model: the starting point">
+  <h1 class="title">On a Real Model: The Starting Point</h1>
   <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
     <div class="col" style="gap:8px">
-      <div class="fname">src/optuna_1.py <span class="dim">(trimmed)</span></div>
-<pre class="src" style="font-size:14.5px;line-height:1.45;width:640px"><span class="kw">def</span> <span class="f">objective</span>(trial):
-    params = {
-        <span class="s">"max_depth"</span>: trial.suggest_int(<span class="s">"max_depth"</span>, <span class="n">2</span>, <span class="n">8</span>),
-        <span class="s">"min_child_weight"</span>: trial.suggest_int(
-            <span class="s">"min_child_weight"</span>, <span class="n">1</span>, <span class="n">10</span>),
-        <span class="s">"learning_rate"</span>: trial.suggest_float(
-            <span class="s">"learning_rate"</span>, <span class="n">0.01</span>, <span class="n">0.3</span>, step=<span class="n">0.01</span>),
-        <span class="s">"n_estimators"</span>: <span class="n">100</span>,
-    }
-    model = xgb.XGBClassifier(**params)
-    model.fit(X_train, y_train)
-    y_pred = model.predict_proba(X_val)[:, <span class="n">1</span>]
-    <span class="kw">return</span> roc_auc_score(y_val, y_pred)
+      <div class="fname">src/optuna_1.py <span class="dim">(first half, trimmed)</span></div>
+<pre class="src" style="font-size:15px;line-height:1.5;width:660px">SEED = <span class="n">314</span>
 
-study1 = optuna.create_study(
-    direction=<span class="s">"maximize"</span>,
-    storage=<span class="s">"sqlite:///optuna_credit.db"</span>,   <span class="c"># keep every trial</span>
-)
-study1.optimize(objective, n_trials=<span class="n">30</span>)</pre>
+<span class="hlx" data-fh="1">df = pd.read_csv(<span class="s">"./data/credit_default_model_data.csv"</span>)
+df_sample = df.sample(n=<span class="n">5000</span>, random_state=SEED)</span>
+X = df_sample.drop(columns=[<span class="s">"default payment next month"</span>, <span class="s">"group"</span>])
+y = df_sample[<span class="s">"default payment next month"</span>]
+
+<span class="hlx" data-fh="2">X_train, X_val, y_train, y_val = train_test_split(
+    X, y, test_size=<span class="n">0.2</span>, stratify=y, random_state=SEED)</span>
+
+<span class="hlx" data-fh="3">baseline = xgb.XGBClassifier(random_state=SEED)
+baseline.fit(X_train, y_train)
+baseline_auc = roc_auc_score(
+    y_val, baseline.predict_proba(X_val)[:, <span class="n">1</span>])</span></pre>
     </div>
     <div class="col" style="gap:14px;width:400px;font-size:19px;line-height:1.45">
-      <div data-f="1"><b>Data:</b> 30,000 credit-card customers. Will they miss next month’s payment?</div>
-      <div data-f="2"><b>Score:</b> validation AUC, so <code>"maximize"</code>.</div>
-      <div data-f="3"><b>Storage:</b> a SQLite file. Every trial is saved, so the dashboard can show them all.</div>
+      <div data-f="1"><b class="amber">Data</b>: 30,000 credit-card customers. Will they miss next month’s payment? We take 5,000 rows to keep the demo fast.</div>
+      <div data-f="2"><b class="amber">Split</b>: 4,000 rows to train on, 1,000 held back to score on.</div>
+      <div data-f="3"><b class="amber">Baseline</b>: XGBoost with its default settings, no tuning. Its AUC, about <b>0.73</b>, is the number tuning has to beat.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-section="Optuna" data-title="The same model, tuned">
+  <h1 class="title">The Same Model, Tuned</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/optuna_1.py <span class="dim">(second half, trimmed)</span></div>
+<pre class="src" style="font-size:14px;line-height:1.42;width:650px"><span class="kw">def</span> <span class="f">objective</span>(trial):
+    params = {
+        <span class="hlx" data-fh="1"><span class="s">"max_depth"</span>: trial.suggest_int(<span class="s">"max_depth"</span>, <span class="n">2</span>, <span class="n">8</span>),
+        <span class="s">"min_child_weight"</span>: trial.suggest_int(<span class="s">"min_child_weight"</span>, <span class="n">1</span>, <span class="n">10</span>),
+        <span class="s">"learning_rate"</span>: trial.suggest_float(
+            <span class="s">"learning_rate"</span>, <span class="n">0.01</span>, <span class="n">0.3</span>, step=<span class="n">0.01</span>),
+        <span class="s">"subsample"</span>: trial.suggest_float(<span class="s">"subsample"</span>, <span class="n">0.5</span>, <span class="n">1.0</span>, step=<span class="n">0.1</span>),</span>
+        <span class="s">"n_estimators"</span>: <span class="n">100</span>,
+    }
+    <span class="hlx" data-fh="2">model = xgb.XGBClassifier(**params)
+    model.fit(X_train, y_train)
+    y_pred = model.predict_proba(X_val)[:, <span class="n">1</span>]
+    <span class="kw">return</span> roc_auc_score(y_val, y_pred)</span>
+
+<span class="hlx" data-fh="3">study1 = optuna.create_study(
+    direction=<span class="s">"maximize"</span>,
+    storage=<span class="s">"sqlite:///optuna_credit.db"</span>,
+    sampler=optuna.samplers.TPESampler(seed=SEED),
+)</span>
+<span class="hlx" data-fh="4">study1.optimize(objective, n_trials=<span class="n">30</span>)</span></pre>
+    </div>
+    <div class="col" style="gap:13px;width:410px;font-size:18px;line-height:1.45">
+      <div data-f="1"><b class="amber">Four ranges</b>: each trial gets one value of each setting from inside its range.</div>
+      <div data-f="2"><b class="amber">Train and score</b>: the same steps as the baseline. The trial’s score is the AUC on the 1,000 held-back rows.</div>
+      <div data-f="3"><b class="amber">The study</b>: bigger AUC is better, so <code>"maximize"</code>. Every trial is saved to a SQLite file for the dashboard. The seed makes each run suggest the same values.</div>
+      <div data-f="4"><b class="amber">30 trials</b>: each new trial uses the scores of the earlier ones to decide where to look next.</div>
     </div>
   </div>
 </section>
@@ -658,14 +690,36 @@ optuna-dashboard sqlite:///optuna_credit.db</pre>
       </div>
       <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">The AUC moves by about 0.05 from the split alone. Tuning gained 0.02.</p>
     </div>
-    <div class="card glow-cyan col" data-f="3" style="width:470px;gap:12px">
+    <div class="card glow-cyan col" data-f="3" style="width:470px;gap:12px;font-size:19px;line-height:1.5">
       <b style="font-size:21px">Fix: cross-validation inside the objective</b>
-<pre class="src" style="font-size:13.5px;line-height:1.5;margin:0">folds = StratifiedKFold(n_splits=<span class="n">3</span>, shuffle=<span class="kw">True</span>,
-                        random_state=<span class="n">314</span>)
-aucs = cross_val_score(model, X, y, cv=folds,
-                       scoring=<span class="s">"roc_auc"</span>)
-<span class="kw">return</span> aucs.mean()</pre>
-      <p class="muted" style="font-size:17px;margin:0;line-height:1.5"><code>src/optuna_2_cv.py</code>. The same idea as the 3-fold CV in your homework. Costs 3× the time per trial.</p>
+      <span>Score every trial on <b>three</b> splits and use the average, so one lucky split cannot pick the winner.</span>
+      <span class="muted" style="font-size:17px">The same idea as the 3-fold CV in your homework. Costs 3× the time per trial.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Output below: src/optuna_2_cv.py on the instructor PC, 2026-12-02, seed 314. -->
+<section class="slide" data-section="Optuna" data-title="optuna_2_cv.py: only the scoring changes">
+  <h1 class="title">Only the Scoring Changes</h1>
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+    <div class="col" style="gap:8px">
+      <div class="fname">src/optuna_2_cv.py <span class="dim">(trimmed)</span></div>
+<pre class="src" style="font-size:15px;line-height:1.5;width:680px"><span class="hlx" data-fh="1">folds = StratifiedKFold(n_splits=<span class="n">3</span>, shuffle=<span class="kw">True</span>, random_state=SEED)</span>
+
+<span class="kw">def</span> <span class="f">objective</span>(trial):
+    params = { ... }   <span class="c"># the same four ranges as optuna_1.py</span>
+    model = xgb.XGBClassifier(**params)
+    <span class="hlx" data-fh="2">aucs = cross_val_score(model, X, y, cv=folds, scoring=<span class="s">"roc_auc"</span>)</span>
+    <span class="hlx" data-fh="3">trial.set_user_attr(<span class="s">"fold_aucs"</span>, [round(a, <span class="n">4</span>) <span class="kw">for</span> a <span class="kw">in</span> aucs])</span>
+    <span class="hlx" data-fh="4"><span class="kw">return</span> aucs.mean()</span></pre>
+      <div class="term" data-f="4" style="width:680px"><div class="bar"><i></i><i></i><i></i><span>Git Bash</span></div>
+        <div class="body" style="font-size:14.5px;line-height:1.6"><span class="dim">$</span> python src/optuna_2_cv.py<br>Best mean AUC: 0.7719<br>AUC on each fold: [0.7987, 0.7466, 0.7703]<br>Best params: {'max_depth': 5, 'min_child_weight': 4, 'learning_rate': 0.01, 'subsample': 0.6}</div></div>
+    </div>
+    <div class="col" style="gap:13px;width:390px;font-size:18px;line-height:1.45">
+      <div data-f="1"><b class="amber">folds</b>: the 5,000 rows are cut into three parts. There is no single validation set any more.</div>
+      <div data-f="2"><b class="amber">cross_val_score</b>: trains three times, each time scoring on the part that was left out. It returns three AUCs.</div>
+      <div data-f="3"><b class="amber">set_user_attr</b>: keeps the three AUCs with the trial, so we can look at them afterwards.</div>
+      <div data-f="4"><b class="amber">The score</b>: the average of the three. Everything else in the script is the same as <code>optuna_1.py</code>.</div>
     </div>
   </div>
 </section>
