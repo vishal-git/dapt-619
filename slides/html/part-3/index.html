@@ -252,7 +252,7 @@
     <div class="card glow-cyan col" data-f="1" style="width:520px;gap:16px;padding:28px 34px">
       <div class="chip" style="align-self:flex-start">Session 1 · after the quiz</div>
       <ol class="list" style="font-size:24px;line-height:1.35;margin:0">
-        <li><b>GitHub Actions</b><br><span class="muted" style="font-size:19px"><span class="amber">Hands-on</span>: run your tests on every push</span></li>
+        <li><b>GitHub Actions</b><br><span class="muted" style="font-size:19px"><span class="amber">Code-along</span>: run your tests on every push</span></li>
         <li><b>Optuna</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: tune a credit-default model</span></li>
       </ol>
     </div>
@@ -261,7 +261,7 @@
       <ol class="list" style="font-size:24px;line-height:1.35;margin:0;counter-reset:n 2">
         <li><b>FastAPI</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: serve a credit-default model</span></li>
         <li><b>LLM API</b><br><span class="muted" style="font-size:19px">no memory; an LLM as a function</span></li>
-        <li><b>Coding with AI agents</b><br><span class="muted" style="font-size:19px"><span class="amber">Demos</span>: Copilot CLI, a skill</span></li>
+        <li><b>Coding with AI agents</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: Copilot CLI</span></li>
         <li><b>Wrap-up</b> and your questions</li>
       </ol>
     </div>
@@ -417,8 +417,8 @@
   </div>
 </section>
 
-<section class="slide section quiz" data-section="CI · Hands-on" data-title="Hands-on: CI for your homework repo">
-  <div class="kicker green">Hands-on · 10 min</div>
+<section class="slide section quiz" data-section="CI · Code-along" data-title="Code-along: CI for your homework repo">
+  <div class="kicker green">Code-along · 10 min</div>
   <h1>CI for Your Homework Repo</h1>
   <pre style="margin-top:30px;font-size:17px;line-height:1.65;color:var(--text);max-width:900px;position:relative;z-index:1"><span class="dim">$</span> cd dapt619-churn-&lt;your-last-name&gt;
 <span class="dim">$</span> git switch -c ci            <span class="dim"># a new branch: main stays as you submitted it</span>
@@ -1378,6 +1378,25 @@ response = client.chat.completions.parse(
   </div>
 </section>
 
+<section class="slide" data-section="Agents" data-title="A skill is like a function">
+  <h1 class="title">A Skill Is to Instructions What a Function Is to Code</h1>
+  <div class="row" style="gap:28px;justify-content:center;align-items:stretch;margin-top:34px">
+    <div class="card col" data-f="1" style="width:480px;gap:12px;font-size:20px;line-height:1.5">
+      <b class="amber" style="font-size:22px">Code</b>
+      <span>Writing the <b>same code</b> more than two times?</span>
+      <span>Write a <b>function</b>.</span>
+      <span class="muted" style="font-size:17px">Written once, given a name, called whenever you need it. A fix in one place fixes every use.</span>
+    </div>
+    <div class="card col" data-f="2" style="width:480px;gap:12px;font-size:20px;line-height:1.5">
+      <b class="amber" style="font-size:22px">Instructions</b>
+      <span>Giving the agent the <b>same instructions</b> more than two times?</span>
+      <span>Write a <b>skill</b>.</span>
+      <span class="muted" style="font-size:17px">Written once, given a name, loaded whenever the task calls for it. An improvement in one place improves every use.</span>
+    </div>
+  </div>
+  <p class="center muted" data-f="3" style="font-size:20px;margin:34px 0 0">Example: the data checks from your homework. You would type the same steps for every new CSV.</p>
+</section>
+
 <!-- Adapted from "Working with AI" appendix slide A3 (decks → playbook). -->
 <section class="slide" data-section="Agents" data-title="How a habit becomes a skill">
   <h1 class="title">How Several Decks Became One Reusable Playbook</h1>
@@ -1418,15 +1437,15 @@ description: Check a CSV file for data-quality problems
   </div>
 </section>
 
-<section class="slide section quiz" data-section="Agents · Demo" data-title="Demo: build a skill">
-  <div class="kicker green">Live demo</div>
-  <h1>Build a Skill, Then Use It</h1>
-  <div class="col" style="gap:12px;margin-top:30px;font-size:21px;line-height:1.5;max-width:860px">
-    <span><span class="amber">1 ·</span> Ask the agent to write <code>.github/skills/data-quality-check/SKILL.md</code></span>
-    <span><span class="amber">2 ·</span> Read it. Fix the description.</span>
-    <span><span class="amber">3 ·</span> <code>/new</code>: “Can <code>data/heart.csv</code> be trusted?”</span>
+<section class="slide" data-section="Agents" data-title="How to create a skill">
+  <h1 class="title">How to Create a Skill</h1>
+  <div class="row" style="gap:14px;justify-content:center;align-items:stretch;margin-top:30px">
+    <div class="wstep wide" data-f="1"><span class="num">1</span><b>Do it first</b><span>Work through the task with the agent once or twice, correcting it as you go.</span><i>me + AI</i></div>
+    <div class="wstep wide" data-f="2"><span class="num">2</span><b>Ask for the skill</b><span>“Could you turn this process into a skill?” The agent writes the <code>SKILL.md</code>.</span><i>AI writes</i></div>
+    <div class="wstep wide" data-f="3"><span class="num">3</span><b>Read it</b><span>Check the steps, and fix the description: it decides when the skill gets used.</span><i>I decide</i></div>
+    <div class="wstep wide" data-f="4"><span class="num">4</span><b>Try it</b><span>Start a new conversation and give it the task. When it misses something, add a line.</span><i>me + AI</i></div>
   </div>
-  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-agent"/></svg>
+  <p class="center muted" data-f="5" style="font-size:19px;margin:40px 0 0">To try at home: the prompt for the data-quality skill is in <code>class-material/ai-agents.md</code>.</p>
 </section>
 
 <!-- Greg LeMond's line is usually quoted as "It never gets any easier, you just go faster." -->

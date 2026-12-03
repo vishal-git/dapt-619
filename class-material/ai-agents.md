@@ -87,9 +87,9 @@ git add -A && git commit -m "Add /predict_batch"
 
 To throw the change away instead: `git restore .` (and `git clean -n` to see new files before deleting them with `git clean -f`).
 
-## Build a skill, then use it
+## To try at home: build a skill, then use it
 
-A skill is a short instruction file the agent loads when a task matches its description. This repo already has one: `.github/skills/data-quality-check/SKILL.md`. The prompt below writes a new one in the same place, replacing it; `git restore .github/skills` brings the repo's copy back.
+A skill is a short instruction file the agent loads when a task matches its description. It does for instructions what a function does for code: if you give the agent the same instructions more than two times, write them down once as a skill. This repo already has one: `.github/skills/data-quality-check/SKILL.md`. The prompt below writes a new one in the same place, replacing it; `git restore .github/skills` brings the repo's copy back.
 
 ```
 In the homework, we checked whether the churn data could be trusted. I would like to reuse that process on any CSV. Could you create an agent skill in .github/skills/data-quality-check/SKILL.md? It should have frontmatter with a name and a description that says when to use it, then numbered steps: load with Polars; look for duplicates, missing values and placeholders, impossible values, and inconsistent labels; never edit the raw file; write a markdown report and pytest tests. Please keep it under 40 lines.
