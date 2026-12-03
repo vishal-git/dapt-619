@@ -251,14 +251,13 @@
     <div class="card glow-cyan col" data-f="1" style="width:520px;gap:16px;padding:28px 34px">
       <div class="chip" style="align-self:flex-start">Session 1 · after the quiz</div>
       <ol class="list" style="font-size:24px;line-height:1.35;margin:0">
-        <li><b>Homework debrief</b><br><span class="muted" style="font-size:19px">what the data was hiding</span></li>
         <li><b>GitHub Actions</b><br><span class="muted" style="font-size:19px"><span class="amber">Hands-on</span>: run your tests on every push</span></li>
         <li><b>Optuna</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: tune a credit-default model</span></li>
       </ol>
     </div>
     <div class="card glow-red col" data-f="2" style="width:520px;gap:16px;padding:28px 34px">
       <div class="chip red" style="align-self:flex-start">Session 2 · 1h 45m</div>
-      <ol class="list" style="font-size:24px;line-height:1.35;margin:0;counter-reset:n 3">
+      <ol class="list" style="font-size:24px;line-height:1.35;margin:0;counter-reset:n 2">
         <li><b>FastAPI</b><br><span class="muted" style="font-size:19px"><span class="amber">Demo</span>: serve that model</span></li>
         <li><b>LLM API</b><br><span class="muted" style="font-size:19px">no memory; an LLM as a function</span></li>
         <li><b>Coding with AI agents</b><br><span class="muted" style="font-size:19px"><span class="amber">Demos</span>: Copilot agent mode, a skill</span></li>
@@ -281,37 +280,13 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════ Section 01: Homework debrief ═══════════════════════════ -->
+<!-- ═══════════════════════════ Homework: one slide on leakage ═══════════════════════════ -->
 <!-- Numbers from instructor/homework/answer_key.md (seed 314 data). Keep it general: no student names or grades. -->
-<section class="slide section" id="hw" data-section="Homework" data-title="Homework debrief">
-  <div class="kicker">Section 01</div>
-  <h1>Homework <span>Debrief</span></h1>
-  <p class="teaser">What <code class="plain">churn_raw.csv</code> was hiding, and what a good answer looks like.</p>
-  <svg class="big-ico ico"><use href="#i-doc"/></svg>
-  <div class="secnum">01</div>
-</section>
-
-<section class="slide" data-section="Homework" data-title="Six problems in the raw data">
-  <h1 class="title">Six Problems in the Raw Data</h1>
-  <div class="fill" style="align-items:center">
-  <table class="spec wide" style="width:1080px">
-    <tr><th>#</th><th style="text-align:left">Problem</th><th>Rows</th><th style="text-align:left">A reasonable decision</th></tr>
-    <tr data-f="1"><td>1</td><td style="text-align:left">Exact duplicate rows (loaded twice)</td><td>20</td><td style="text-align:left">Drop the copies</td></tr>
-    <tr data-f="1"><td>2</td><td style="text-align:left"><code>total_charges</code> blank when <code>tenure_months</code> is 0</td><td>42</td><td style="text-align:left">Set to 0: they haven’t been billed yet. Dropping them throws away the newest, riskiest customers.</td></tr>
-    <tr data-f="1"><td>3</td><td style="text-align:left"><code>age</code> is 0: a missing value in disguise</td><td>35</td><td style="text-align:left">Set to missing and impute, or drop (about 1%)</td></tr>
-    <tr data-f="1"><td>4</td><td style="text-align:left"><code>month-to-month</code> vs <code>Month-to-month</code>; a trailing space in <code>"Electronic check "</code></td><td>71</td><td style="text-align:left">Normalize the labels, or you get extra dummy columns</td></tr>
-    <tr data-f="1"><td>5</td><td style="text-align:left">Negative <code>monthly_charges</code></td><td>4</td><td style="text-align:left">A sign error: <code>total_charges</code> is positive and matches the amount × tenure. Flip the sign, or drop the 4 rows.</td></tr>
-    <tr data-f="2" class="hl"><td>6</td><td style="text-align:left"><code>cancellation_reason</code></td><td>877</td><td style="text-align:left">No test catches this one; see the next slide.</td></tr>
-  </table>
-  <p data-f="1" class="muted" style="font-size:17px;margin:20px 0 0">A test can find problems 1–5. Most of the credit is for explaining <b>why</b> you make each decision.</p>
-  </div>
-</section>
-
-<section class="slide" data-section="Homework" data-title="The one no test catches">
-  <h1 class="title">The One No Test Catches</h1>
+<section class="slide" data-title="Homework: the one no test catches">
+  <h1 class="title">Homework: The One No Test Catches</h1>
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
     <div class="col" style="gap:18px;width:560px">
-      <p style="font-size:23px;margin:0;line-height:1.5"><code>cancellation_reason</code> is filled in for <b>all 877</b> customers who churned, and for <b>nobody</b> else.</p>
+      <p style="font-size:23px;margin:0;line-height:1.5">In <code>churn_raw.csv</code>, <code>cancellation_reason</code> is filled in for <b>all 877</b> customers who churned, and for <b>nobody</b> else.</p>
       <p data-f="1" style="font-size:23px;margin:0;line-height:1.5">Keep it, and even logistic regression gets an AUC of <b class="red">1.000</b>.</p>
       <p data-f="2" style="font-size:23px;margin:0;line-height:1.5">But we only learn the reason <b>after</b> the customer has left. At the moment we need the prediction, this column is <b>always empty</b>.</p>
     </div>
@@ -324,34 +299,13 @@
   </div>
 </section>
 
-<section class="slide" data-section="Homework" data-title="Which model would you pick?">
-  <h1 class="title">Which Model Would You Pick?</h1>
-  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
-    <div class="col" style="gap:14px">
-      <table class="spec" style="white-space:nowrap">
-        <tr><th style="text-align:left">Model</th><th>AUC (3-fold)</th><th>Time</th></tr>
-        <tr><td style="text-align:left">Logistic regression</td><td>0.832 ± 0.002</td><td>&lt; 0.1 s</td></tr>
-        <tr><td style="text-align:left">Gradient boosting (defaults)</td><td>0.802 ± 0.002</td><td>~0.4 s</td></tr>
-        <tr><td style="text-align:left">TabICL</td><td>0.838 ± 0.007</td><td>2–25 s</td></tr>
-      </table>
-      <p class="muted" style="font-size:15px;margin:0">± is the standard deviation of the AUC across the 3 folds. Cleaned data, leakage column dropped, seed 314. Your numbers may differ a little.</p>
-    </div>
-    <div class="col" style="gap:16px;width:500px">
-      <p data-f="1" style="font-size:21px;margin:0;line-height:1.5"><span class="badge">1</span> Gradient boosting <b>without tuning</b> came last. We will tune one with Optuna later today.</p>
-      <p data-f="2" style="font-size:21px;margin:0;line-height:1.5"><span class="badge">2</span> TabICL leads by 0.006, which is less than its own fold-to-fold spread (<b>± 0.007</b>). I would call it a tie.</p>
-      <p data-f="3" style="font-size:21px;margin:0;line-height:1.5"><span class="badge">3</span> For a retention call list, logistic regression is fast, cheap to retrain, and easy to explain: <i>“month-to-month, fiber, and new.”</i></p>
-      <p data-f="4" class="amber" style="font-size:20px;margin:0;line-height:1.5">A good answer also considers speed, cost, how easy the model is to explain, and its license.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════ Section 02: GitHub Actions ═══════════════════════════ -->
+<!-- ═══════════════════════════ Section 01: GitHub Actions ═══════════════════════════ -->
 <section class="slide section" id="ci" data-section="CI" data-title="GitHub Actions">
-  <div class="kicker">Section 02</div>
+  <div class="kicker">Section 01</div>
   <h1>GitHub <span>Actions</span></h1>
   <p class="teaser">A teammate who runs your tests every time you push, and never forgets.</p>
   <svg class="big-ico ico"><use href="#i-robot"/></svg>
-  <div class="secnum">02</div>
+  <div class="secnum">01</div>
 </section>
 
 <!-- Knight Capital, Aug 1, 2012: SEC order (Oct 2013). A technician copied new RLP code to 7 of 8 SMARS servers; the 8th still had
@@ -475,13 +429,13 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════ Section 03: Optuna ═══════════════════════════ -->
+<!-- ═══════════════════════════ Section 02: Optuna ═══════════════════════════ -->
 <section class="slide section" id="optuna" data-section="Optuna" data-title="Optuna">
-  <div class="kicker">Section 03</div>
+  <div class="kicker">Section 02</div>
   <h1><span>Optuna</span></h1>
   <p class="teaser">Hyperparameter tuning: a systematic way to choose your model’s settings.</p>
   <svg class="big-ico ico"><use href="#i-dial"/></svg>
-  <div class="secnum">03</div>
+  <div class="secnum">02</div>
 </section>
 
 <section class="slide" data-section="Optuna" data-title="Baking cookies with a new oven">
@@ -762,13 +716,13 @@ optuna-dashboard sqlite:///optuna_credit.db</pre>
     <div class="answer" data-f="1"><span class="chip green">Answer</span><span>Every extra setting to tune needs more trials. Fixing one keeps the 30 trials for the four settings we are less sure about.</span></div></div>
 </section>
 
-<!-- ═══════════════════════════ Section 04: FastAPI ═══════════════════════════ -->
+<!-- ═══════════════════════════ Section 03: FastAPI ═══════════════════════════ -->
 <section class="slide section" id="fastapi" data-section="FastAPI" data-title="FastAPI">
-  <div class="kicker">Section 04</div>
+  <div class="kicker">Section 03</div>
   <h1><span>FastAPI</span></h1>
   <p class="teaser">Serve your model so any program can call it.</p>
   <svg class="big-ico ico"><use href="#i-plug"/></svg>
-  <div class="secnum">04</div>
+  <div class="secnum">03</div>
 </section>
 
 <!-- Source: Steve Yegge's "Stevey's Google Platforms Rant" (Oct 2011), an internal Google+ post accidentally made public.
@@ -1022,13 +976,13 @@ pytest -v src/test_credit_api.py</pre>
     <div class="answer" data-f="1"><span class="chip green">Answer</span><span>False. <code>TestClient</code> calls the app directly, in memory. That’s also why the tests can run in CI.</span></div></div>
 </section>
 
-<!-- ═══════════════════════════ Section 05: LLM API ═══════════════════════════ -->
+<!-- ═══════════════════════════ Section 04: LLM API ═══════════════════════════ -->
 <section class="slide section" id="llm" data-section="LLMs" data-title="LLM API">
-  <div class="kicker">Section 05</div>
+  <div class="kicker">Section 04</div>
   <h1>Calling an <span>LLM</span> from Python</h1>
   <p class="teaser">You already know tokens and chat windows. Two ideas for using one from code: the model has no memory, and an LLM can be called like a function.</p>
   <svg class="big-ico ico"><use href="#i-chat"/></svg>
-  <div class="secnum">05</div>
+  <div class="secnum">04</div>
 </section>
 
 <!-- Memento (2000, dir. Christopher Nolan): Leonard Shelby has anterograde amnesia and can't form new memories; he keeps going
@@ -1218,13 +1172,13 @@ python src/openai_api_chart.py   <span class="dim"># explain the Optuna chart</s
   <svg class="big-ico ico" style="color:var(--green)"><use href="#i-chat"/></svg>
 </section>
 
-<!-- ═══════════════════════════ Section 06: Coding with AI agents ═══════════════════════════ -->
+<!-- ═══════════════════════════ Section 05: Coding with AI agents ═══════════════════════════ -->
 <section class="slide section" id="agents" data-section="Agents" data-title="Coding with AI agents">
-  <div class="kicker">Section 06</div>
+  <div class="kicker">Section 05</div>
   <h1>Coding with <span>AI Agents</span></h1>
   <p class="teaser">How to work faster with an agent and still understand your own code.</p>
   <svg class="big-ico ico"><use href="#i-agent"/></svg>
-  <div class="secnum">06</div>
+  <div class="secnum">05</div>
 </section>
 
 <section class="slide" data-section="Agents" data-title="An agent is an LLM in a loop">
@@ -1481,11 +1435,11 @@ description: Check a CSV file for data-quality problems
 
 <!-- ═══════════════════════════ Wrap-up ═══════════════════════════ -->
 <section class="slide section" id="wrap" data-section="Wrap-up" data-title="Wrap-up">
-  <div class="kicker">Section 07</div>
+  <div class="kicker">Section 06</div>
   <h1>Wrap-<span>up</span></h1>
   <p class="teaser">What we covered in three lectures, and where to go next.</p>
   <svg class="big-ico ico"><use href="#i-flag"/></svg>
-  <div class="secnum">07</div>
+  <div class="secnum">06</div>
 </section>
 
 <section class="slide" data-section="Wrap-up" data-title="What we covered">

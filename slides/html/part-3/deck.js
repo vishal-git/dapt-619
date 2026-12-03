@@ -53,7 +53,6 @@
   }
   // Roadmap breadcrumb: where this slide sits in today's session
   const ROADMAP = [
-    { key: 'Homework', label: 'Homework', icon: '#i-doc', s: 1 },
     { key: 'CI', label: 'GitHub Actions', icon: '#i-robot', s: 1 },
     { key: 'Optuna', label: 'Optuna', icon: '#i-dial', s: 1 },
     { key: 'FastAPI', label: 'FastAPI', icon: '#i-plug', s: 2 },
