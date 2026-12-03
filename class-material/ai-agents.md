@@ -49,7 +49,7 @@ You should be on the `predict-batch` branch from the setup (`!git branch` shows 
 - `@src/test_credit_api.py`
 
 ```
-I would like to add a new endpoint: POST /predict_batch, which takes a list of applicants and returns one prediction per applicant, in the same order. Could you show me your plan first: what you will change, how you will handle an empty list, and which tests you will add?
+I would like to add a new endpoint: POST /predict_batch, which takes a list of applicants and returns one prediction per applicant, in the same order. Could you show me your plan first?
 ```
 
 **2. Push back.** Read the plan and answer any questions it asks. Change at least one decision you disagree with, for example a limit on the batch size, and say why.
