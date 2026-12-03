@@ -1,6 +1,6 @@
 # Your first LLM API call.
 # run from the repo root:  python src/openai_api_text.py
-# needs GITHUB_TOKEN=... (free, GitHub Models) or OPENAI_API_KEY=... in .env (see llm_client.py)
+# needs OPENAI_API_KEY=... in .env (see llm_client.py)
 from llm_client import get_client
 
 client, MODEL = get_client()

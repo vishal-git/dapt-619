@@ -1004,21 +1004,21 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
   </div>
 </section>
 
-<section class="slide" data-section="LLMs" data-title="Get a free key: GitHub Models">
-  <h1 class="title">Get a Free Key: GitHub Models</h1>
+<section class="slide" data-section="LLMs" data-title="Get a key: OpenAI">
+  <h1 class="title">Get a Key: OpenAI</h1>
   <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
     <div class="col" style="gap:14px;width:560px">
       <ol class="list sm" style="margin:0">
-        <li>GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained</b> → <b>Generate</b></li>
-        <li>Permissions → <b>Models</b> → <b>Read-only</b>. Nothing else.</li>
-        <li>Copy the token (<code>github_pat_…</code>). GitHub shows it once.</li>
-        <li>In the repo root: <code>echo "GITHUB_TOKEN=github_pat_..." &gt; .env</code></li>
+        <li>Sign in at <b>platform.openai.com</b></li>
+        <li><b>Billing</b> → add a card and a small prepaid credit</li>
+        <li><b>API keys</b> → <b>Create new secret key</b> → copy it (<code>sk-…</code>)</li>
+        <li>Save it: <code style="white-space:nowrap">echo "OPENAI_API_KEY=sk-..." &gt; .env</code></li>
       </ol>
       <p class="muted" style="font-size:17px;margin:0;line-height:1.5">Step by step: <code>class-material/llm-api.md</code></p>
     </div>
     <div class="col" style="gap:14px;width:440px">
-      <div class="card col" data-f="1" style="gap:8px;font-size:18px;line-height:1.5"><b>Free, no credit card</b><span class="muted">Rate-limited: fine for class, not for 10,000 notes. Several OpenAI models are available.</span></div>
-      <div class="card col" data-f="2" style="gap:8px;font-size:18px;line-height:1.5"><b>Same Python code</b><span class="muted">The <code>openai</code> library, pointed at GitHub’s URL. Have an OpenAI key? <code>OPENAI_API_KEY=…</code> in <code>.env</code> works too.</span></div>
+      <div class="card col" data-f="1" style="gap:8px;font-size:18px;line-height:1.5"><b>Paid, but cheap</b><span class="muted">Today’s scripts cost well under a cent per run. Setting up billing takes a few minutes, so watch the demo now and try it at home.</span></div>
+      <div class="card col" data-f="2" style="gap:8px;font-size:18px;line-height:1.5"><b>The same code works elsewhere</b><span class="muted">Google Gemini, Groq and others speak the same API: the same <code>openai</code> library, with their <code>base_url</code> and key. Some have free tiers.</span></div>
       <div class="card col" data-f="3" style="gap:8px;font-size:18px;line-height:1.5;border-color:rgba(255,59,92,.5)"><b class="red">Never commit .env</b><span class="muted">Bots scan GitHub for leaked keys within minutes.</span></div>
     </div>
   </div>
@@ -1030,11 +1030,10 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
     <div class="col" style="gap:8px">
       <div class="fname">src/llm_client.py <span class="dim">(trimmed)</span></div>
 <pre class="src" style="font-size:14.5px;line-height:1.5;width:700px"><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
-<span class="hlx" data-fh="1">load_dotenv()</span>                  <span class="c"># reads .env: GITHUB_TOKEN=github_pat_...</span>
+<span class="hlx" data-fh="1">load_dotenv()</span>                  <span class="c"># reads .env: OPENAI_API_KEY=sk-...</span>
 <span class="kw">def</span> <span class="f">get_client</span>():
-    <span class="hlx" data-fh="2">client = OpenAI(base_url=<span class="s">"https://models.github.ai/inference"</span>,
-                    api_key=os.getenv(<span class="s">"GITHUB_TOKEN"</span>))</span>
-    <span class="kw">return</span> client, <span class="hlx" data-fh="3"><span class="s">"openai/gpt-4.1-mini"</span></span></pre>
+    <span class="hlx" data-fh="2">client = OpenAI(api_key=os.getenv(<span class="s">"OPENAI_API_KEY"</span>))</span>
+    <span class="kw">return</span> client, <span class="hlx" data-fh="3"><span class="s">"gpt-4.1-mini"</span></span></pre>
       <div class="fname" style="margin-top:6px">src/openai_api_text.py</div>
 <pre class="src" style="font-size:14.5px;line-height:1.5;width:700px"><span class="kw">from</span> llm_client <span class="kw">import</span> get_client
 client, MODEL = get_client()
@@ -1047,8 +1046,8 @@ response = client.chat.completions.create(
     </div>
     <div class="col" style="gap:13px;width:390px;font-size:18px;line-height:1.45">
       <div data-f="1"><b class="amber">load_dotenv()</b>: copies the key from <code>.env</code> into the environment. The key never appears in the code.</div>
-      <div data-f="2"><b class="amber">OpenAI(base_url=...)</b>: the <code>openai</code> library, pointed at GitHub’s address. With an OpenAI key, leave out <code>base_url</code>; nothing else changes.</div>
-      <div data-f="3"><b class="amber">The model</b>: which LLM answers. GitHub Models offers several.</div>
+      <div data-f="2"><b class="amber">OpenAI(api_key=...)</b>: the client that sends your requests to OpenAI. For another provider, add <code>base_url=</code> its address; nothing else changes.</div>
+      <div data-f="3"><b class="amber">The model</b>: which LLM answers. A small, cheap one is plenty here.</div>
       <div data-f="4"><b class="amber">messages</b>: a list of messages, each with a <b>role</b> and its <b>content</b>. This one has a single message from the user.</div>
       <div data-f="5"><b class="amber">The reply</b>: <code>choices[0]</code> is the first answer; <code>.message.content</code> is its text.</div>
     </div>

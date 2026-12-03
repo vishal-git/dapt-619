@@ -1,6 +1,6 @@
 # Send a chart image to a vision-capable model and ask it to explain the chart.
 # run from the repo root:  python src/openai_api_chart.py
-# needs GITHUB_TOKEN=... (free, GitHub Models) or OPENAI_API_KEY=... in .env (see llm_client.py)
+# needs OPENAI_API_KEY=... in .env (see llm_client.py)
 import base64
 
 from llm_client import get_client
