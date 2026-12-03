@@ -1,8 +1,8 @@
 # Train the credit-default model that src/credit_api.py serves.
 # run from the repo root:  python src/train_credit_model.py
 #
-# The Optuna scripts (optuna_1/2/3.py) tune XGBoost on all 55 columns. For the API we keep
-# six columns a person can actually fill in, and reuse the kind of settings Optuna found.
+# The Optuna scripts (optuna_1.py, optuna_2_cv.py) tune XGBoost on all 55 columns. For the API
+# we keep six columns a person can actually fill in, and pick the settings by hand.
 import json
 from pathlib import Path
 
@@ -24,7 +24,8 @@ FEATURES = {
     "months_2_late": "pay_bucket_2_count",   # months (out of 6) with a payment 2 months late
 }
 
-# settings in the range Optuna's round 3 found (max_depth and min_child_weight were fixed there)
+# hand-picked settings: shallow trees and a small learning rate, like the ones optuna_2_cv.py
+# preferred. They were not tuned on these six columns.
 PARAMS = {
     "max_depth": 3,
     "min_child_weight": 0.03,
