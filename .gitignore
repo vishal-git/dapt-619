@@ -16,5 +16,8 @@ __pycache__/
 .ipynb_checkpoints/
 .gradio/
 
+# the plan an AI agent writes for review (class-material/ai-agents.md)
+plan.html
+
 # secrets (API keys)
 .env

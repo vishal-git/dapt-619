@@ -49,8 +49,15 @@ You should be on the `predict-batch` branch from the setup (`!git branch` shows 
 - `@src/test_credit_api.py`
 
 ```
-I would like to add a new endpoint: POST /predict_batch, which takes a list of applicants and returns one prediction per applicant, in the same order. Could you show me your plan first?
+I would like to add a new endpoint: POST /predict_batch, which takes a list of applicants and returns one prediction per applicant, in the same order. Could you show me your plan first? Please also save the plan as an HTML file named plan.html in the repo root, so that I can review it in a browser, and give me its full Windows path.
 ```
+
+To read the plan in a browser:
+
+1. Copy the Windows path Copilot prints (it looks like `C:\Users\you\...\dapt-619\plan.html`).
+2. Press `Windows + R`, paste the path, and press Enter.
+
+`plan.html` is listed in `.gitignore`, so it won't end up in your commit. If you ask Copilot to change the plan, ask it to update `plan.html` too, then refresh the browser tab.
 
 **2. Push back.** Read the plan and answer any questions it asks. Change at least one decision you disagree with, for example a limit on the batch size, and say why.
 
@@ -60,10 +67,14 @@ I would like to add a new endpoint: POST /predict_batch, which takes a list of a
 Sounds good; please go ahead with the plan, including my change. Then run pytest on src/test_credit_api.py and show me the result.
 ```
 
-**4. Review.** Type `/new` to start a fresh conversation, and `/model` to pick a different model if you can. Paste the prompt below and add the same two files with `@`:
+**4. Review.** Type `/new` to start a fresh conversation, and `/model` to pick a different model if you can. Paste the prompt below. Before you press Enter, add these three files at the end with `@`:
+
+- `@plan.html`
+- `@src/credit_api.py`
+- `@src/test_credit_api.py`
 
 ```
-Could you review the uncommitted changes in these files against this requirement: POST /predict_batch takes a list of applicants and returns one prediction per applicant, in the same order? Please list any bugs, missed cases, and anything you would not approve.
+Could you check the uncommitted changes in these files against the attached plan? I would like to know if you find any mistakes or omissions. Also, if you were to recommend one improvement, what would it be?
 ```
 
 If it finds something real, describe the problem in a prompt and let Copilot fix it.
