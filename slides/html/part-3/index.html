@@ -400,19 +400,6 @@
   </div>
 </section>
 
-<section class="slide section quiz" data-section="CI · Hands-on" data-title="Hands-on: CI for your homework repo">
-  <div class="kicker green">Hands-on · 10 min</div>
-  <h1>CI for Your Homework Repo</h1>
-  <pre style="margin-top:30px;font-size:17px;line-height:1.65;color:var(--text);max-width:900px;position:relative;z-index:1"><span class="dim">$</span> cd dapt619-churn-&lt;your-last-name&gt;
-<span class="dim">$</span> git switch -c ci            <span class="dim"># a new branch: main stays as you submitted it</span>
-<span class="dim">$</span> mkdir -p .github/workflows
-<span class="dim">$</span> cp ../dapt-619/class-material/templates/tests.yml .github/workflows/
-<span class="dim">$</span> git add .github &amp;&amp; git commit -m "Run the cleaning tests on every push"
-<span class="dim">$</span> git push -u origin ci       <span class="dim"># then open the Actions tab on GitHub</span></pre>
-  <p class="muted" style="font-size:18px;margin:18px 0 0">Then break a test on purpose, push, and watch it turn red. Steps: <code>class-material/github-actions.md</code></p>
-  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-robot"/></svg>
-</section>
-
 <section class="slide" data-section="CI" data-title="Two choices in that file">
   <h1 class="title">Two Choices in That File</h1>
   <div class="row fill eq" style="gap:34px;justify-content:center">
@@ -427,6 +414,19 @@
       <p class="muted" style="font-size:18px;margin:0;line-height:1.5">Your full <code>requirements.txt</code> includes PyTorch (about 2 GB on Linux). The cleaning tests need four packages and finish in about a minute.</p>
     </div>
   </div>
+</section>
+
+<section class="slide section quiz" data-section="CI · Hands-on" data-title="Hands-on: CI for your homework repo">
+  <div class="kicker green">Hands-on · 10 min</div>
+  <h1>CI for Your Homework Repo</h1>
+  <pre style="margin-top:30px;font-size:17px;line-height:1.65;color:var(--text);max-width:900px;position:relative;z-index:1"><span class="dim">$</span> cd dapt619-churn-&lt;your-last-name&gt;
+<span class="dim">$</span> git switch -c ci            <span class="dim"># a new branch: main stays as you submitted it</span>
+<span class="dim">$</span> mkdir -p .github/workflows
+<span class="dim">$</span> cp ../dapt-619/class-material/templates/tests.yml .github/workflows/
+<span class="dim">$</span> git add .github &amp;&amp; git commit -m "Run the cleaning tests on every push"
+<span class="dim">$</span> git push -u origin ci       <span class="dim"># then open the Actions tab on GitHub</span></pre>
+  <p class="muted" style="font-size:18px;margin:18px 0 0">Then break a test on purpose, push, and watch it turn red. Steps: <code>class-material/github-actions.md</code></p>
+  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-robot"/></svg>
 </section>
 
 <!-- ═══════════════════════════ Section 02: Optuna ═══════════════════════════ -->
@@ -614,20 +614,14 @@ baseline_auc = roc_auc_score(
       <div data-f="4"><b class="amber">30 trials</b>: each new trial uses the scores of the earlier ones to decide where to look next.</div>
     </div>
   </div>
-</section>
-
-<section class="slide section quiz" data-section="Optuna · Demo" data-title="Demo: from untuned to tuned">
-  <div class="kicker green">Live demo</div>
-  <h1>From Untuned to Tuned</h1>
-  <pre style="margin-top:34px;font-size:22px;line-height:1.7;color:var(--amber)">python src/optuna_1.py   <span class="dim"># untuned, then 30 trials</span>
-optuna-dashboard sqlite:///optuna_credit.db</pre>
-  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-dial"/></svg>
+  <div class="runit" data-f="5"><span class="chip green">Run it</span><code>python src/optuna_1.py</code><span class="dim">untuned, then 30 trials</span></div>
 </section>
 
 <section class="slide" data-section="Optuna" data-title="The Optuna dashboard" style="justify-content:center;align-items:center;gap:24px">
   <h1 class="title" style="margin-bottom:0">The Optuna Dashboard</h1>
-  <img src="assets/optuna-chart.png" alt="Optuna dashboard charts" style="max-width:1100px;max-height:470px;border-radius:12px;background:#fff">
+  <img src="assets/optuna-chart.png" alt="Optuna dashboard charts" style="max-width:1100px;max-height:400px;border-radius:12px;background:#fff">
   <p class="muted" style="font-size:18px;margin:0">Each dot is a trial; the line is the best so far. The <b>Analytics</b> tab shows which settings mattered. <code>http://127.0.0.1:8080</code></p>
+  <div class="runit" data-f="1"><span class="chip green">Run it</span><code>optuna-dashboard sqlite:///optuna_credit.db</code></div>
 </section>
 
 <!-- Numbers from src/optuna_2_cv.py, seed 314, run 2026-12-02: best mean AUC 0.7719; folds 0.7987, 0.7466, 0.7703.
@@ -676,6 +670,7 @@ optuna-dashboard sqlite:///optuna_credit.db</pre>
       <div data-f="4"><b class="amber">The score</b>: the average of the three. Everything else in the script is the same as <code>optuna_1.py</code>.</div>
     </div>
   </div>
+  <div class="runit" data-f="5"><span class="chip green">Run it</span><code>python src/optuna_2_cv.py</code></div>
 </section>
 
 <section class="slide" data-section="Optuna" data-title="Pruning: stop bad trials early">
@@ -820,6 +815,7 @@ app = FastAPI()
       <div data-f="4" class="muted" style="font-size:17px">FastAPI: Sebastián Ramírez, 2018. Today one of the most-used Python web frameworks.</div>
     </div>
   </div>
+  <div class="runit" data-f="5"><span class="chip green">Run it</span><code>python src/fast_api.py</code><span class="dim">open <b>localhost:8000</b> and <b>/docs</b>, then Ctrl+C</span></div>
 </section>
 
 <section class="slide" data-section="FastAPI" data-title="The order form: a Pydantic model">
@@ -880,8 +876,9 @@ app = FastAPI()
 
 <section class="slide" data-section="FastAPI" data-title="Free documentation: /docs" style="justify-content:center;align-items:center;gap:20px">
   <h1 class="title" style="margin-bottom:0">Free Documentation: <code style="font-size:36px">/docs</code></h1>
-  <img src="assets/credit-api-docs.png" alt="FastAPI interactive docs page for the credit API" style="max-width:1080px;max-height:470px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)">
+  <img src="assets/credit-api-docs.png" alt="FastAPI interactive docs page for the credit API" style="max-width:1080px;max-height:400px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)">
   <p class="muted" style="font-size:18px;margin:0">Written from your code and the order form. Click <b>Try it out</b> to send a real request.</p>
+  <div class="runit" data-f="1"><span class="chip green">Run it</span><code>python src/credit_api.py</code><span class="dim">open <b>localhost:8000/docs</b> and leave the server running</span></div>
 </section>
 
 <section class="slide" data-section="FastAPI" data-title="Calling the API">
@@ -905,6 +902,7 @@ print(r.json())
   </div>
   </div>
   <p class="center muted" data-f="2" style="font-size:18px;margin:0 0 16px">Any language that can send HTTP can use your model: Excel, R, JavaScript, a phone app.</p>
+  <div class="runit" data-f="3"><span class="chip green">Run it</span><span class="dim">in a <b>second</b> terminal, while the server runs: the <code>curl</code> and Python above</span></div>
 </section>
 
 <section class="slide" data-section="FastAPI" data-title="Test the API with pytest">
@@ -912,7 +910,7 @@ print(r.json())
   <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
     <div class="col" style="gap:8px">
       <div class="fname">src/test_credit_api.py <span class="dim">(trimmed)</span></div>
-<pre class="src" style="font-size:14.5px;line-height:1.5;width:760px"><span class="kw">from</span> fastapi.testclient <span class="kw">import</span> TestClient
+<pre class="src" style="font-size:13.5px;line-height:1.45;width:740px"><span class="kw">from</span> fastapi.testclient <span class="kw">import</span> TestClient
 <span class="kw">from</span> credit_api <span class="kw">import</span> app
 
 client = TestClient(app)    <span class="c"># no server, no port</span>
@@ -932,7 +930,7 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
     r = client.post(<span class="s">"/predict"</span>, json={**GOOD, field: bad_value})
     <span class="kw">assert</span> r.status_code == <span class="n">422</span></pre>
     </div>
-    <div class="col" style="gap:16px;width:340px">
+    <div class="col" style="gap:8px;width:340px">
       <p data-f="1" style="font-size:18px;margin:0;line-height:1.5">Everything from lecture 2 still applies: <code>parametrize</code>, one behavior per test, test the <b>intent</b> (late payments should raise the risk).</p>
       <div data-f="2" style="font-size:17px;line-height:1.5">Every response carries a <b>status code</b>:
         <div style="display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:start;justify-items:start;margin-top:6px;font-size:16px">
@@ -945,16 +943,7 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
       <p data-f="4" class="muted" style="font-size:17px;margin:0;line-height:1.5">Put this in a CI workflow and every push checks the API.</p>
     </div>
   </div>
-</section>
-
-<section class="slide section quiz" data-section="FastAPI · Demo" data-title="Demo: the credit-default API">
-  <div class="kicker green">Live demo</div>
-  <h1>The Credit-Default API</h1>
-  <pre style="margin-top:34px;font-size:22px;line-height:1.7;color:var(--amber)">python src/fast_api.py              <span class="dim"># hello world</span>
-python src/train_credit_model.py    <span class="dim"># optional: already saved</span>
-python src/credit_api.py            <span class="dim"># then open /docs</span>
-pytest -v src/test_credit_api.py</pre>
-  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-plug"/></svg>
+  <div class="runit" data-f="5"><span class="chip green">Run it</span><code>pytest -v src/test_credit_api.py</code></div>
 </section>
 
 <section class="slide section quiz" data-section="FastAPI · Quick check" data-title="Quick check: FastAPI">
@@ -1003,6 +992,27 @@ pytest -v src/test_credit_api.py</pre>
   </div>
 </section>
 
+<section class="slide" data-section="LLMs" data-title="Get a free key: GitHub Models">
+  <h1 class="title">Get a Free Key: GitHub Models</h1>
+  <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
+    <div class="col" style="gap:14px;width:560px">
+      <ol class="list sm" style="margin:0">
+        <li>GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained</b> → <b>Generate</b></li>
+        <li>Permissions → <b>Models</b> → <b>Read-only</b>. Nothing else.</li>
+        <li>Copy the token (<code>github_pat_…</code>). GitHub shows it once.</li>
+        <li>In the repo root: <code>echo "GITHUB_TOKEN=github_pat_..." &gt; .env</code></li>
+      </ol>
+      <p class="muted" style="font-size:17px;margin:0;line-height:1.5">Step by step: <code>class-material/llm-api.md</code></p>
+    </div>
+    <div class="col" style="gap:14px;width:440px">
+      <div class="card col" data-f="1" style="gap:8px;font-size:18px;line-height:1.5"><b>Free, no credit card</b><span class="muted">Rate-limited: fine for class, not for 10,000 notes. Several OpenAI models are available.</span></div>
+      <div class="card col" data-f="2" style="gap:8px;font-size:18px;line-height:1.5"><b>Same Python code</b><span class="muted">The <code>openai</code> library, pointed at GitHub’s URL. Have an OpenAI key? <code>OPENAI_API_KEY=…</code> in <code>.env</code> works too.</span></div>
+      <div class="card col" data-f="3" style="gap:8px;font-size:18px;line-height:1.5;border-color:rgba(255,59,92,.5)"><b class="red">Never commit .env</b><span class="muted">Bots scan GitHub for leaked keys within minutes.</span></div>
+    </div>
+  </div>
+  <div class="runit" data-f="4"><span class="chip green">Run it</span><code>python src/openai_api_text.py</code><span class="dim">your first call</span></div>
+</section>
+
 <section class="slide" data-section="LLMs" data-title="The notes are a list of messages">
   <h1 class="title">The Notes Are a List of Messages</h1>
   <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
@@ -1035,6 +1045,7 @@ ask(history)</span></pre>
         <span>“It forgot what I said” = the app dropped old messages to make room.</span>
         <span>The model doesn’t learn from your chat. Next week, it’s Leonard again.</span>
       </div>
+      <div class="runit" style="align-self:flex-start;margin-top:4px" data-f="4"><span class="chip green">Run it</span><code>python src/llm_memory.py</code></div>
     </div>
   </div>
 </section>
@@ -1056,7 +1067,7 @@ ask(history)</span></pre>
     <div class="col" style="gap:16px;width:420px">
       <p data-f="1" style="font-size:19px;margin:0;line-height:1.5">The list starts with a <b>system</b> message: standing instructions the model sees on every call.</p>
       <p data-f="2" style="font-size:19px;margin:0;line-height:1.5">Each turn adds two messages: what the user typed and what the model replied. The <b>whole list</b> goes out every time.</p>
-      <p data-f="3" class="muted" style="font-size:17px;margin:0;line-height:1.5">A coding agent runs the same loop. Its list also holds the tool calls and their results (Section 06).</p>
+      <p data-f="3" class="muted" style="font-size:17px;margin:0;line-height:1.5">A coding agent runs the same loop. Its list also holds the tool calls and their results (Section 05).</p>
     </div>
   </div>
 </section>
@@ -1129,6 +1140,7 @@ response = client.chat.completions.parse(
       <div data-f="4">The same Pydantic idea as the API’s order form, used the other way around.</div>
     </div>
   </div>
+  <div class="runit" data-f="5"><span class="chip green">Run it</span><code>python src/llm_extract.py</code><span class="dim">also: <code>python src/openai_api_chart.py</code> sends a chart image</span></div>
 </section>
 
 <section class="slide" data-section="LLMs" data-title="Before you trust the intern">
@@ -1140,36 +1152,6 @@ response = client.chat.completions.parse(
   </div>
   <p class="center" data-f="4" style="font-size:21px;margin:0 0 20px">Then the new columns become <b>features</b> for your churn model, or a chart for your manager.</p>
   <p class="center muted" data-f="4" style="font-size:17px;margin:0 0 6px">A new kind of model does this labeling directly, with a probability for every answer. &nbsp;<a class="jump" style="position:static;white-space:nowrap" href="#appendix-c">Appendix C →</a></p>
-</section>
-
-<section class="slide" data-section="LLMs" data-title="Get a free key: GitHub Models">
-  <h1 class="title">Get a Free Key: GitHub Models</h1>
-  <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
-    <div class="col" style="gap:14px;width:560px">
-      <ol class="list sm" style="margin:0">
-        <li>GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained</b> → <b>Generate</b></li>
-        <li>Permissions → <b>Models</b> → <b>Read-only</b>. Nothing else.</li>
-        <li>Copy the token (<code>github_pat_…</code>). GitHub shows it once.</li>
-        <li>In the repo root: <code>echo "GITHUB_TOKEN=github_pat_..." &gt; .env</code></li>
-      </ol>
-      <p class="muted" style="font-size:17px;margin:0;line-height:1.5">Step by step: <code>class-material/llm-api.md</code></p>
-    </div>
-    <div class="col" style="gap:14px;width:440px">
-      <div class="card col" data-f="1" style="gap:8px;font-size:18px;line-height:1.5"><b>Free, no credit card</b><span class="muted">Rate-limited: fine for class, not for 10,000 notes. Several OpenAI models are available.</span></div>
-      <div class="card col" data-f="2" style="gap:8px;font-size:18px;line-height:1.5"><b>Same Python code</b><span class="muted">The <code>openai</code> library, pointed at GitHub’s URL. Have an OpenAI key? <code>OPENAI_API_KEY=…</code> in <code>.env</code> works too.</span></div>
-      <div class="card col" data-f="3" style="gap:8px;font-size:18px;line-height:1.5;border-color:rgba(255,59,92,.5)"><b class="red">Never commit .env</b><span class="muted">Bots scan GitHub for leaked keys within minutes.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide section quiz" data-section="LLMs · Demo" data-title="Demo: the LLM scripts">
-  <div class="kicker green">Live demo</div>
-  <h1>LLM Scripts</h1>
-  <pre style="margin-top:34px;font-size:22px;line-height:1.7;color:var(--amber)">python src/openai_api_text.py    <span class="dim"># first call</span>
-python src/llm_memory.py         <span class="dim"># Leonard</span>
-python src/llm_extract.py        <span class="dim"># the intern</span>
-python src/openai_api_chart.py   <span class="dim"># explain the Optuna chart</span></pre>
-  <svg class="big-ico ico" style="color:var(--green)"><use href="#i-chat"/></svg>
 </section>
 
 <!-- ═══════════════════════════ Section 05: Coding with AI agents ═══════════════════════════ -->
@@ -1642,7 +1624,6 @@ app = FastAPI()
      $0.042 is the Global Standard price). Microsoft-Decision-1 came out in Oct 2026.
      Left out: Databricks ai_decide (SQL function) and the open-weight models; not checked against primary sources.
      These back the last line on the Jev slide above; the comparison table slide was removed on 2026-12-02. -->
-
 
 </div></div>
 
