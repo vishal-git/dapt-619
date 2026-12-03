@@ -6,7 +6,13 @@ Copilot CLI runs inside your terminal (Git Bash), so it uses the same Python and
 
 ## Setup (once)
 
-1. Install Copilot CLI from Git Bash, following GitHub's instructions ("Installing GitHub Copilot CLI" in the GitHub docs).
+1. Install Copilot CLI from Git Bash:
+
+   ```bash
+   winget install GitHub.Copilot
+   ```
+
+   Then close Git Bash and open a new window, so it finds the `copilot` command.
 2. In Git Bash, go to the repo and activate the course environment:
 
    ```bash
