@@ -4,9 +4,9 @@ The prompts from class, ready to copy. They use the repo's credit-default API (`
 
 Copilot CLI runs inside your terminal (Git Bash), so it uses the same Python and conda environment you already use for the course.
 
-## Setup (once)
+## Setup
 
-1. Install Copilot CLI from Git Bash:
+1. Install Copilot CLI from Git Bash (once):
 
    ```bash
    winget install GitHub.Copilot
@@ -19,6 +19,7 @@ Copilot CLI runs inside your terminal (Git Bash), so it uses the same Python and
    cd dapt-619
    conda activate dapt619
    python -m pytest -q src/test_credit_api.py   # should end with 7 passed
+   git switch -c predict-batch                  # work on a branch, so main stays untouched
    ```
 
 3. Start Copilot: `copilot`. If it asks whether you trust the files in this folder, say yes.
@@ -40,11 +41,7 @@ When Copilot wants to run a command or edit a file, it asks first. Read the requ
 
 ## Add a feature: plan → build → test → review
 
-Work on a branch, so `main` stays untouched:
-
-```bash
-git switch -c predict-batch
-```
+You should be on the `predict-batch` branch from the setup (`!git branch` shows it from inside Copilot).
 
 **1. Plan.** Press `Shift+Tab` until plan mode is on, then paste the prompt below. Before you press Enter, add these two files at the end with `@`:
 
