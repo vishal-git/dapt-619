@@ -21,7 +21,7 @@ cat .env
 
 To try a different model, add a line `LLM_MODEL=...` to `.env` with the model's name.
 
-Other providers, some with free tiers (Google Gemini, Groq), accept the same code: `OpenAI(base_url="<their address>", api_key=...)`.
+Other providers, some with free tiers (Google Gemini, Mistral), accept the same code: `OpenAI(base_url="<their address>", api_key=...)`.
 
 ## 3. Run the scripts
 
@@ -30,7 +30,7 @@ From the repo root, with `conda activate dapt619`:
 | Script | What it shows |
 |---|---|
 | `python src/openai_api_text.py` | your first call |
-| `python src/llm_memory.py` | the model forgets everything between calls unless you send the conversation again |
+| `python src/llm_chat_history.py` | the model forgets everything between calls unless you send the conversation again |
 | `python src/llm_extract.py` | turns customer comments into table columns (`reason`, `sentiment`, …) with a fixed schema |
 
 `src/llm_client.py` creates the client for all of them. `data/customer_comments.csv` is made-up data (`python src/make_customer_comments.py` recreates it).

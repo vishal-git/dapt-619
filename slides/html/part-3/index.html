@@ -240,7 +240,7 @@
   </div>
   <div class="row" style="gap:28px;margin-top:10px;align-items:stretch">
     <div class="card col qrule"><b>Closed book</b><span>Notes, laptops and phones away</span></div>
-    <div class="card col qrule"><b>Pen and paper</b><span>Multiple choice and fill in the blank</span></div>
+    <div class="card col qrule"><b>Pen and paper</b><span>Multiple choice, matching and short answers</span></div>
     <div class="card col qrule"><b>Questions?</b><span>Raise your hand; I’ll come to you</span></div>
   </div>
 </section>
@@ -272,28 +272,29 @@
   <h1 class="title">Start Now: Update the Course Repo</h1>
   <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
     <div class="term" style="width:640px"><div class="bar"><i></i><i></i><i></i><span>Git Bash (Mac: Terminal)</span></div>
-      <div class="body" style="font-size:18px;line-height:1.8;white-space:nowrap"><span class="dim">$</span> cd dapt-619<br><span class="dim">$</span> git pull<br><span class="dim">$</span> conda activate dapt619<br><span class="dim">$</span> pip install -r requirements.txt<br><span class="dim">$</span> pytest -q src/test_credit_api.py</div></div>
+      <div class="body" style="font-size:18px;line-height:1.8;white-space:nowrap"><span class="dim">$</span> cd dapt-619<br><span class="dim">$</span> git pull<br><span class="dim">$</span> conda activate dapt619<br><span class="dim">$</span> pip install -r requirements.txt<br><span class="dim">$</span> pytest -q src/test_credit_api.py<br><span class="dim">$</span> winget install GitHub.Copilot</div></div>
     <div class="col" style="gap:16px;width:440px">
       <p data-f="1" style="font-size:20px;margin:0;line-height:1.5"><code>requirements.txt</code> has two new packages: <code>httpx</code> (testing an API) and <code>requests</code> (calling one). Everything else is already installed.</p>
-      <p data-f="2" style="font-size:20px;margin:0;line-height:1.5">The last line should end with <span class="green"><b>7 passed</b></span>.</p>
-      <p data-f="3" class="muted" style="font-size:17px;margin:0;line-height:1.5">Today’s how-tos: <code>class-material/github-actions.md</code>, <code>optuna.md</code>, <code>fastapi.md</code>, <code>llm-api.md</code></p>
+      <p data-f="2" style="font-size:20px;margin:0;line-height:1.5">The <code>pytest</code> line should end with <span class="green"><b>7 passed</b></span>.</p>
+      <p data-f="3" style="font-size:20px;margin:0;line-height:1.5">The last line installs <b>GitHub Copilot CLI</b> (Windows). Start it now, so it’s ready for Session 2.</p>
+      <p data-f="4" class="muted" style="font-size:17px;margin:0;line-height:1.5">Today’s how-tos: <code>class-material/github-actions.md</code>, <code>optuna.md</code>, <code>fastapi.md</code>, <code>llm-api.md</code>, <code>ai-agents.md</code></p>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════ Homework: one slide on leakage ═══════════════════════════ -->
 <!-- Numbers from instructor/homework/answer_key.md (seed 314 data). Keep it general: no student names or grades. -->
-<section class="slide" data-title="Homework: the one no test catches">
-  <h1 class="title">Homework: The One No Test Catches</h1>
+<section class="slide" data-title="Homework: the data problem no test catches">
+  <h1 class="title">Homework: The Data Problem That No Test Catches</h1>
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
     <div class="col" style="gap:18px;width:560px">
       <p style="font-size:23px;margin:0;line-height:1.5">In <code>churn_raw.csv</code>, <code>cancellation_reason</code> is filled in for <b>all 877</b> customers who churned, and for <b>nobody</b> else.</p>
-      <p data-f="1" style="font-size:23px;margin:0;line-height:1.5">Keep it, and even logistic regression gets an AUC of <b class="red">1.000</b>.</p>
-      <p data-f="2" style="font-size:23px;margin:0;line-height:1.5">But we only learn the reason <b>after</b> the customer has left. At the moment we need the prediction, this column is <b>always empty</b>.</p>
+      <p data-f="1" style="font-size:23px;margin:0;line-height:1.5">If you include this column as a predictor, even a logistic regression model gets an AUC of <b class="red">1.000</b>.</p>
+      <p data-f="2" style="font-size:23px;margin:0;line-height:1.5">However, we only learn the cancellation reason <b>after</b> the customer has left. At the moment when we need to make the prediction, this column is <b>always empty</b>.</p>
     </div>
     <div class="card glow-amber col" data-f="3" style="width:480px;gap:14px">
       <div class="chip amber" style="align-self:flex-start">Leakage</div>
-      <p style="font-size:21px;margin:0;line-height:1.5">A feature that contains the answer. The model looks perfect on your data and is useless in practice.</p>
+      <p style="font-size:21px;margin:0;line-height:1.5">Leakage happens when a feature contains the answer. The model looks perfect on your data, but it is useless in practice.</p>
       <p style="font-size:21px;margin:0;line-height:1.5"><span class="think"><svg class="ico"><use href="#i-think"/></svg></span>For every column, ask: <b>would I know this at the moment I make the prediction?</b></p>
       <p class="muted" style="font-size:17px;margin:0;line-height:1.5">When the AUC is close to 1.0, check for leakage before you trust it.</p>
     </div>
@@ -316,29 +317,33 @@
   <h1 class="title">Knight Capital · August 1, 2012</h1>
   <div class="row fill" style="gap:44px;justify-content:center;align-items:center">
     <div class="col" style="gap:18px;width:600px">
-      <p style="font-size:22px;margin:0;line-height:1.5">Knight Capital was one of the largest stock traders in the US. In the days before August 1, a technician installed new trading code on its <b>8 servers</b>, by hand.</p>
-      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">The technician copied the new code to <b>7</b> of them and missed the 8th. That server still had old code that had not been used for years, and the new release switched it back on.</p>
+      <p style="font-size:22px;margin:0;line-height:1.5">Knight Capital was one of the largest stock traders in the US. In the days before August 1, a technician had to install new trading code on each of its <b>8 servers</b>, by hand.</p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">The technician copied the new code to <b>7</b> of the servers and missed the 8th. That server still had old code that had not been used for years, and the new release switched it back on.</p>
       <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">When the market opened at 9:30 am, the 8th server started sending millions of orders that nobody intended to send.</p>
       <p data-f="4" class="muted" style="font-size:18px;margin:0;line-height:1.5">The process depended on one person completing a long checklist perfectly, every time.</p>
     </div>
-    <div class="col" data-f="3" style="gap:18px;align-items:center;width:420px">
-      <div class="bignum red">45 min</div>
-      <div class="bignum amber">$460M</div>
-      <p class="muted center" style="font-size:18px;margin:0">lost. The company was sold within months.</p>
+    <div class="col" style="gap:26px;align-items:center;width:420px">
+      <div class="col" data-f="1" style="gap:10px;align-items:center">
+        <div style="display:flex;gap:10px"><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="40" height="54" viewBox="0 0 40 54" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="2" width="36" height="50" rx="5"/><line x1="9" y1="13" x2="31" y2="13"/><line x1="9" y1="23" x2="31" y2="23"/><circle cx="20" cy="40" r="3.5" fill="var(--green)" stroke="none"/></svg><span style="font:500 13px var(--font-mono,monospace);color:var(--green)">1</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="40" height="54" viewBox="0 0 40 54" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="2" width="36" height="50" rx="5"/><line x1="9" y1="13" x2="31" y2="13"/><line x1="9" y1="23" x2="31" y2="23"/><circle cx="20" cy="40" r="3.5" fill="var(--green)" stroke="none"/></svg><span style="font:500 13px var(--font-mono,monospace);color:var(--green)">2</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="40" height="54" viewBox="0 0 40 54" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="2" width="36" height="50" rx="5"/><line x1="9" y1="13" x2="31" y2="13"/><line x1="9" y1="23" x2="31" y2="23"/><circle cx="20" cy="40" r="3.5" fill="var(--green)" stroke="none"/></svg><span style="font:500 13px var(--font-mono,monospace);color:var(--green)">3</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="40" height="54" viewBox="0 0 40 54" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="2" width="36" height="50" rx="5"/><line x1="9" y1="13" x2="31" y2="13"/><line x1="9" y1="23" x2="31" y2="23"/><circle cx="20" cy="40" r="3.5" fill="var(--green)" stroke="none"/></svg><span style="font:500 13px var(--font-mono,monospace);color:var(--green)">4</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="40" height="54" viewBox="0 0 40 54" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="2" width="36" height="50" rx="5"/><line x1="9" y1="13" x2="31" y2="13"/><line x1="9" y1="23" x2="31" y2="23"/><circle cx="20" cy="40" r="3.5" fill="var(--green)" stroke="none"/></svg><span style="font:500 13px var(--font-mono,monospace);color:var(--green)">5</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="40" height="54" viewBox="0 0 40 54" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="2" width="36" height="50" rx="5"/><line x1="9" y1="13" x2="31" y2="13"/><line x1="9" y1="23" x2="31" y2="23"/><circle cx="20" cy="40" r="3.5" fill="var(--green)" stroke="none"/></svg><span style="font:500 13px var(--font-mono,monospace);color:var(--green)">6</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="40" height="54" viewBox="0 0 40 54" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="2" width="36" height="50" rx="5"/><line x1="9" y1="13" x2="31" y2="13"/><line x1="9" y1="23" x2="31" y2="23"/><circle cx="20" cy="40" r="3.5" fill="var(--green)" stroke="none"/></svg><span style="font:500 13px var(--font-mono,monospace);color:var(--green)">7</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="40" height="54" viewBox="0 0 40 54" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="2" width="36" height="50" rx="5"/><line x1="9" y1="13" x2="31" y2="13"/><line x1="9" y1="23" x2="31" y2="23"/><circle cx="20" cy="40" r="3.5" fill="var(--red)" stroke="none"/></svg><span style="font:500 13px var(--font-mono,monospace);color:var(--red)">8</span></div></div>
+        <p class="muted center" style="font-size:16px;margin:0"><span class="green">7 servers: new code</span> · <span class="red">1 server: old code</span></p>
+      </div>
+      <div class="col" data-f="3" style="gap:18px;align-items:center">
+        <div class="bignum red">45 min</div>
+        <div class="bignum amber">$460M</div>
+        <p class="muted center" style="font-size:18px;margin:0">lost</p>
+      </div>
     </div>
   </div>
   <div class="foot">SEC order on Knight Capital (2013): <a href="https://www.sec.gov/litigation/admin/2013/34-70694.pdf" target="_blank">sec.gov/litigation/admin/2013/34-70694.pdf</a></div>
 </section>
 
-<section class="slide" data-section="CI" data-title="Works on my machine">
-  <h1 class="title">“It Works on My Machine”</h1>
-  <div class="row fill" style="gap:50px;justify-content:center;align-items:center">
-    <img src="assets/worksonmymachine.png" alt="Works on my machine badge" style="height:300px;border-radius:12px">
-    <div class="col" style="gap:20px;width:600px">
-      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Tests only protect you <b>if somebody runs them</b>. People forget, especially right before a deadline.</p>
-      <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">Your laptop has files and packages your repo doesn’t: a data file you never committed, a package you installed months ago.</p>
-      <p data-f="3" style="font-size:22px;margin:0;line-height:1.5"><b class="cyan">Continuous integration (CI)</b>: on every push, a <b>fresh computer</b> gets your repo, installs what you listed, and runs your tests. It follows the same steps every time.</p>
-    </div>
+<section class="slide" data-section="CI" data-title="Why automate the tests">
+  <h1 class="title">The Lesson: Don’t Depend on Someone Remembering</h1>
+  <div class="col fill" style="gap:22px;justify-content:center;max-width:980px;margin:0 auto">
+    <p style="font-size:23px;margin:0;line-height:1.5">Knight Capital’s release depended on one person remembering every step on every server. When a process depends on someone remembering a step, sooner or later that step gets skipped.</p>
+    <p data-f="1" style="font-size:23px;margin:0;line-height:1.5">Running tests by hand has the same weakness. Tests only protect you <b>if somebody runs them</b>, and people forget, especially right before a deadline.</p>
+    <p data-f="2" style="font-size:23px;margin:0;line-height:1.5"><b class="cyan">Continuous integration (CI)</b> runs your tests <b>automatically on every push</b>. Nobody has to remember to run them, and the steps are the same every time.</p>
+    <p data-f="3" class="muted" style="font-size:19px;margin:0;line-height:1.5">Because CI runs the tests on a fresh computer, it also catches files and packages that exist only on your laptop, such as a data file you never committed.</p>
   </div>
 </section>
 
@@ -369,7 +374,7 @@
 
 <section class="slide" data-section="CI" data-title="Anatomy of a workflow file">
   <h1 class="title">Anatomy of a Workflow File</h1>
-  <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
+  <div class="row fill" style="gap:40px;justify-content:center;align-items:center;margin-top:-30px">
     <div class="col" style="gap:8px">
       <div class="fname">.github/workflows/tests.yml</div>
 <pre class="src" style="font-size:18px;line-height:1.55"><span class="c"><span class="hlx" data-fh="1">name: tests</span></span>
@@ -396,7 +401,6 @@
       <div data-f="4"><span class="badge">4</span> ready-made steps (<b>actions</b>) published by GitHub: copy the repo, install Python. <code>@v7</code> is the action’s version.</div>
       <div data-f="5"><span class="badge">5</span> <code>pip install</code>, but only the four packages these tests need. The full <code>requirements.txt</code> would also download PyTorch on every run.</div>
       <div data-f="6"><span class="badge">6</span> the same <code>pytest</code> you type</div>
-      <div data-f="6" class="muted" style="font-size:17px;margin-top:6px">The <code style="white-space:nowrap">pip install</code> line has no version numbers, so CI installs the latest release of each package. To match your laptop exactly, pin them: <code>polars==2.1.0</code>.</div>
     </div>
   </div>
 </section>
@@ -406,7 +410,7 @@
   <div class="row fill eq" style="gap:34px;justify-content:center">
     <div class="card col" data-f="1" style="width:500px;gap:12px">
       <b style="font-size:22px">Why only <code>test_cleaning.py</code>?</b>
-      <p style="font-size:19px;margin:0;line-height:1.5"><code>test_raw_data.py</code> is <b>supposed</b> to fail: those failures are how you found the data problems.</p>
+      <p style="font-size:19px;margin:0;line-height:1.5">We leave <code>test_raw_data.py</code> out of CI because it is <b>supposed</b> to fail: those failures are how you found the problems in the raw data. If CI ran it, every push would turn red.</p>
       <p class="muted" style="font-size:18px;margin:0;line-height:1.5">CI guards your <b>code</b>: does <code>clean()</code> still do its job after every change?</p>
     </div>
     <div class="card col" data-f="2" style="width:500px;gap:12px">
@@ -426,7 +430,7 @@
 <span class="dim">$</span> cp ../dapt-619/class-material/templates/tests.yml .github/workflows/
 <span class="dim">$</span> git add .github &amp;&amp; git commit -m "Run the cleaning tests on every push"
 <span class="dim">$</span> git push -u origin ci       <span class="dim"># then open the Actions tab on GitHub</span></pre>
-  <p class="muted" style="font-size:18px;margin:18px 0 0">Then break a test on purpose, push, and watch it turn red. Steps: <code>class-material/github-actions.md</code></p>
+  <p class="muted" style="font-size:18px;margin:18px 0 0">Then break a test on purpose and push again, and watch the run turn red. Steps: <code>class-material/github-actions.md</code></p>
   <svg class="big-ico ico" style="color:var(--green)"><use href="#i-robot"/></svg>
 </section>
 
@@ -444,12 +448,12 @@
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
     <div class="col" style="gap:18px;width:560px">
       <p style="font-size:23px;margin:0;line-height:1.5">You choose the <b class="amber">temperature</b> and the <b class="amber">baking time</b> before the tray goes in.</p>
-      <p data-f="1" style="font-size:23px;margin:0;line-height:1.5">You only find out if they were good by <b>baking a batch</b> and tasting it. Each batch costs time and dough.</p>
+      <p data-f="1" style="font-size:23px;margin:0;line-height:1.5">You only find out whether the cookies are good by <b>baking a batch</b> and tasting it. Each batch costs time and dough.</p>
       <p data-f="2" style="font-size:23px;margin:0;line-height:1.5">How do you find the best settings in <b>as few batches as possible</b>?</p>
     </div>
     <div class="col" style="gap:14px;width:480px">
-      <div class="card col" data-f="3" style="gap:6px"><span class="chip amber" style="align-self:flex-start">Hyperparameter</span><span style="font-size:19px;line-height:1.5">Chosen <b>before</b> training. Oven temperature. <code>max_depth</code>, <code>learning_rate</code>.</span></div>
-      <div class="card col" data-f="4" style="gap:6px"><span class="chip" style="align-self:flex-start">Parameter</span><span style="font-size:19px;line-height:1.5">Learned <b>from the data</b> during training. How the dough rises. Coefficients, tree splits.</span></div>
+      <div class="card col" data-f="3" style="gap:6px"><span class="chip amber" style="align-self:flex-start">Hyperparameter</span><span style="font-size:19px;line-height:1.5">A setting you choose <b>before</b> training, like the oven temperature. Examples: <code>max_depth</code>, <code>learning_rate</code>.</span></div>
+      <div class="card col" data-f="4" style="gap:6px"><span class="chip" style="align-self:flex-start">Parameter</span><span style="font-size:19px;line-height:1.5">A value the model learns <b>from the data</b> during training, like how the dough rises. Examples: coefficients, tree splits.</span></div>
     </div>
   </div>
 </section>
@@ -458,11 +462,11 @@
   <h1 class="title">Hyperparameter or Not?</h1>
   <div class="fill" style="justify-content:center;align-items:center">
   <table class="names">
-    <tr><td>The intercept in logistic regression</td><td data-f="1"><span class="v bad">✗ No.</span> Learned from the data.</td></tr>
-    <tr><td>The number of trees in a random forest</td><td data-f="2"><span class="v good">✓ Yes.</span> Chosen before training.</td></tr>
+    <tr><td>The intercept in logistic regression</td><td data-f="1"><span class="v bad">✗ No.</span> The model learns it from the data.</td></tr>
+    <tr><td>The number of trees in a random forest</td><td data-f="2"><span class="v good">✓ Yes.</span> You choose it before training.</td></tr>
     <tr><td>The weights of a neural network</td><td data-f="3"><span class="v bad">✗ No.</span> They are what training learns.</td></tr>
     <tr><td>The number of layers in a neural network</td><td data-f="4"><span class="v good">✓ Yes.</span> It sets the model’s shape.</td></tr>
-    <tr><td>The random seed</td><td data-f="5"><span class="v ok">~ Not really.</span> Chosen before, but tuning it just finds a lucky split.</td></tr>
+    <tr><td>The random seed</td><td data-f="5"><span class="v ok">~ Not really.</span> You choose it before training, but tuning it just finds a lucky split.</td></tr>
   </table>
   </div>
 </section>
@@ -471,10 +475,10 @@
      with 9 trials, a 3×3 grid tests only 3 values of the important parameter; random search tests 9. -->
 <section class="slide" data-section="Optuna" data-title="Grid search vs random search">
   <h1 class="title">Grid Search vs Random Search</h1>
-  <div class="row fill" style="gap:60px;justify-content:center;align-items:center">
+  <div class="row fill" style="gap:60px;justify-content:center;align-items:center;margin-top:-24px">
     <div class="col" style="gap:10px;align-items:center">
       <b style="font-size:20px">Grid · 9 trials</b>
-      <svg width="300" height="300" viewBox="0 0 300 300" class="gvr">
+      <svg width="300" height="318" viewBox="0 0 300 318" class="gvr">
         <rect x="40" y="10" width="250" height="230" class="plotbox"/>
         <path class="curve" d="M40 290 C 90 290, 110 250, 150 250 S 205 290, 290 290"/>
         <g class="pts"><circle cx="80" cy="50" r="7"/><circle cx="165" cy="50" r="7"/><circle cx="250" cy="50" r="7"/><circle cx="80" cy="125" r="7"/><circle cx="165" cy="125" r="7"/><circle cx="250" cy="125" r="7"/><circle cx="80" cy="200" r="7"/><circle cx="165" cy="200" r="7"/><circle cx="250" cy="200" r="7"/></g>
@@ -486,7 +490,7 @@
     </div>
     <div class="col" style="gap:10px;align-items:center" data-f="1">
       <b style="font-size:20px">Random · 9 trials</b>
-      <svg width="300" height="300" viewBox="0 0 300 300" class="gvr">
+      <svg width="300" height="318" viewBox="0 0 300 318" class="gvr">
         <rect x="40" y="10" width="250" height="230" class="plotbox"/>
         <path class="curve" d="M40 290 C 90 290, 110 250, 150 250 S 205 290, 290 290"/>
         <g class="pts"><circle cx="62" cy="160" r="7"/><circle cx="95" cy="40" r="7"/><circle cx="118" cy="210" r="7"/><circle cx="141" cy="95" r="7"/><circle cx="157" cy="180" r="7"/><circle cx="183" cy="60" r="7"/><circle cx="208" cy="140" r="7"/><circle cx="236" cy="220" r="7"/><circle cx="270" cy="85" r="7"/></g>
@@ -497,7 +501,7 @@
     </div>
     <div class="col" data-f="3" style="gap:14px;width:330px">
       <p style="font-size:20px;margin:0;line-height:1.5">James Bergstra and Yoshua Bengio, <b>2012</b>: usually only a few settings really matter, and you don’t know which ones in advance.</p>
-      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">So a grid wastes most of its trials repeating the same values of the one that counts.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">So a grid wastes most of its trials repeating the same values of the setting that matters.</p>
     </div>
   </div>
   <div class="foot">Bergstra &amp; Bengio, “Random Search for Hyper-Parameter Optimization,” JMLR 13 (2012) · the curve: how much the score depends on each setting</div>
@@ -507,14 +511,14 @@
   <h1 class="title">Smarter Still: Learn from Earlier Trials</h1>
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
     <div class="col" style="gap:18px;width:560px">
-      <p style="font-size:22px;margin:0;line-height:1.5">Random search ignores what the earlier trials showed. A good cook uses it: after a burnt batch at 450°F, the next one goes in cooler.</p>
-      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5"><b class="cyan">Bayesian optimization</b> does the same: split past trials into “good” and “bad”, and try next where the good ones cluster.</p>
-      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">Optuna’s default is one such method, <b>TPE</b> (Bergstra et al., 2011). The first ~10 trials are random; after that it starts aiming.</p>
+      <p style="font-size:22px;margin:0;line-height:1.5">Random search ignores what the earlier trials showed. A good cook uses what the earlier batches showed: after a burnt batch at 450°F, the next batch goes in at a lower temperature.</p>
+      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5"><b class="cyan">Bayesian optimization</b> does the same: it splits the past trials into “good” and “bad”, and tries next where the good ones cluster.</p>
+      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">Optuna’s default is one such method, <b>TPE</b> (the Tree-structured Parzen Estimator; Bergstra et al., 2011). The first ~10 trials are random; after that, it uses the earlier scores to choose.</p>
     </div>
     <div class="card col" data-f="3" style="width:470px;gap:14px;align-items:center">
       <img src="assets/optuna-logo.png" alt="Optuna" style="width:320px;background:#fff;border-radius:10px;padding:10px 16px">
-      <p style="font-size:18px;margin:0;line-height:1.5">Built at <b>Preferred Networks</b> in Tokyo; open source since 2018, paper at KDD 2019.</p>
-      <p class="muted" style="font-size:17px;margin:0;line-height:1.5">Works with scikit-learn, XGBoost, LightGBM, PyTorch… anything you can train in a Python function.</p>
+      <p style="font-size:18px;margin:0;line-height:1.5">Optuna was built at <b>Preferred Networks</b> in Tokyo; open source since 2018, paper at KDD 2019.</p>
+      <p class="muted" style="font-size:17px;margin:0;line-height:1.5">It works with scikit-learn, XGBoost, LightGBM, PyTorch… anything you can train in a Python function.</p>
     </div>
   </div>
   <div class="foot"><a href="https://optuna.org" target="_blank">optuna.org</a> · Akiba et al., “Optuna: A Next-generation Hyperparameter Optimization Framework,” KDD 2019</div>
@@ -525,7 +529,7 @@
   <div class="fill" style="justify-content:center;align-items:center;gap:30px">
     <p style="font-size:26px;margin:0">5 hyperparameters × 10 values each =</p>
     <div class="bignum amber" data-f="1">100,000 models</div>
-    <p data-f="2" style="font-size:22px;margin:0" class="muted">At 2 seconds each: about <b>2.3 days</b>. Add one more setting: <b>23 days</b>.</p>
+    <p data-f="2" style="font-size:22px;margin:0" class="muted">At 2 seconds each: about <b>2.3 days</b>. With one more setting, it takes <b>23 days</b>.</p>
     <p data-f="3" style="font-size:24px;margin:10px 0 0">Optuna usually gets close to the best in <b>tens to hundreds</b> of trials.</p>
   </div>
 </section>
@@ -544,9 +548,9 @@
 
 <span class="hlx" data-fh="4">print(study.best_params)  <span class="c"># {'x': 2.003...}</span></span></pre>
     <div class="col" style="gap:14px;width:440px;font-size:19px;line-height:1.45">
-      <div data-f="1"><b class="amber">objective</b>: one batch of cookies. Takes settings, returns a score.</div>
-      <div data-f="2"><b class="amber">trial</b>: suggests the settings to try this time, within the ranges you give.</div>
-      <div data-f="3"><b class="amber">study</b>: runs many trials and keeps the score of each. <code>direction</code>: is bigger better or worse?</div>
+      <div data-f="1"><b class="amber">objective</b>: the recipe for one batch: bake with the given settings, then taste. It takes the settings and returns a score.</div>
+      <div data-f="2"><b class="amber">trial</b>: one batch of cookies. Each trial calls the objective once, with settings it suggests from the ranges you give.</div>
+      <div data-f="3"><b class="amber">study</b>: the whole baking session. It runs many trials and keeps the score of each. <code>direction</code> says whether a bigger score is better or worse.</div>
       <div data-f="4">The best <code>x</code> is 2, where (x − 2)² is smallest. Optuna is not told this; it finds it by trying values.</div>
     </div>
   </div>
@@ -632,17 +636,17 @@ baseline_auc = roc_auc_score(
   <h1 class="title">The Trap: Tuning to One Lucky Split</h1>
   <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
     <div class="col" style="gap:18px;width:560px">
-      <p style="font-size:22px;margin:0;line-height:1.5">Each trial is scored on the <b>same</b> 1,000 validation rows. Run enough trials and the winner may just be the settings that happen to suit <b>those rows</b>.</p>
+      <p style="font-size:22px;margin:0;line-height:1.5">Each trial is scored on the <b>same</b> 1,000 validation rows. If you run enough trials, the winner may just be the settings that happen to suit <b>those rows</b>.</p>
       <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Same model, same settings, three different splits:</p>
       <div class="row" data-f="1" style="gap:14px">
         <div class="foldbox">fold 1<b>0.799</b></div><div class="foldbox">fold 2<b>0.747</b></div><div class="foldbox">fold 3<b>0.770</b></div>
       </div>
-      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">The AUC moves by about 0.05 from the split alone. Tuning gained 0.02.</p>
+      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">The AUC moves by about 0.05 from the split alone. (For comparison, tuning in <code>optuna_1.py</code> raised the AUC by only about 0.02.)</p>
     </div>
     <div class="card glow-cyan col" data-f="3" style="width:470px;gap:12px;font-size:19px;line-height:1.5">
       <b style="font-size:21px">Fix: cross-validation inside the objective</b>
       <span>Score every trial on <b>three</b> splits and use the average, so one lucky split cannot pick the winner.</span>
-      <span class="muted" style="font-size:17px">The same idea as the 3-fold CV in your homework. Costs 3× the time per trial.</span>
+      <span class="muted" style="font-size:17px">The same idea as the 3-fold CV in your homework. It costs 3× the time per trial.</span>
     </div>
   </div>
 </section>
@@ -680,7 +684,7 @@ baseline_auc = roc_auc_score(
     <div class="col" style="gap:18px;width:560px">
       <p style="font-size:22px;margin:0;line-height:1.5">You can tell a batch is going wrong <b>halfway</b> through baking. You don’t wait for the timer.</p>
       <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">A trial reports its score <b>as it trains</b> (after 50 trees, 100, 150…). If it’s already worse than most earlier trials at the same point, Optuna <b>stops it</b>.</p>
-      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">Most useful when each trial is slow: neural networks, big boosting models.</p>
+      <p data-f="2" class="muted" style="font-size:19px;margin:0;line-height:1.5">Pruning is most useful when each trial is slow: neural networks, big boosting models.</p>
     </div>
 <pre class="src" data-f="1" style="font-size:16.5px;line-height:1.6;width:480px"><span class="kw">for</span> step <span class="kw">in</span> range(<span class="n">10</span>):
     train_a_bit_more(model)
@@ -707,9 +711,9 @@ baseline_auc = roc_auc_score(
     <ol class="list abc"><li>Sets <code>max_depth</code> to 5</li><li data-fa="1">Picks an integer from 2 to 8 for this trial</li><li>Tries every value from 2 to 8 in every trial</li></ol>
     <div class="answer" data-f="1"><span class="chip green">Answer</span><span>B. Each trial gets one value; the study tries many trials. Both ends are included.</span></div></div>
 </section>
-<section class="slide q" data-section="Optuna · Quick check" data-title="Why fix some settings?">
-  <div class="fill"><p><span class="chip amber qn">Q3</span> In <code>optuna_1.py</code>, <code>n_estimators</code> is fixed at 100 instead of using <code>trial.suggest_int</code>. Why?</p>
-    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>Every extra setting to tune needs more trials. Fixing one keeps the 30 trials for the four settings we are less sure about.</span></div></div>
+<section class="slide q" data-section="Optuna · Quick check" data-title="How many models with CV?">
+  <div class="fill"><p><span class="chip amber qn">Q3</span> <code>optuna_2_cv.py</code> runs 30 trials, and each trial uses 3-fold cross-validation. How many models does it train?</p>
+    <div class="answer" data-f="1"><span class="chip green">Answer</span><span>90 (30 trials × 3 folds). That is why cross-validation costs 3× the time per trial.</span></div></div>
 </section>
 
 <!-- ═══════════════════════════ Section 03: FastAPI ═══════════════════════════ -->
@@ -764,12 +768,12 @@ baseline_auc = roc_auc_score(
     <div class="card glow-cyan col" data-f="1" style="width:500px;gap:12px">
       <span class="chip" style="align-self:flex-start">GET</span>
       <p style="font-size:22px;margin:0;line-height:1.5"><i>“Can I see the menu?”</i></p>
-      <p class="muted" style="font-size:19px;margin:0;line-height:1.5">Ask for something. Nothing on the server changes. Your browser does a GET every time you open a page.</p>
+      <p class="muted" style="font-size:19px;margin:0;line-height:1.5">You ask for something, and nothing on the server changes. Your browser does a GET every time you open a page.</p>
     </div>
     <div class="card glow-red col" data-f="2" style="width:500px;gap:12px">
       <span class="chip red" style="align-self:flex-start">POST</span>
       <p style="font-size:22px;margin:0;line-height:1.5"><i>“Here’s my grandma’s salsa recipe. Please make it.”</i></p>
-      <p class="muted" style="font-size:19px;margin:0;line-height:1.5">Send data to be processed. A prediction is a POST: you send a customer’s details, you get a score back.</p>
+      <p class="muted" style="font-size:19px;margin:0;line-height:1.5">You send data to be processed. A prediction is a POST: you send a customer’s details, and you get a score back.</p>
     </div>
   </div>
 </section>
@@ -780,12 +784,12 @@ baseline_auc = roc_auc_score(
     <div class="card col" data-f="1" style="width:500px;gap:12px">
       <img src="assets/gradio.png" alt="Gradio" style="height:44px;align-self:flex-start;background:#fff;border-radius:8px;padding:4px 10px">
       <p style="font-size:21px;margin:0;line-height:1.5">For a <b>person</b>: sliders, buttons, a page to click.</p>
-      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">The retention team tries a customer and sees the risk.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">For example, someone on the retention team enters a customer’s details on a web page and sees that customer’s churn risk.</p>
     </div>
     <div class="card col" data-f="2" style="width:500px;gap:12px">
       <img src="assets/fastapi.png" alt="FastAPI" style="height:44px;align-self:flex-start;background:#fff;border-radius:8px;padding:4px 10px">
       <p style="font-size:21px;margin:0;line-height:1.5">For a <b>program</b>: JSON in, JSON out.</p>
-      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">The CRM scores every customer the moment a call-center agent opens their record. A nightly job scores all 3 million.</p>
+      <p class="muted" style="font-size:18px;margin:0;line-height:1.5">For example, the CRM system asks the API for a churn score as soon as a call-center agent opens a customer’s record. A job that runs every night can also send all 3 million customers to the API and store their scores.</p>
     </div>
   </div>
   <p class="center muted" data-f="3" style="font-size:18px;margin:0 0 20px">Remember: a Gradio app is also an API underneath. FastAPI gives you full control over that API.</p>
@@ -811,7 +815,7 @@ app = FastAPI()
     <div class="col" style="gap:14px;width:380px;font-size:19px;line-height:1.45">
       <div data-f="1"><b class="amber">@app.get("/")</b>: when someone sends a GET to <code>/</code>, run the function below.</div>
       <div data-f="2"><b class="amber">return a dict</b>: FastAPI turns it into JSON.</div>
-      <div data-f="3"><b class="amber">uvicorn</b>: the web server, the host at the restaurant’s front door. It listens on port 8000 and hands each request to your app, the waiter.</div>
+      <div data-f="3"><b class="amber">uvicorn</b>: the web server. Together with your app, it is the waiter: Uvicorn keeps the waiter on the floor, listening on port 8000, and your app knows the menu and the rules for each order. When you press Ctrl+C, the restaurant closes.</div>
       <div data-f="3" class="muted" style="font-size:17px">Uvicorn is the usual choice; other servers (Hypercorn, Granian) work too.</div>
       <div data-f="4" class="muted" style="font-size:17px">FastAPI: Sebastián Ramírez, 2018. Today one of the most-used Python web frameworks.</div>
     </div>
@@ -819,8 +823,8 @@ app = FastAPI()
   <div class="runit" data-f="5"><span class="chip green">Run it</span><code>python src/fast_api.py</code><span class="dim">open <b>localhost:8000</b> and <b>/docs</b>, then Ctrl+C</span></div>
 </section>
 
-<section class="slide" data-section="FastAPI" data-title="The order form: a Pydantic model">
-  <h1 class="title">The Order Form</h1>
+<section class="slide" data-section="FastAPI" data-title="A prediction API and its order form">
+  <h1 class="title">A Prediction API and Its Order Form</h1>
   <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
     <div class="col" style="gap:8px">
       <div class="fname">src/credit_api.py</div>
@@ -842,7 +846,7 @@ app = FastAPI()
     </div>
     <div class="col" style="gap:14px;width:340px;font-size:19px;line-height:1.45">
       <div data-f="1">Each field: a <b>name</b>, a <b>type</b>, and the <b>allowed range</b>.</div>
-      <div data-f="2">Only 6 months of history, so at most 6.</div>
+      <div data-f="2">The data has only 6 months of history, so the value can be at most 6.</div>
       <div data-f="3">FastAPI checks every request against the form <b>before</b> your function runs.</div>
     </div>
   </div>
@@ -878,7 +882,7 @@ app = FastAPI()
 <section class="slide" data-section="FastAPI" data-title="Free documentation: /docs" style="justify-content:center;align-items:center;gap:20px">
   <h1 class="title" style="margin-bottom:0">Free Documentation: <code style="font-size:36px">/docs</code></h1>
   <img src="assets/credit-api-docs.png" alt="FastAPI interactive docs page for the credit API" style="max-width:1080px;max-height:400px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)">
-  <p class="muted" style="font-size:18px;margin:0">Written from your code and the order form. Click <b>Try it out</b> to send a real request.</p>
+  <p class="muted" style="font-size:18px;margin:0">FastAPI writes this page from your code and the order form. Click <b>Try it out</b> to send a real request.</p>
   <div class="runit" data-f="1"><span class="chip green">Run it</span><code>python src/credit_api.py</code><span class="dim">open <b>localhost:8000/docs</b> and leave the server running</span></div>
 </section>
 
@@ -908,43 +912,58 @@ print(r.json())
 
 <section class="slide" data-section="FastAPI" data-title="Test the API with pytest">
   <h1 class="title">Test the API with pytest</h1>
-  <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
+  <div class="row fill" style="gap:36px;justify-content:center;align-items:center;margin-top:-20px">
     <div class="col" style="gap:8px">
       <div class="fname">src/test_credit_api.py <span class="dim">(trimmed)</span></div>
-<pre class="src" style="font-size:13.5px;line-height:1.45;width:740px"><span class="kw">from</span> fastapi.testclient <span class="kw">import</span> TestClient
+<pre class="src" style="font-size:14px;line-height:1.4;width:720px"><span class="kw">from</span> fastapi.testclient <span class="kw">import</span> TestClient
 <span class="kw">from</span> credit_api <span class="kw">import</span> app
 
-client = TestClient(app)    <span class="c"># no server, no port</span>
+<span class="hlx" data-fh="1">client = TestClient(app)</span>
+<span class="hlx" data-fh="2">GOOD = {<span class="s">"credit_limit"</span>: <span class="n">50000</span>, <span class="s">"age"</span>: <span class="n">35</span>,</span>
+<span class="hlx" data-fh="2">        <span class="s">"avg_utilization"</span>: <span class="n">0.4</span>, <span class="s">"pay_to_bill_ratio"</span>: <span class="n">0.1</span>,</span>
+<span class="hlx" data-fh="2">        <span class="s">"total_paid_6m"</span>: <span class="n">12000</span>, <span class="s">"months_2_late"</span>: <span class="n">0</span>}</span>
 
 <span class="kw">def</span> <span class="f">test_late_payments_raise_the_risk</span>():
-    on_time = client.post(<span class="s">"/predict"</span>, json=GOOD).json()
-    late = client.post(<span class="s">"/predict"</span>,
-                       json={**GOOD, <span class="s">"months_2_late"</span>: <span class="n">4</span>}).json()
-    <span class="kw">assert</span> late[<span class="s">"default_probability"</span>] &gt; on_time[<span class="s">"default_probability"</span>]
+    <span class="hlx" data-fh="2">on_time = client.post(<span class="s">"/predict"</span>, json=GOOD).json()</span>
+    <span class="hlx" data-fh="2">late = client.post(<span class="s">"/predict"</span>, json={**GOOD, <span class="s">"months_2_late"</span>: <span class="n">4</span>}).json()</span>
+    <span class="hlx" data-fh="2"><span class="kw">assert</span> late[<span class="s">"default_probability"</span>] &gt; on_time[<span class="s">"default_probability"</span>]</span>
 
-<span class="dec">@pytest.mark.parametrize</span>(<span class="s">"field, bad_value"</span>, [
-    (<span class="s">"age"</span>, <span class="s">"thirty-five"</span>),     <span class="c"># wrong type</span>
-    (<span class="s">"credit_limit"</span>, <span class="n">-5000</span>),    <span class="c"># out of range</span>
-    (<span class="s">"months_2_late"</span>, <span class="n">9</span>),       <span class="c"># only 6 months</span>
-])
+<span class="hlx" data-fh="3"><span class="dec">@pytest.mark.parametrize</span>(<span class="s">"field, bad_value"</span>, [</span>
+<span class="hlx" data-fh="3">    (<span class="s">"age"</span>, <span class="s">"thirty-five"</span>),     <span class="c"># wrong type</span></span>
+<span class="hlx" data-fh="3">    (<span class="s">"credit_limit"</span>, <span class="n">-5000</span>),    <span class="c"># out of range</span></span>
+<span class="hlx" data-fh="3">    (<span class="s">"months_2_late"</span>, <span class="n">9</span>),       <span class="c"># only 6 months</span></span>
+<span class="hlx" data-fh="3">])</span>
 <span class="kw">def</span> <span class="f">test_bad_input_is_rejected</span>(field, bad_value):
     r = client.post(<span class="s">"/predict"</span>, json={**GOOD, field: bad_value})
-    <span class="kw">assert</span> r.status_code == <span class="n">422</span></pre>
+    <span class="hlx" data-fh="4"><span class="kw">assert</span> r.status_code == <span class="n">422</span></span></pre>
     </div>
-    <div class="col" style="gap:8px;width:340px">
-      <p data-f="1" style="font-size:18px;margin:0;line-height:1.5">Everything from lecture 2 still applies: <code>parametrize</code>, one behavior per test, test the <b>intent</b> (late payments should raise the risk).</p>
-      <div data-f="2" style="font-size:17px;line-height:1.5">Every response carries a <b>status code</b>:
-        <div style="display:grid;grid-template-columns:44px 1fr;gap:4px 10px;align-items:start;justify-items:start;margin-top:6px;font-size:16px">
-          <code class="green">200</code><span>it worked</span>
-          <code class="amber">422</code><span>bad input: it didn’t match the order form. <b>The caller’s mistake.</b></span>
-          <code class="red">500</code><span>the server’s code broke</span>
-        </div></div>
-      <div class="term" data-f="3"><div class="bar"><i></i><i></i><i></i><span>bash</span></div>
-        <div class="body" style="font-size:14px;line-height:1.6;white-space:nowrap"><span class="dim">$</span> pytest -q src/test_credit_api.py<br><span class="green">.......</span>  <span class="dim">[100%]</span><br><span class="green">7 passed</span> in 1.1s</div></div>
-      <p data-f="4" class="muted" style="font-size:17px;margin:0;line-height:1.5">Put this in a CI workflow and every push checks the API.</p>
+    <div class="col" style="gap:14px;width:360px;font-size:19px;line-height:1.45">
+      <div data-f="1"><b class="amber">TestClient</b>: sends requests to the app directly, in memory. There is no server and no port, so the tests also run in CI.</div>
+      <div data-f="2"><b class="amber">GOOD</b>: one valid applicant. <code>{**GOOD, "months_2_late": 4}</code> copies it and changes only that field. The test checks the intent: late payments should raise the risk.</div>
+      <div data-f="3"><b class="amber">parametrize</b>: one test, three bad inputs, as in lecture 2.</div>
+      <div data-f="4"><b class="amber">status_code</b>: every response carries one. 422 means the request did not match the order form (next slide).</div>
     </div>
   </div>
   <div class="runit" data-f="5"><span class="chip green">Run it</span><code>pytest -v src/test_credit_api.py</code></div>
+</section>
+
+<section class="slide" data-section="FastAPI" data-title="Status codes the tests check">
+  <h1 class="title">Status Codes: What the Tests Check</h1>
+  <div class="row fill" style="gap:40px;justify-content:center;align-items:center">
+    <div class="col" style="gap:16px;width:600px">
+      <p style="font-size:21px;margin:0;line-height:1.5">Every response from the API carries a <b>status code</b>, and the tests can check it like any other value.</p>
+      <div style="display:grid;grid-template-columns:70px 1fr;gap:12px 16px;align-items:start;font-size:20px;line-height:1.45">
+        <code class="green" data-f="1">200</code><span data-f="1">The request worked, and the response has the prediction.</span>
+        <code class="amber" data-f="2">422</code><span data-f="2">The request did not match the order form, for example an age of “thirty-five”. This is <b>the caller’s mistake</b>, and <code>predict()</code> never runs.</span>
+        <code class="red" data-f="3">500</code><span data-f="3">The server’s own code broke. This is <b>our mistake</b>, and a test should catch it before anyone else does.</span>
+      </div>
+    </div>
+    <div class="col" style="gap:16px;width:400px">
+      <div class="term" data-f="4"><div class="bar"><i></i><i></i><i></i><span>Git Bash</span></div>
+        <div class="body" style="font-size:16px;line-height:1.6;white-space:nowrap"><span class="dim">$</span> pytest -q src/test_credit_api.py<br><span class="green">.......</span>  <span class="dim">[100%]</span><br><span class="green">7 passed</span> in 1.1s</div></div>
+      <p data-f="5" class="muted" style="font-size:18px;margin:0;line-height:1.5">If you put these tests in a CI workflow, every push checks the API.</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide section quiz" data-section="FastAPI · Quick check" data-title="Quick check: FastAPI">
@@ -988,15 +1007,17 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
 
 <!-- Memento (2000, dir. Christopher Nolan): Leonard Shelby has anterograde amnesia and can't form new memories; he keeps going
      with Polaroids, notes and tattoos. The analogy: the model's "memory" within a chat is only what you send in the call. -->
+<!-- Poster: Memento (2000), Summit Entertainment / Newmarket Films; low-resolution copy from Wikipedia (File:Memento_poster.jpg), used for teaching. -->
 <section class="slide" data-section="LLMs" data-title="The model has no memory">
   <h1 class="title">The Model Has No Memory</h1>
-  <div class="row fill" style="gap:46px;justify-content:center;align-items:center">
-    <div class="col" style="gap:18px;width:560px">
-      <p style="font-size:22px;margin:0;line-height:1.5">In the film <b>Memento</b> (2000), Leonard can’t form new memories. Every few minutes he starts over, so he carries <b>Polaroids and notes</b> that tell him who people are and what he was doing.</p>
-      <p data-f="1" style="font-size:22px;margin:0;line-height:1.5">Every API call to an LLM starts from zero, like Leonard. It doesn’t remember your last call.</p>
-      <p data-f="2" style="font-size:22px;margin:0;line-height:1.5">A chat app “remembers” only because it <b>sends the whole conversation again</b> with every new message. Those are the notes.</p>
+  <div class="row fill" style="gap:32px;justify-content:center;align-items:center">
+    <img src="assets/memento-poster.jpg" alt="Memento (2000) film poster" style="height:330px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
+    <div class="col" style="gap:16px;width:470px">
+      <p style="font-size:20px;margin:0;line-height:1.5">In the film <b>Memento</b> (2000), Leonard can’t form new memories. Every few minutes he starts over, so he carries <b>Polaroids and notes</b> that tell him who people are and what he was doing.</p>
+      <p data-f="1" style="font-size:20px;margin:0;line-height:1.5">Every API call to an LLM starts from zero, like Leonard. It doesn’t remember your last call.</p>
+      <p data-f="2" style="font-size:20px;margin:0;line-height:1.5">A chat app “remembers” only because it <b>sends the whole conversation again</b> with every new message. Those are the notes.</p>
     </div>
-    <div class="col" data-f="1" style="gap:22px;width:440px">
+    <div class="col" data-f="1" style="gap:22px;width:400px">
       <div class="polaroid" style="transform:rotate(-3deg)"><b>Call 1</b><span><i class="who">You:</i>“Hi! My name is Ana.”</span><span><i class="who">Model:</i>“Nice to meet you, Ana!”</span></div>
       <div class="polaroid" style="transform:rotate(2deg)"><b>Call 2</b><span><i class="who">You:</i>“What’s my name?”</span><span><i class="who">Model:</i><span class="red">“I don’t know.”</span></span></div>
       <div class="polaroid" data-f="2" style="transform:rotate(-1deg);border-color:var(--green)"><b>Call 3</b><span><i class="who">You:</i>call 1 + its reply + “What’s my name?”</span><span><i class="who">Model:</i><span class="green">“Ana.”</span></span></div>
@@ -1018,18 +1039,19 @@ client = TestClient(app)    <span class="c"># no server, no port</span>
     </div>
     <div class="col" style="gap:14px;width:440px">
       <div class="card col" data-f="1" style="gap:8px;font-size:18px;line-height:1.5"><b>Paid, but cheap</b><span class="muted">Today’s scripts cost well under a cent per run. Setting up billing takes a few minutes, so watch the demo now and try it at home.</span></div>
-      <div class="card col" data-f="2" style="gap:8px;font-size:18px;line-height:1.5"><b>The same code works elsewhere</b><span class="muted">Google Gemini, Groq and others speak the same API: the same <code>openai</code> library, with their <code>base_url</code> and key. Some have free tiers.</span></div>
+      <div class="card col" data-f="2" style="gap:8px;font-size:18px;line-height:1.5"><b>The same code works elsewhere</b><span class="muted">Google Gemini, Mistral and others speak the same API: the same <code>openai</code> library, with their <code>base_url</code> and key. Some have free tiers.</span></div>
       <div class="card col" data-f="3" style="gap:8px;font-size:18px;line-height:1.5;border-color:rgba(255,59,92,.5)"><b class="red">Never commit .env</b><span class="muted">Bots scan GitHub for leaked keys within minutes.</span></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-section="LLMs" data-title="Your first call">
-  <h1 class="title">Your First Call</h1>
+<section class="slide" data-section="LLMs" data-title="Calling the model from Python">
+  <h1 class="title">Calling the Model from Python</h1>
   <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
     <div class="col" style="gap:8px">
       <div class="fname">src/llm_client.py <span class="dim">(trimmed)</span></div>
-<pre class="src" style="font-size:14.5px;line-height:1.5;width:700px"><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+<pre class="src" style="font-size:14.5px;line-height:1.5;width:700px"><span class="hlx" data-fh="1"><span class="kw">from</span> dotenv <span class="kw">import</span> load_dotenv</span>
+<span class="kw">from</span> openai <span class="kw">import</span> OpenAI
 <span class="hlx" data-fh="1">load_dotenv()</span>                  <span class="c"># reads .env: OPENAI_API_KEY=sk-...</span>
 <span class="kw">def</span> <span class="f">get_client</span>():
     <span class="hlx" data-fh="2">client = OpenAI(api_key=os.getenv(<span class="s">"OPENAI_API_KEY"</span>))</span>
@@ -1047,7 +1069,7 @@ response = client.chat.completions.create(
     <div class="col" style="gap:13px;width:390px;font-size:18px;line-height:1.45">
       <div data-f="1"><b class="amber">load_dotenv()</b>: copies the key from <code>.env</code> into the environment. The key never appears in the code.</div>
       <div data-f="2"><b class="amber">OpenAI(api_key=...)</b>: the client that sends your requests to OpenAI. For another provider, add <code>base_url=</code> its address; nothing else changes.</div>
-      <div data-f="3"><b class="amber">The model</b>: which LLM answers. A small, cheap one is plenty here.</div>
+      <div data-f="3"><b class="amber">The model</b>: which LLM answers. A small, cheap model is enough for this task.</div>
       <div data-f="4"><b class="amber">messages</b>: a list of messages, each with a <b>role</b> and its <b>content</b>. This one has a single message from the user.</div>
       <div data-f="5"><b class="amber">The reply</b>: <code>choices[0]</code> is the first answer; <code>.message.content</code> is its text.</div>
     </div>
@@ -1059,7 +1081,7 @@ response = client.chat.completions.create(
   <h1 class="title">The Notes Are a List of Messages</h1>
   <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
     <div class="col" style="gap:8px">
-      <div class="fname">src/llm_memory.py <span class="dim">(trimmed)</span></div>
+      <div class="fname">src/llm_chat_history.py <span class="dim">(trimmed)</span></div>
 <pre class="src" style="font-size:17px;line-height:1.6;width:660px">client, MODEL = get_client()
 
 <span class="kw">def</span> <span class="f">ask</span>(messages):
@@ -1080,14 +1102,14 @@ ask(history)</span></pre>
     </div>
     <div class="col" style="gap:16px;width:420px">
       <p data-f="1" style="font-size:19px;margin:0;line-height:1.5"><b>Call 2</b> sends one message. The model has never “met” Ana.</p>
-      <p data-f="2" style="font-size:19px;margin:0;line-height:1.5"><b>Call 3</b> sends all three. Now it knows.</p>
+      <p data-f="2" style="font-size:19px;margin:0;line-height:1.5"><b>Call 3</b> sends all three messages, so the model now knows her name.</p>
       <div class="card col" data-f="3" style="gap:8px;font-size:17px;line-height:1.5">
         <b style="font-size:18px">So…</b>
         <span>Long chats cost more: every call re-sends everything.</span>
-        <span>“It forgot what I said” = the app dropped old messages to make room.</span>
-        <span>The model doesn’t learn from your chat. Next week, it’s Leonard again.</span>
+        <span>When “it forgot what I said”, the app had dropped old messages to make room.</span>
+        <span>The model doesn’t learn from your chat. When you start a new chat next week, it is Leonard again.</span>
       </div>
-      <div class="runit" style="align-self:flex-start;margin-top:4px" data-f="4"><span class="chip green">Run it</span><code>python src/llm_memory.py</code></div>
+      <div class="runit" style="align-self:flex-start;margin-top:4px" data-f="4"><span class="chip green">Run it</span><code>python src/llm_chat_history.py</code></div>
     </div>
   </div>
 </section>
@@ -1176,9 +1198,9 @@ response = client.chat.completions.parse(
 <span class="hlx" data-fh="4">info = response.choices[<span class="n">0</span>].message.parsed   <span class="c"># a CommentInfo</span></span></pre>
     </div>
     <div class="col" style="gap:14px;width:360px;font-size:19px;line-height:1.45">
-      <div data-f="1"><b class="amber">Literal</b>: the only values allowed. No “pricing”, no “Price”, no “too expensive”.</div>
+      <div data-f="1"><b class="amber">Literal</b>: the only values allowed. The model cannot answer “pricing”, “Price” or “too expensive”.</div>
       <div data-f="2"><b class="amber">response_format</b>: the model must answer in exactly this shape (<i>structured output</i>).</div>
-      <div data-f="3"><b class="amber">temperature=0</b>: as repeatable as possible.</div>
+      <div data-f="3"><b class="amber">temperature=0</b>: makes the answers as repeatable as possible.</div>
       <div data-f="4">The same Pydantic idea as the API’s order form, used the other way around.</div>
     </div>
   </div>
@@ -1208,7 +1230,7 @@ response = client.chat.completions.parse(
 <section class="slide" data-section="Agents" data-title="An agent is an LLM in a loop">
   <h1 class="title">An Agent Is an LLM with Tools, in a Loop</h1>
   <!-- Connectors are horizontal/vertical only, and each end sits on the mid-point of a box side. -->
-  <div class="diagram" style="height:400px;flex:none;margin-top:10px">
+  <div class="diagram" style="height:400px;flex:none;margin-top:-6px">
     <div class="box dark" style="left:60px;top:85px;width:200px;height:90px">your goal<br><span class="muted" style="font-size:14px">“add a batch endpoint”</span></div>
     <div class="box pill" data-f="1" style="left:420px;top:90px;width:220px;height:80px;border-color:var(--cyan)">LLM decides<br>the next step</div>
     <div class="box dark" data-f="2" style="left:780px;top:200px;width:230px;height:90px">use a tool<br><span class="muted" style="font-size:14px">read a file · edit · run pytest</span></div>
@@ -1222,20 +1244,28 @@ response = client.chat.completions.parse(
       <polyline points="530,88 530,35 774,35" class="dashed" marker-end="url(#arr-g)" data-f="4"/>
     </svg>
   </div>
-  <p class="center" data-f="3" style="font-size:21px;margin:0">The loop is Leonard again: every step, the whole history goes back in.</p>
-  <p class="center muted" data-f="4" style="font-size:18px;margin:8px 0 0">Copilot, Claude Code, Codex, Cursor: the same loop, different tools and models.</p>
+  <p class="center" data-f="3" style="font-size:21px;margin:0">The loop is Leonard again: at every step, the whole history is sent to the model again.</p>
+  <p class="center" data-f="5" style="font-size:21px;margin:10px 0 0">The <b class="cyan">harness</b> is everything around the model: it runs the loop, carries out the tool calls, asks you before risky steps, and decides what goes into the messages.</p>
+  <p class="center muted" data-f="6" style="font-size:18px;margin:8px 0 0">Copilot, Claude Code, Codex and Cursor can all use the same models. Much of the difference between them is the harness.</p>
 </section>
 
-<!-- Adapted from Vishal's own "Working with AI" deck (slide 2), client details removed. METR figure as cited there. -->
-<section class="slide" data-section="Agents" data-title="From assistant to coworker">
-  <h1 class="title">In Three Years: From Answering Questions to Finishing Work</h1>
-  <div class="row fill eq" style="gap:22px;justify-content:center">
-    <div class="card col stage" data-f="1"><span class="chip" style="align-self:flex-start">2023</span><b>Assistant</b><span>Answers a question in a chat window.</span><span class="you">Your part: do the work, copy and paste, check every answer.</span></div>
-    <div class="card col stage" data-f="2"><span class="chip" style="align-self:flex-start">2024–2025</span><b>Copilot</b><span>Drafts next to you, inside the tools you already use.</span><span class="you">Your part: take turns with it; edit and approve each draft.</span></div>
-    <div class="card col stage glow-amber" data-f="3"><span class="chip amber" style="align-self:flex-start">2026</span><b>Coworker</b><span>Takes a goal, makes a plan, uses tools and files, works for hours and reports back.</span><span class="you">Your part: brief it well, steer it, and review what comes back.</span></div>
+<!-- From Vishal's LinkedIn post on his four coding eras (about a year before this lecture), plus a fifth era for 2026.
+     Dates on the chips are public launch years of the tools (Stack Overflow 2008, GitHub Copilot GA 2022), not Vishal's personal dates.
+     METR figure as cited in his "Working with AI" deck. -->
+<section class="slide" data-section="Agents" data-title="My five coding eras">
+  <h1 class="title">My Five Coding Eras</h1>
+  <div class="col fill" style="justify-content:center;gap:0">
+  <div class="row eq" style="gap:10px;justify-content:center;align-items:stretch">
+    <div class="card col stage" data-f="1" style="width:224px;padding:18px 16px;gap:10px"><span class="chip" style="align-self:flex-start;white-space:nowrap;font-size:11px">SAS, SPSS</span><b style="font-size:20px;white-space:nowrap">Read the Docs</b><span style="font-size:16px;line-height:1.45">I read manuals and release notes. When they didn’t help, I opened a ticket and called phone support.</span></div>
+    <div class="card col stage" data-f="2" style="width:224px;padding:18px 16px;gap:10px"><span class="chip" style="align-self:flex-start;white-space:nowrap;font-size:11px">Stack Overflow</span><b style="font-size:20px;white-space:nowrap">Search and Rescue</b><span style="font-size:16px;line-height:1.45">With R and Python, Google and Stack Overflow (from 2008) became the place to fix code and learn new things.</span></div>
+    <div class="card col stage" data-f="3" style="width:224px;padding:18px 16px;gap:10px"><span class="chip" style="align-self:flex-start;white-space:nowrap;font-size:11px">Copilot · 2022</span><b style="font-size:20px;white-space:nowrap">Tab-Tab-Tab</b><span style="font-size:16px;line-height:1.45">Copilot finished my lines, sometimes before I knew what I wanted to write.</span></div>
+    <div class="card col stage" data-f="4" style="width:224px;padding:18px 16px;gap:10px"><span class="chip" style="align-self:flex-start;white-space:nowrap;font-size:11px">Cursor · 2025</span><b style="font-size:20px;white-space:nowrap">Vibe Coding</b><span style="font-size:16px;line-height:1.45">I could chat with my code inside the editor, so coding became a conversation.</span></div>
+    <div class="card col stage glow-amber" data-f="5" style="width:224px;padding:18px 16px;gap:10px"><span class="chip amber" style="align-self:flex-start;white-space:nowrap;font-size:11px">Agents · 2026</span><b style="font-size:20px;white-space:nowrap">Coworker</b><span style="font-size:16px;line-height:1.45">The agent takes a goal, makes a plan, runs the tools and tests, and reports back.</span></div>
   </div>
-  <div class="row" data-f="4" style="justify-content:center;gap:18px;align-items:center;margin-bottom:24px">
-    <span class="bignum amber" style="font-size:46px">3.6 months</span><span style="font-size:19px;max-width:560px;line-height:1.45">The length of task an AI agent can finish is doubling about every 3.6 months. <span class="dim">(METR, Nov 2026)</span></span>
+  <p class="center" data-f="6" style="font-size:20px;margin:20px auto 0;max-width:1000px;line-height:1.5">Each era has been shorter than the one before. A year ago, I asked on LinkedIn how long the vibe-coding era would last. It lasted about a year.</p>
+  <div class="row" data-f="7" style="justify-content:center;gap:18px;align-items:center;margin:12px 0 10px">
+    <span class="bignum amber" style="font-size:42px">3.6 months</span><span style="font-size:18px;max-width:560px;line-height:1.45">The length of task an AI agent can finish is doubling about every 3.6 months. <span class="dim">(METR, Nov 2026)</span></span>
+  </div>
   </div>
 </section>
 
@@ -1262,13 +1292,13 @@ response = client.chat.completions.parse(
 </section>
 
 <!-- Adapted from "Working with AI" slide 4, generalized (no project names or counts). -->
-<section class="slide" data-section="Agents" data-title="A workflow you can use">
-  <h1 class="title">A Workflow You Can Use</h1>
+<section class="slide" data-section="Agents" data-title="One way to work with an agent">
+  <h1 class="title">One Way to Work with an Agent</h1>
   <div class="row" style="gap:12px;justify-content:center;align-items:stretch;margin-top:20px">
     <div class="wstep" data-f="1"><span class="num">1</span><b>Context</b><span>Write the goal, the limits, and what “good” looks like.</span><i>you write</i></div>
-    <div class="wstep" data-f="2"><span class="num">2</span><b>Plan</b><span>Ask the agent for a plan. No code yet.</span><i>AI drafts</i></div>
-    <div class="wstep" data-f="3"><span class="num">3</span><b>Challenge</b><span>Ask why. Push back. A second model can critique it.</span><i>you decide</i></div>
-    <div class="wstep" data-f="4"><span class="num">4</span><b>Build</b><span>Small steps, with tests, on a branch.</span><i>AI builds</i></div>
+    <div class="wstep" data-f="2"><span class="num">2</span><b>Plan</b><span>Ask the agent for a plan before it writes any code.</span><i>AI drafts</i></div>
+    <div class="wstep" data-f="3"><span class="num">3</span><b>Challenge</b><span>Ask why it chose this plan, and push back. A second model can critique the plan.</span><i>you decide</i></div>
+    <div class="wstep" data-f="4"><span class="num">4</span><b>Build</b><span>The agent builds in small steps, with tests, on a branch.</span><i>AI builds</i></div>
     <div class="wstep" data-f="5"><span class="num">5</span><b>Review</b><span>An AI judge checks first. You check the evidence: test results, key outputs.</span><i>AI, then you</i></div>
     <div class="wstep" data-f="6"><span class="num">6</span><b>Capture</b><span>A mistake seen twice becomes a rule; a way of working becomes a skill. Ask the AI to write both.</span><i>AI writes</i></div>
   </div>
@@ -1281,10 +1311,10 @@ response = client.chat.completions.parse(
 <section class="slide" data-section="Agents" data-title="Guardrails you already have">
   <h1 class="title">Guardrails You Already Have</h1>
   <div class="row fill eq" style="gap:22px;justify-content:center">
-    <div class="card col gcard" data-f="1"><img src="assets/git.png" alt=""><b>Git</b><span>The undo button. Work on a branch; commit before every agent run.</span></div>
-    <div class="card col gcard" data-f="2"><img src="assets/pytest.png" alt="" style="background:#fff;border-radius:8px;padding:4px"><b>Tests</b><span>The spec. “Done” means the tests pass.</span></div>
-    <div class="card col gcard" data-f="3"><img src="assets/venv.png" alt=""><b>Environments</b><span>The sandbox. An agent’s <code>pip install</code> stays inside the project.</span></div>
-    <div class="card col gcard" data-f="4"><svg class="ico" style="width:56px;height:56px;color:var(--cyan)"><use href="#i-robot"/></svg><b>CI</b><span>The second check. Runs the tests on a clean machine, whoever wrote the code.</span></div>
+    <div class="card col gcard" data-f="1"><img src="assets/git.png" alt=""><b>Git</b><span>Git is the undo button. Work on a branch, and commit before every agent run.</span></div>
+    <div class="card col gcard" data-f="2"><img src="assets/pytest.png" alt="" style="background:#fff;border-radius:8px;padding:4px"><b>Tests</b><span>The tests are the spec: “done” means the tests pass.</span></div>
+    <div class="card col gcard" data-f="3"><img src="assets/venv.png" alt=""><b>Environments</b><span>The environment is the sandbox: an agent’s <code>pip install</code> stays inside the project.</span></div>
+    <div class="card col gcard" data-f="4"><svg class="ico" style="width:56px;height:56px;color:var(--cyan)"><use href="#i-robot"/></svg><b>CI</b><span>CI is the second check: it runs the tests on a clean machine, whoever wrote the code.</span></div>
   </div>
   <p class="center muted" data-f="5" style="font-size:19px;margin:0 0 24px">What we covered in lectures 1–3 is what makes working with an agent safe.</p>
 </section>
@@ -1350,9 +1380,9 @@ response = client.chat.completions.parse(
   <div class="fill" style="justify-content:center;align-items:center">
   <table class="envtbl risk" style="width:1060px">
     <tr><th>Risk</th><th>Examples</th><th>Your check</th></tr>
-    <tr data-f="1"><td class="k" style="color:var(--green)">Low</td><td>Exploring a dataset, a throwaway script, notes to yourself</td><td>Read it before you rely on it. Spot checks are enough.</td></tr>
-    <tr data-f="2"><td class="k">Medium</td><td>Homework, an analysis for your manager, an internal tool</td><td>Review the diff, run the tests, check key numbers by hand.</td></tr>
-    <tr data-f="3"><td class="k" style="color:var(--red)">High</td><td>Prices, personal data, anything customers see, production systems</td><td>A second person reviews it. Tested before release.</td></tr>
+    <tr data-f="1"><td class="k" style="color:var(--green)">Low</td><td>Exploring a dataset, a throwaway script, notes to yourself</td><td>Check that the output makes sense. You don’t need to read the code line by line.</td></tr>
+    <tr data-f="2"><td class="k">Medium</td><td>Homework, an analysis for your manager, an internal tool</td><td>Review the diff and run the tests. Compare a few key results, such as row counts and totals, with a source you trust.</td></tr>
+    <tr data-f="3"><td class="k" style="color:var(--red)">High</td><td>Prices, personal data, anything customers see, production systems</td><td>A second person reviews it, and it is tested before release.</td></tr>
   </table>
   </div>
 </section>
@@ -1371,7 +1401,7 @@ response = client.chat.completions.parse(
 - Explain your plan before changing more than one file.</pre>
     </div>
     <div class="col" style="gap:14px;width:440px">
-      <p data-f="1" style="font-size:20px;margin:0;line-height:1.5">The agent reads this file <b>at the start of every chat</b>. Leonard’s tattoos: the notes that are always there.</p>
+      <p data-f="1" style="font-size:20px;margin:0;line-height:1.5">The agent reads this file <b>at the start of every chat</b>. It works like Leonard’s tattoos: the notes that are always there.</p>
       <p data-f="2" style="font-size:20px;margin:0;line-height:1.5">When you correct the agent twice for the same thing, <b>add a line</b>.</p>
       <p data-f="3" class="muted" style="font-size:18px;margin:0;line-height:1.5">Three levels: <b>personal</b> (your habits) → <b>team</b> (the repo’s file) → <b>organization</b> (privacy, approved tools). Good personal habits get promoted.</p>
     </div>
@@ -1383,15 +1413,13 @@ response = client.chat.completions.parse(
   <div class="row" style="gap:28px;justify-content:center;align-items:stretch;margin-top:34px">
     <div class="card col" data-f="1" style="width:480px;gap:12px;font-size:20px;line-height:1.5">
       <b class="amber" style="font-size:22px">Code</b>
-      <span>Writing the <b>same code</b> more than two times?</span>
-      <span>Write a <b>function</b>.</span>
-      <span class="muted" style="font-size:17px">Written once, given a name, called whenever you need it. A fix in one place fixes every use.</span>
+      <span>If you are writing the <b>same code</b> more than two times, you should create a <b>function</b>.</span>
+      <span class="muted" style="font-size:17px">A function is written once, given a name, and called whenever you need it. A fix in one place fixes every use.</span>
     </div>
     <div class="card col" data-f="2" style="width:480px;gap:12px;font-size:20px;line-height:1.5">
       <b class="amber" style="font-size:22px">Instructions</b>
-      <span>Giving the agent the <b>same instructions</b> more than two times?</span>
-      <span>Write a <b>skill</b>.</span>
-      <span class="muted" style="font-size:17px">Written once, given a name, loaded whenever the task calls for it. An improvement in one place improves every use.</span>
+      <span>If you are giving the agent the <b>same instructions</b> more than two times, you should create a <b>skill</b>.</span>
+      <span class="muted" style="font-size:17px">A skill is written once, given a name, and loaded whenever the task calls for it. An improvement in one place improves every use.</span>
     </div>
   </div>
   <p class="center muted" data-f="3" style="font-size:20px;margin:34px 0 0">Example: the data checks from your homework. You would type the same steps for every new CSV.</p>
@@ -1404,7 +1432,7 @@ response = client.chat.completions.parse(
     <div class="wstep wide" data-f="1"><span class="num">1</span><b>Build</b><span>I built several slide decks with AI, each over many review rounds.</span><i>me + AI</i></div>
     <div class="wstep wide" data-f="2"><span class="num">2</span><b>Capture</b><span>After each one, I asked the AI to write down how I work: style, process, where I push back.</span><i>AI writes</i></div>
     <div class="wstep wide" data-f="3"><span class="num">3</span><b>Compare</b><span>I asked it where those notes contradict each other. I decided each conflict myself.</span><i>I decide</i></div>
-    <div class="wstep wide" data-f="4"><span class="num">4</span><b>Reuse</b><span>One saved set of instructions. Every new deck starts from it (including this one).</span><i>me + AI</i></div>
+    <div class="wstep wide" data-f="4"><span class="num">4</span><b>Reuse</b><span>Now I have one saved set of instructions, and every new deck starts from it (including this one).</span><i>me + AI</i></div>
   </div>
   <p class="center" data-f="5" style="font-size:22px;margin:40px 0 0">That saved set of instructions is a <b class="amber">skill</b>.</p>
 </section>
@@ -1431,8 +1459,8 @@ description: Check a CSV file for data-quality problems
     </div>
     <div class="col" style="gap:14px;width:400px;font-size:19px;line-height:1.45">
       <div data-f="1"><b class="amber">description</b>: the agent reads only this at first, and decides <b>when</b> the skill applies.</div>
-      <div data-f="2"><b class="amber">the steps</b>: loaded only when needed. Your homework’s Part 1, written down once.</div>
-      <div data-f="3" class="muted" style="font-size:17px">A folder with a <code>SKILL.md</code>. Started at Anthropic in 2025; Copilot, Claude Code, Codex and others now read the same format.</div>
+      <div data-f="2"><b class="amber">the steps</b>: the agent loads them only when they are needed. These are the steps of your homework’s Part 1, written down once.</div>
+      <div data-f="3" class="muted" style="font-size:17px">A skill is a folder with a <code>SKILL.md</code> file. The format started at Anthropic in 2025; Copilot, Claude Code, Codex and others now read the same format.</div>
     </div>
   </div>
 </section>
@@ -1446,6 +1474,17 @@ description: Check a CSV file for data-quality problems
     <div class="wstep wide" data-f="4"><span class="num">4</span><b>Try it</b><span>Start a new conversation and give it the task. When it misses something, add a line.</span><i>me + AI</i></div>
   </div>
   <p class="center muted" data-f="5" style="font-size:19px;margin:40px 0 0">To try at home: the prompt for the data-quality skill is in <code>class-material/ai-agents.md</code>.</p>
+</section>
+
+<!-- Adapted from Vishal's own "Working with AI" deck (slide 2), client details removed. Sets up the LeMond quote on the next slide. -->
+<section class="slide" data-section="Agents" data-title="As the AI does more, your part changes">
+  <h1 class="title">As the AI Does More, Your Part Changes</h1>
+  <div class="row fill eq" style="gap:22px;justify-content:center">
+    <div class="card col stage" data-f="1"><span class="chip" style="align-self:flex-start">2023</span><b>Assistant</b><span>The AI answers a question in a chat window.</span><span class="you">Your part: you do the work, copy and paste the answers, and check every one of them.</span></div>
+    <div class="card col stage" data-f="2"><span class="chip" style="align-self:flex-start">2024–2025</span><b>Copilot</b><span>The AI drafts next to you, inside the tools you already use.</span><span class="you">Your part: you take turns with it, and you edit and approve each draft.</span></div>
+    <div class="card col stage glow-amber" data-f="3"><span class="chip amber" style="align-self:flex-start">2026</span><b>Coworker</b><span>The AI takes a goal, makes a plan, uses tools and files, works for hours and reports back.</span><span class="you">Your part: you brief it well, steer it, and review what comes back.</span></div>
+  </div>
+  <p class="center" data-f="4" style="font-size:21px;margin:0 0 28px">With each step, the AI does more of the typing, and your part moves toward briefing, steering and reviewing.</p>
 </section>
 
 <!-- Greg LeMond's line is usually quoted as "It never gets any easier, you just go faster." -->
@@ -1470,9 +1509,9 @@ description: Check a CSV file for data-quality problems
     </div>
     <div class="card col" data-f="2" style="width:540px;gap:16px;font-size:20px;line-height:1.45">
       <span class="chip" style="align-self:flex-start">In you and the team</span>
-      <div><b class="cyan">Understanding debt</b>: code that works today and that nobody can change tomorrow.</div>
-      <div><b class="cyan">Skill decay</b>: you stop being able to do the thing yourself.</div>
-      <div><b class="cyan">Less learning together</b>: fewer questions to colleagues, fewer code reviews that teach.</div>
+      <div><b class="cyan">Understanding debt</b>: the analysis or system works, but nobody can explain what it does, why it was built that way, or which assumptions it rests on. When something changes, nobody knows what to check.</div>
+      <div><b class="cyan">Thinking decay</b>: if the AI always frames the problem, questions the results and notices when a number looks off, you slowly lose those skills yourself. They are worth more than writing code by hand.</div>
+      <div><b class="cyan">Less learning together</b>: fewer questions to colleagues, and fewer reviews where someone explains their reasoning.</div>
     </div>
   </div>
 </section>
@@ -1579,10 +1618,10 @@ description: Check a CSV file for data-quality problems
       <table class="envtbl" data-f="2" style="font-size:15px">
         <tr><th></th><th>venv / conda</th><th>Docker</th></tr>
         <tr><td class="k">isolates</td><td>Python packages</td><td>everything: OS, system libraries, Python</td></tr>
-        <tr><td class="k">weight</td><td>a folder</td><td>a small virtual computer</td></tr>
+        <tr><td class="k">what you get</td><td>a folder of Python packages</td><td>a packaged copy of a Linux system with your app (hundreds of MB)</td></tr>
         <tr><td class="k">use it for</td><td>your own work</td><td>shipping an app to a server</td></tr>
       </table>
-      <p class="muted" data-f="3" style="font-size:16px;margin:0;line-height:1.5">Not installed in this course: Docker Desktop is a big install. Hugging Face Spaces and most cloud hosts run Dockerfiles like this one.</p>
+      <p class="muted" data-f="3" style="font-size:16px;margin:0;line-height:1.5">We did not install Docker in this course, because Docker Desktop is a big install. Hugging Face Spaces and most cloud hosts run Dockerfiles like this one.</p>
     </div>
   </div>
   <a class="jump back" href="#thanks">↩ Back</a>
@@ -1622,7 +1661,7 @@ app = FastAPI()
       <div><b class="amber">UploadFile</b>: the request carries a file, not JSON.</div>
       <div><b class="amber">async / await</b>: while one upload is still arriving, the server can serve other requests.</div>
       <div><b class="amber">load_model()</b> runs once at start-up, not on every request.</div>
-      <div class="muted" style="font-size:16px">Needs PyTorch and <code>models/cifar10_model.pth</code>.</div>
+      <div class="muted" style="font-size:16px">This script needs PyTorch and <code>models/cifar10_model.pth</code>.</div>
     </div>
   </div>
   <a class="jump back" href="#thanks">↩ Back</a>
@@ -1648,7 +1687,7 @@ app = FastAPI()
   <div class="row fill" style="gap:36px;justify-content:center;align-items:center">
     <div class="col" style="gap:8px">
       <div class="fname">the same <code>reason</code> column, asked with <code>typesafe-sdk</code> <span class="dim">(adapted from the Jev docs)</span></div>
-<pre class="src" style="font-size:15px;line-height:1.55;width:700px">response = client.system_one(
+<pre class="src" style="font-size:14px;line-height:1.42;width:700px">response = client.system_one(
     state=comment,
     questions={
         <span class="s">"reason"</span>: <span class="hlx" data-fh="1">Choice(</span>
@@ -1662,8 +1701,9 @@ app = FastAPI()
         ),
     },
 )</pre>
-      <div class="fname" style="margin-top:6px">the answer <span class="dim">(example values)</span></div>
-<pre class="src" style="font-size:15px;line-height:1.55;width:700px"><span class="s">"reason"</span>: {<span class="s">"choice"</span>: <span class="s">"competitor"</span>, <span class="s">"confidence"</span>: <span class="n">0.91</span>,
+      <div class="fname" style="margin-top:6px">the answer for one comment <span class="dim">(example values)</span></div>
+      <div style="font-size:15px;line-height:1.45;width:700px;color:var(--text,#e5e7eb);font-style:italic">comment = “Verizon offered me the same plan for $20 less a month. Hard to say no to that.”</div>
+<pre class="src" style="font-size:14px;line-height:1.42;width:700px"><span class="s">"reason"</span>: {<span class="s">"choice"</span>: <span class="s">"competitor"</span>, <span class="s">"confidence"</span>: <span class="n">0.91</span>,
            <span class="hlx" data-fh="2"><span class="s">"probabilities"</span>: {<span class="s">"price"</span>: <span class="n">0.07</span>, <span class="s">"service"</span>: <span class="n">0.0</span>,
                              <span class="s">"competitor"</span>: <span class="n">0.93</span>, <span class="s">"other"</span>: <span class="n">0.0</span>}</span>}</pre>
     </div>

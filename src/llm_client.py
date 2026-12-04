@@ -2,7 +2,7 @@
 #
 # Put this line in a file called .env in the repo root (and never commit .env):
 #   OPENAI_API_KEY=sk-...
-# Other providers (Google Gemini, Groq, ...) speak the same API: with the same `openai` library,
+# Other providers (Google Gemini, Mistral, ...) speak the same API: with the same `openai` library,
 # you would pass base_url="<their address>" and their key.
 import os
 import sys

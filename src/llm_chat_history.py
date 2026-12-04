@@ -1,5 +1,5 @@
-# Does the model remember what you told it a moment ago?
-# run from the repo root:  python src/llm_memory.py
+# Does the model remember what you told it a moment ago? Only if we send the chat history again.
+# run from the repo root:  python src/llm_chat_history.py
 from llm_client import get_client
 
 client, MODEL = get_client()
