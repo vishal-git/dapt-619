@@ -136,6 +136,9 @@
   .gcard img { height: 52px; max-width: 150px; object-fit: contain; } .gcard b { font: 600 22px var(--font-head); } .gcard span { color: var(--muted); font-size: 16px; line-height: 1.5; }
   .stage { width: 340px; gap: 10px; } .stage b { font: 600 26px var(--font-head); } .stage > span:not(.chip) { font-size: 17px; line-height: 1.5; }
   .stage .you { color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+  .amb { gap: 14px; } .swaps { display: grid; grid-template-columns: max-content 1fr; gap: 9px 28px; font-size: 17px; line-height: 1.4; }
+  .swaps span:nth-child(odd) { color: var(--muted); } .swaps span:nth-child(even) { color: var(--text); }
+  .amb .caveat { color: var(--muted); font-size: 16px; line-height: 1.5; border-top: 1px solid var(--line); padding-top: 12px; } .amb .caveat b { color: var(--amber); }
   .lcard { width: 350px; gap: 10px; } .lcard b { font: 600 26px var(--font-head); } .lcard > span:not(.chip) { color: var(--muted); font-size: 18px; line-height: 1.55; }
   .oneshot { display: flex; gap: 12px; align-items: center; font: 600 15px var(--font-mono); color: var(--dim); }
   .oneshot span { padding: 8px 14px; border: 1px dashed var(--red); border-radius: 999px; color: var(--red-2); letter-spacing: .06em; }
@@ -1535,22 +1538,30 @@ description: Check a CSV file for data-quality problems
   <p class="center" data-f="4" style="font-size:22px;margin:0 0 30px">The tools will keep changing. I expect version control, tests, reproducible environments and careful review to stay useful through all of it.</p>
 </section>
 
+<!-- Adapted from Vishal's LinkedIn post (Dec 2026). Quote: Michael Malis (pgrust), title of Dan Luu's essay
+     "We should be more ambitious with the software we build" (Oct 2026). -->
 <section class="slide" data-section="Wrap-up" data-title="Keep going">
-  <h1 class="title">Keep Going</h1>
-  <div class="row fill eq" style="gap:26px;justify-content:center">
-    <div class="card col" style="width:350px;gap:10px;font-size:17px;line-height:1.5"><b style="font-size:20px">The basics, deeper</b>
-      <a href="https://missing.csail.mit.edu/" target="_blank">The Missing Semester (MIT)</a>
-      <a href="https://git-scm.com/book/en/v2" target="_blank">Pro Git (free book)</a>
-      <a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank">pytest: getting started</a></div>
-    <div class="card col" style="width:350px;gap:10px;font-size:17px;line-height:1.5"><b style="font-size:20px">Today’s tools</b>
-      <a href="https://fastapi.tiangolo.com/tutorial/" target="_blank">FastAPI tutorial</a>
-      <a href="https://optuna.readthedocs.io/en/stable/tutorial/" target="_blank">Optuna tutorial</a>
-      <a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank">GitHub Actions quickstart</a></div>
-    <div class="card col" style="width:350px;gap:10px;font-size:17px;line-height:1.5"><b style="font-size:20px">Practice</b>
+  <h1 class="title" style="margin-bottom:14px">Keep Going</h1>
+  <p class="quote" style="font-size:30px"><span class="amber">“</span>We should be more ambitious with the software we build.<span class="amber">”</span></p>
+  <p class="cite" style="font-size:16px;margin:8px 0 0">Michael Malis, via Dan Luu’s essay of the same name (Oct 2026)</p>
+  <div class="row fill eq" style="gap:24px">
+    <div class="card col amb" data-f="1" style="width:820px">
+      <span class="chip amber" style="align-self:flex-start">I’d even stretch this beyond software</span>
+      <div class="swaps">
+        <span>Instead of building a slide deck,</span><span>why not build a web app that the client can click through?</span>
+        <span>Instead of reporting segment averages,</span><span>why not a model at the customer level?</span>
+        <span>Instead of training one ML model,</span><span>let’s train five and let the holdout set pick the winner.</span>
+        <span>Instead of parking something under “Phase 2”,</span><span>let’s try it this week!</span>
+      </div>
+      <span class="caveat">While building got cheap, <b>verification did not</b>. It behooves us to use the time saved for review, reconciliation, and validation.</span>
+    </div>
+    <div class="card col" data-f="2" style="width:300px;gap:12px;font-size:17px;line-height:1.5;justify-content:center"><span class="chip" style="align-self:flex-start">Your turn</span>
       <span>Add CI to one of your own repos.</span>
       <span>Put a model you built this year behind an API.</span>
-      <span>Write one skill for a task you repeat.</span></div>
+      <span>Write one skill for a task you repeat.</span>
+      <span>Create an app for personal use!</span></div>
   </div>
+  <p class="center" data-f="3" style="font:600 24px var(--font-head);margin:0 0 22px">Bottom line: we should be more ambitious. Period.</p>
 </section>
 
 <section class="slide" id="thanks" data-title="Thank you" style="justify-content:center;align-items:center;gap:26px">
